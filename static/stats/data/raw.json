@@ -17613,5 +17613,9 @@
 {"Date": "2026-11-28", "Name": "Sunny", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-11-28 15:56:05", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-11-28", "Name": "The Count", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-11-28 15:56:05", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-11-28", "Name": "Theismann", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-11-28 15:56:05", "SourceFile": "BigQuery:analytics.attendance_info"},
-{"Date": "2026-11-28", "Name": "Yahoo", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-11-28 15:56:05", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-11-28", "Name": "Yahoo", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-11-28 15:56:05", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-11-29", "Name": "Thurston", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-11-29 15:58:38", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-11-29", "Name": "F3 Peak City", "Site": "Sunday Slowzy", "Role": "P", "ImportedAt": "2026-11-29 15:58:38", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-11-29", "Name": "Franklin", "Site": "Sunday Slowzy", "Role": "P", "ImportedAt": "2026-11-29 15:58:38", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-11-29", "Name": "Shut-In", "Site": "Sunday Slowzy", "Role": "P", "ImportedAt": "2026-11-29 15:58:38", "SourceFile": "BigQuery:analytics.attendance_info"}
 ]
