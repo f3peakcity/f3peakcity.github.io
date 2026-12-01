@@ -17024,7 +17024,7 @@
 {"Date": "2026-11-11", "Name": "Tolstoy", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-11-11 15:44:31", "SourceFile": "Attendance!C"},
 {"Date": "2026-11-11", "Name": "Cheap Trick", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-11-11 14:52:54", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-11-11", "Name": "Cousin IT", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-11-11 14:52:54", "SourceFile": "BigQuery:analytics.attendance_info"},
-{"Date": "2026-11-11", "Name": "Friar Tuck", "Site": "Tortoises", "Role": "FNG", "ImportedAt": "2026-11-11 15:44:31", "SourceFile": "Attendance!C"},
+{"Date": "2026-11-11", "Name": "Friar Tuck", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-11-11 15:44:31", "SourceFile": "Attendance!C"},
 {"Date": "2026-11-11", "Name": "Hobbit", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-11-11 14:52:54", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-11-11", "Name": "Mama's Boy", "Site": "Tortoises", "Role": "Q", "ImportedAt": "2026-11-11 14:52:54", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-11-11", "Name": "Poi", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-11-11 14:52:54", "SourceFile": "BigQuery:analytics.attendance_info"},
