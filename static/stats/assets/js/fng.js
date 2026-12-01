@@ -75,8 +75,8 @@ function fngBuildRows(allRawRows, now) {
     const homeAO = fngRecord['Site'];
     const status = fngStatus(totalPosts, firstPostDate, now);
 
-    // Journey fields count only posts AFTER the FNG post (a few PAX have
-    // earlier records than their FNG tag; those don't count as coming back).
+    // Journey fields count only posts AFTER the FNG post (an FNG tag survives
+    // only on a man's earliest record, so nothing earlier exists to exclude).
     const after = sorted.filter(r => r['Date'] > firstPostIso &&
       !FNG_EXCLUDED_SITES.includes((r['Site'] || '').trim()));
     const daysAfter = r => Math.round((f3ParseLocalDate(r['Date']) - firstPostDate) / 86400000);

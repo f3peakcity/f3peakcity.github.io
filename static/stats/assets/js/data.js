@@ -427,15 +427,8 @@ const F3_COTTER_EXCLUDED_LC = {
   'hook': 'home region ≠ Peak City',
 };
 
-// Men tagged FNG in the sheet who aren't new to Peak City (a mis-tag at
-// import). Their FNG records are read as ordinary posts on every page.
-// TO ADD SOMEONE: add his name in lowercase with a short reason, then bump
-// ?v= on every stats page. Step-by-step: static/stats/README.md, "Not an FNG".
-const F3_NOT_FNG_LC = new Set([
-  'bolton',   // tagged FNG 2026-08-28 after 84 posts since May 2025
-]);
 function f3IsFng(r) {
-  return r['Role'] === 'FNG' && !F3_NOT_FNG_LC.has(String(r['Name'] || '').trim().toLowerCase());
+  return r['Role'] === 'FNG';
 }
 
 // Takeovers: days when another region's men led our workouts. Their Q records
@@ -512,14 +505,29 @@ function f3CanonicalSite(site) {
 // as an error, not as "no posts yet".
 const F3_RAW_COLUMNS = ['Date', 'Name', 'Site', 'Role'];
 
+// The FNG tag is the Q's guess (a placeholder name, a regular re-tagged): it
+// counts only on a man's earliest record, all years and sites. Later FNG rows
+// read as P. A same-day FNG row stays FNG.
+function f3DeriveFng(rows) {
+  const key = r => String(r['Name'] || '').trim().toLowerCase();
+  const first = {};
+  rows.forEach(r => {
+    const n = key(r);
+    if (n && (!first[n] || r['Date'] < first[n])) first[n] = r['Date'];
+  });
+  return rows.map(r => (r['Role'] === 'FNG' && r['Date'] > first[key(r)] ? { ...r, Role: 'P' } : r));
+}
+
 // Checks the header, rewrites migrated site names, drops rows with no PAX
-// name. `year` (e.g. '2026') keeps only that year's rows.
+// name, derives FNG (all years) and then applies `year` (e.g. '2026'), which
+// keeps only that year's rows.
 function f3CleanRawRows(header, rows, { year } = {}) {
   const missing = F3_RAW_COLUMNS.filter(c => !header.includes(c));
   if (missing.length) throw new Error(`Sheet is missing column(s): ${missing.join(', ')}`);
-  return rows
+  return f3DeriveFng(rows
     .map(r => ({ ...r, Site: f3CanonicalSite(r['Site']) }))
-    .filter(r => r['Name'] && r['Name'].trim() && (!year || r['Date'].startsWith(year + '-')));
+    .filter(r => r['Name'] && r['Name'].trim()))
+    .filter(r => !year || r['Date'].startsWith(year + '-'));
 }
 
 // The Raw tab as published CSV. No page loads CSV any more; kept for tests and
@@ -575,6 +583,6 @@ if (typeof module !== 'undefined') {
   module.exports = {
     f3ParseCSVLine, f3ParseCSV, f3ParseLocalDate, f3FilterByDateRange, f3Esc, f3FormatRefreshed,
     f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
-    f3Merge, f3ApexOptions, f3MaxIndex, f3RawRowsFromCsv, f3RawRowsFromJson, f3QLoadByAo, f3QLoadTone, f3IsVisitingQ, f3IsFng, f3PaxLink, f3CompareValues, F3_COTTER_EXCLUDED_LC,
+    f3Merge, f3ApexOptions, f3MaxIndex, f3RawRowsFromCsv, f3RawRowsFromJson, f3QLoadByAo, f3QLoadTone, f3IsVisitingQ, f3IsFng, f3DeriveFng, f3PaxLink, f3CompareValues, F3_COTTER_EXCLUDED_LC,
   };
 }
