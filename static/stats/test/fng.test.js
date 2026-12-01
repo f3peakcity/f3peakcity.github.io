@@ -114,12 +114,35 @@ test('Last seen cell: dash for one post, rust once fading', () => {
   assert.ok(fngLastSeenCell(FNG_FADED_DAYS).includes('tone-alert'));
 });
 
-console.log('\nnot-an-FNG list');
+console.log('\nFNG derived on read');
 
-test('a man on F3_NOT_FNG is not an FNG even with an FNG-tagged record', () => {
-  const rows = fngBuildRows([row('2026-08-01', 'Bolton', 'Das Boot', 'FNG'), row('2026-08-01', 'Real New Guy', 'Das Boot', 'FNG')], NOW);
-  assert.deepStrictEqual(rows.map(r => r['FNG Name']), ['Real New Guy']);
-  assert.strictEqual(dataUtils.f3IsFng({ Name: ' BOLTON ', Role: 'FNG' }), false, 'match is trimmed and case-insensitive');
+const load = (rows, opts) => dataUtils.f3RawRowsFromJson(rows, opts);
+const roles = rs => rs.map(r => r['Role']);
+
+test('second FNG tag is demoted; FNG Stats lists one entry from the first', () => {
+  const rows = load([row('2026-11-07', 'Friar Tuck', 'Tortoises', 'FNG'), row('2026-11-11', 'Friar Tuck', 'Tortoises', 'FNG')]);
+  assert.deepStrictEqual(roles(rows), ['FNG', 'P']);
+  const fngs = fngBuildRows(rows, NOW);
+  assert.strictEqual(fngs.length, 1);
+});
+
+test('regular re-tagged: earlier-year history counts before the year filter', () => {
+  const rows = load([row('2025-05-01', 'Bolton', 'Das Boot', 'P'), row('2026-08-28', 'Bolton', 'Das Boot', 'FNG')], { year: '2026' });
+  assert.deepStrictEqual(roles(rows), ['P']);
+});
+
+test('same-day FNG row stays FNG', () => {
+  const rows = load([row('2026-08-01', 'X', 'Das Boot', 'FNG'), row('2026-08-01', 'X', 'Das Boot', 'P')]);
+  assert.deepStrictEqual(roles(rows), ['FNG', 'P']);
+});
+
+test('name match is case- and space-insensitive', () => {
+  const rows = load([row('2026-05-01', 'bolton', 'Das Boot', 'P'), row('2026-08-28', ' BOLTON ', 'Das Boot', 'FNG')]);
+  assert.strictEqual(rows[1]['Role'], 'P');
+});
+
+test('real FNG with no earlier history is untouched', () => {
+  assert.deepStrictEqual(roles(load([row('2026-08-01', 'Real New Guy', 'Das Boot', 'FNG')])), ['FNG']);
 });
 
 console.log('\nNew Guy Journey');
