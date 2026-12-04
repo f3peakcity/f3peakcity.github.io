@@ -17779,6 +17779,7 @@
 {"Date": "2026-12-03", "Name": "Sooey", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "Sputnik", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "The Joker", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-03", "Name": "Tinkertoy", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-04 16:34:02", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-03", "Name": "Traffic Cone", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "Zero Drop", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "Clockwork", "Site": "Half Dome", "Role": "P", "ImportedAt": "2026-12-03 14:45:51", "SourceFile": "Attendance!C"},
