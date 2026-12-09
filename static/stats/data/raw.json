@@ -17801,6 +17801,7 @@
 {"Date": "2026-12-03", "Name": "Garden Nomad", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "Jim Tingler", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "McCants", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-03", "Name": "Open Concept", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-09 13:58:01", "SourceFile": "ManualEntry"},
 {"Date": "2026-12-03", "Name": "Pinto", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "Pivot", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-03", "Name": "Radar", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-04 15:37:25", "SourceFile": "BigQuery:analytics.attendance_info"},
