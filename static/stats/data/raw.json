@@ -18086,6 +18086,7 @@
 {"Date": "2026-12-10", "Name": "Sparks", "Site": "Half Dome", "Role": "P", "ImportedAt": "2026-12-10 23:43:00", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-10", "Name": "Squeeze Bag", "Site": "Half Dome", "Role": "P", "ImportedAt": "2026-12-10 23:43:00", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-10", "Name": "Biner", "Site": "Hot for Teacher", "Role": "Q", "ImportedAt": "2026-12-10 23:43:00", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-10", "Name": "Boo-Boo", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-11 0:56:04", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-10", "Name": "Hobbit", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-10 23:43:00", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-10", "Name": "Ottoman", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-10 23:43:00", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-10", "Name": "The Chicken Little", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-10 23:43:00", "SourceFile": "BigQuery:analytics.attendance_info"},
