@@ -18106,6 +18106,7 @@
 {"Date": "2026-12-11", "Name": "Radar", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-12 0:06:22", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-11", "Name": "Tweety Bird (GL)", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-12 0:06:22", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-11", "Name": "WWW", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-12 0:06:22", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-11", "Name": "Bolton", "Site": "Dante's Peak", "Role": "P", "ImportedAt": "2026-12-12 1:01:03", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-11", "Name": "Brownout", "Site": "Dante's Peak", "Role": "P", "ImportedAt": "2026-12-12 0:06:22", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-11", "Name": "Bumper Sticker", "Site": "Dante's Peak", "Role": "P", "ImportedAt": "2026-12-12 0:06:22", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-11", "Name": "Cheap Trick", "Site": "Dante's Peak", "Role": "Q", "ImportedAt": "2026-12-12 0:06:22", "SourceFile": "BigQuery:analytics.attendance_info"},
