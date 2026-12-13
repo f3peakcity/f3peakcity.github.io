@@ -18153,6 +18153,9 @@
 {"Date": "2026-12-12", "Name": "Shocker", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-12 22:53:33", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-12", "Name": "Sputnik", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-12 22:53:33", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-12", "Name": "Sunny", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-12 22:53:33", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-12", "Name": "Tolstoy", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-13 22:30:49", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-12", "Name": "Two Factor", "Site": "Das Boot", "Role": "Q", "ImportedAt": "2026-12-13 4:05:10", "SourceFile": "Attendance!C"},
-{"Date": "2026-12-12", "Name": "Yahoo", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-12 22:53:33", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-12-12", "Name": "Yahoo", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-12 22:53:33", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-13", "Name": "Jockey", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-13 22:30:49", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-13", "Name": "Thurston", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-13 22:30:49", "SourceFile": "BigQuery:analytics.attendance_info"}
 ]
