@@ -18157,5 +18157,21 @@
 {"Date": "2026-12-12", "Name": "Two Factor", "Site": "Das Boot", "Role": "Q", "ImportedAt": "2026-12-13 4:05:10", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-12", "Name": "Yahoo", "Site": "Das Boot", "Role": "P", "ImportedAt": "2026-12-12 22:53:33", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-13", "Name": "Jockey", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-13 22:30:49", "SourceFile": "BigQuery:analytics.attendance_info"},
-{"Date": "2026-12-13", "Name": "Thurston", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-13 22:30:49", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-12-13", "Name": "Thurston", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-13 22:30:49", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-14", "Name": "Clockwork", "Site": "Beaver Chase", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Hitchhiker", "Site": "Beaver Chase", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Imp", "Site": "Beaver Chase", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Jockey", "Site": "Beaver Chase", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Ramsay", "Site": "Beaver Chase", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Zero Drop", "Site": "Beaver Chase", "Role": "Q", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Cousin IT", "Site": "Hell's Bells (Kettle Bells)", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Happy", "Site": "Hell's Bells (Kettle Bells)", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Stone Age", "Site": "Hell's Bells (Kettle Bells)", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Sunny", "Site": "Hell's Bells (Kettle Bells)", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "WWW", "Site": "Hell's Bells (Kettle Bells)", "Role": "Q", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Wahoo", "Site": "Hell's Bells (Kettle Bells)", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Cheap Trick", "Site": "Off The Rails", "Role": "Q", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Ottoman", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Tolstoy", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-14", "Name": "Yahoo", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-15 4:18:40", "SourceFile": "Attendance!C"}
 ]
