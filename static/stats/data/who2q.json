@@ -341,6 +341,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Compound W",
      "posts_here": 0,
      "last_q": null,
@@ -522,6 +528,12 @@
     },
     {
      "name": "Traffic Cone",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -1001,6 +1013,12 @@
     },
     {
      "name": "Bolton (Nomad)",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Charmin",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -1833,10 +1851,22 @@
      "days_since": null
     },
     {
+     "name": "Two Factor",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Zinfandel",
      "posts_here": 1,
      "last_q": null,
      "days_since": null
+    },
+    {
+     "name": "Charmin",
+     "posts_here": 1,
+     "last_q": "2026-02-26",
+     "days_since": 294
     },
     {
      "name": "9-Lives",
@@ -2527,6 +2557,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Clockwork",
      "posts_here": 0,
      "last_q": null,
@@ -2642,6 +2678,12 @@
     },
     {
      "name": "Theismann",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -3421,6 +3463,12 @@
      "days_since": 349
     },
     {
+     "name": "Charmin",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Quitter",
      "posts_here": 1,
      "last_q": null,
@@ -3434,6 +3482,12 @@
     },
     {
      "name": "Soft Tail",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 1,
      "last_q": null,
      "days_since": null
@@ -4222,6 +4276,12 @@
      "days_since": null
     },
     {
+     "name": "Two Factor",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Triple Lindy",
      "posts_here": 1,
      "last_q": "2026-06-06",
@@ -4968,6 +5028,12 @@
      "days_since": 254
     },
     {
+     "name": "Charmin",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Hobbit",
      "posts_here": 1,
      "last_q": null,
@@ -4999,6 +5065,12 @@
     },
     {
      "name": "Sunny",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 1,
      "last_q": null,
      "days_since": null
@@ -5282,7 +5354,7 @@
   },
   {
    "name": "Half Dome",
-   "workouts_in_window": 11,
+   "workouts_in_window": 12,
    "stale_qs": [
     {
      "name": "Hamm",
@@ -5318,7 +5390,7 @@
      "name": "Two Factor",
      "last_q": "2025-10-16",
      "days_since": 427,
-     "attended_in_window": 1
+     "attended_in_window": 2
     },
     {
      "name": "Cheap Trick",
@@ -5363,12 +5435,6 @@
      "attended_in_window": 0
     },
     {
-     "name": "Stella",
-     "last_q": "2026-05-07",
-     "days_since": 224,
-     "attended_in_window": 2
-    },
-    {
      "name": "Squeeze Bag",
      "last_q": "2026-05-14",
      "days_since": 217,
@@ -5408,7 +5474,7 @@
      "name": "Charmin",
      "last_q": "2026-08-27",
      "days_since": 112,
-     "attended_in_window": 1
+     "attended_in_window": 2
     },
     {
      "name": "Mr. Safety",
@@ -5420,7 +5486,7 @@
      "name": "Egon",
      "last_q": "2026-09-10",
      "days_since": 98,
-     "attended_in_window": 0
+     "attended_in_window": 1
     },
     {
      "name": "Biner",
@@ -5432,7 +5498,7 @@
      "name": "Zinfandel",
      "last_q": "2026-10-01",
      "days_since": 77,
-     "attended_in_window": 7
+     "attended_in_window": 8
     },
     {
      "name": "Ramsay",
@@ -5444,55 +5510,55 @@
      "name": "Orphan",
      "last_q": "2026-10-15",
      "days_since": 63,
-     "attended_in_window": 8
+     "attended_in_window": 9
     }
    ],
    "regulars": [
     {
      "name": "Imp",
      "attended": 7,
-     "rate": 0.636,
+     "rate": 0.583,
      "last_q": "2026-07-02",
      "days_since": 168
     },
     {
      "name": "Zinfandel",
-     "attended": 7,
-     "rate": 0.636,
+     "attended": 8,
+     "rate": 0.667,
      "last_q": "2026-10-01",
      "days_since": 77
     },
     {
      "name": "Orphan",
-     "attended": 8,
-     "rate": 0.727,
+     "attended": 9,
+     "rate": 0.75,
      "last_q": "2026-10-15",
      "days_since": 63
     },
     {
      "name": "Old Maid",
      "attended": 5,
-     "rate": 0.455,
+     "rate": 0.417,
      "last_q": "2026-10-22",
      "days_since": 56
     },
     {
      "name": "Hitchhiker",
      "attended": 8,
-     "rate": 0.727,
+     "rate": 0.667,
      "last_q": "2026-11-05",
      "days_since": 42
     },
     {
      "name": "Jockey",
-     "attended": 7,
-     "rate": 0.636,
+     "attended": 8,
+     "rate": 0.667,
      "last_q": "2026-11-19",
      "days_since": 28
     },
     {
      "name": "I-Beam",
-     "attended": 11,
+     "attended": 12,
      "rate": 1.0,
      "last_q": "2026-12-10",
      "days_since": 7
@@ -5516,6 +5582,18 @@
      "posts_here": 5,
      "last_q": "2026-06-04",
      "days_since": 196
+    },
+    {
+     "name": "Two Factor",
+     "posts_here": 3,
+     "last_q": "2025-10-16",
+     "days_since": 427
+    },
+    {
+     "name": "Smithers",
+     "posts_here": 2,
+     "last_q": null,
+     "days_since": null
     },
     {
      "name": "Squeeze Bag",
@@ -5555,12 +5633,6 @@
     },
     {
      "name": "Silver fox",
-     "posts_here": 1,
-     "last_q": null,
-     "days_since": null
-    },
-    {
-     "name": "Smithers",
      "posts_here": 1,
      "last_q": null,
      "days_since": null
@@ -5886,6 +5958,12 @@
      "regular": false
     },
     {
+     "name": "Stella",
+     "qs": 1,
+     "last_q": "2026-12-17",
+     "regular": false
+    },
+    {
      "name": "Triple Lindy",
      "qs": 1,
      "last_q": "2026-12-03",
@@ -5969,11 +6047,21 @@
    "candidates": [
     {
      "name": "Orphan",
-     "attended": 17,
-     "rate": 0.68,
+     "attended": 18,
+     "rate": 0.692,
      "qs_here": 2,
      "q_aos": 5,
      "first_seen": "2025-08-12",
+     "past_site_q": null,
+     "recent_past": false
+    },
+    {
+     "name": "Stella",
+     "attended": 11,
+     "rate": 0.423,
+     "qs_here": 1,
+     "q_aos": 1,
+     "first_seen": "2025-08-23",
      "past_site_q": null,
      "recent_past": false
     }
@@ -6475,6 +6563,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Clockwork",
      "posts_here": 0,
      "last_q": null,
@@ -6578,6 +6672,12 @@
     },
     {
      "name": "Steaks",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -6783,7 +6883,7 @@
   },
   {
    "name": "Hot for Teacher",
-   "workouts_in_window": 11,
+   "workouts_in_window": 12,
    "stale_qs": [
     {
      "name": "16 Steves",
@@ -6855,7 +6955,7 @@
      "name": "QWERTY",
      "last_q": "2026-02-12",
      "days_since": 308,
-     "attended_in_window": 10
+     "attended_in_window": 11
     },
     {
      "name": "Red Ryder",
@@ -6897,7 +6997,7 @@
      "name": "Cheap Trick",
      "last_q": "2026-05-28",
      "days_since": 203,
-     "attended_in_window": 5
+     "attended_in_window": 6
     },
     {
      "name": "Earhart",
@@ -6933,7 +7033,7 @@
      "name": "Yahoo",
      "last_q": "2026-08-13",
      "days_since": 126,
-     "attended_in_window": 2
+     "attended_in_window": 3
     },
     {
      "name": "Tolstoy",
@@ -6945,7 +7045,7 @@
      "name": "Hobbit",
      "last_q": "2026-10-01",
      "days_since": 77,
-     "attended_in_window": 7
+     "attended_in_window": 8
     },
     {
      "name": "Headgear",
@@ -6964,63 +7064,77 @@
     {
      "name": "Blindside",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Old Maid",
+     "attended": 4,
+     "rate": 0.333,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "QWERTY",
-     "attended": 10,
-     "rate": 0.909,
+     "attended": 11,
+     "rate": 0.917,
      "last_q": "2026-02-12",
      "days_since": 308
     },
     {
      "name": "Cheap Trick",
-     "attended": 5,
-     "rate": 0.455,
+     "attended": 6,
+     "rate": 0.5,
      "last_q": "2026-05-28",
      "days_since": 203
     },
     {
      "name": "Hobbit",
-     "attended": 7,
-     "rate": 0.636,
+     "attended": 8,
+     "rate": 0.667,
      "last_q": "2026-10-01",
      "days_since": 77
     },
     {
      "name": "Moline",
-     "attended": 9,
-     "rate": 0.818,
+     "attended": 10,
+     "rate": 0.833,
      "last_q": "2026-10-22",
      "days_since": 56
     },
     {
      "name": "Squeeze Bag",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
      "last_q": "2026-10-29",
      "days_since": 49
     },
     {
      "name": "Brownout",
      "attended": 6,
-     "rate": 0.545,
+     "rate": 0.5,
      "last_q": "2026-11-12",
      "days_since": 35
     },
     {
      "name": "The Chicken Little",
      "attended": 5,
-     "rate": 0.455,
+     "rate": 0.417,
      "last_q": "2026-11-19",
      "days_since": 28
     },
     {
+     "name": "9-Lives",
+     "attended": 4,
+     "rate": 0.333,
+     "last_q": "2026-12-03",
+     "days_since": 14
+    },
+    {
      "name": "Biner",
-     "attended": 6,
-     "rate": 0.545,
+     "attended": 7,
+     "rate": 0.583,
      "last_q": "2026-12-10",
      "days_since": 7
     }
@@ -7033,8 +7147,8 @@
      "days_since": 189
     },
     {
-     "name": "Old Maid",
-     "posts_here": 5,
+     "name": "Big Red",
+     "posts_here": 4,
      "last_q": null,
      "days_since": null
     },
@@ -7063,12 +7177,6 @@
      "days_since": 448
     },
     {
-     "name": "Big Red",
-     "posts_here": 3,
-     "last_q": null,
-     "days_since": null
-    },
-    {
      "name": "The Joker",
      "posts_here": 3,
      "last_q": "2026-04-02",
@@ -7076,6 +7184,12 @@
     },
     {
      "name": "Bobby Boucher",
+     "posts_here": 2,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Charmin",
      "posts_here": 2,
      "last_q": null,
      "days_since": null
@@ -7196,12 +7310,6 @@
     },
     {
      "name": "Gibraltar",
-     "posts_here": 0,
-     "last_q": null,
-     "days_since": null
-    },
-    {
-     "name": "Hitchhiker",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -7368,7 +7476,7 @@
      "name": "9-Lives",
      "qs": 4,
      "last_q": "2026-12-03",
-     "regular": false
+     "regular": true
     },
     {
      "name": "Biner",
@@ -7393,6 +7501,12 @@
      "qs": 2,
      "last_q": "2026-10-29",
      "regular": true
+    },
+    {
+     "name": "Hitchhiker",
+     "qs": 1,
+     "last_q": "2026-12-17",
+     "regular": false
     },
     {
      "name": "The Chicken Little",
@@ -7478,8 +7592,8 @@
    "candidates": [
     {
      "name": "9-Lives",
-     "attended": 10,
-     "rate": 0.417,
+     "attended": 11,
+     "rate": 0.44,
      "qs_here": 4,
      "q_aos": 1,
      "first_seen": "2025-08-09",
@@ -7488,8 +7602,8 @@
     },
     {
      "name": "Hobbit",
-     "attended": 17,
-     "rate": 0.708,
+     "attended": 18,
+     "rate": 0.72,
      "qs_here": 1,
      "q_aos": 3,
      "first_seen": "2025-08-12",
@@ -7867,6 +7981,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Cousin IT",
      "posts_here": 0,
      "last_q": null,
@@ -8006,6 +8126,12 @@
     },
     {
      "name": "Theismann",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -8337,6 +8463,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Cheap Trick",
      "posts_here": 0,
      "last_q": null,
@@ -8632,6 +8764,12 @@
     },
     {
      "name": "Traffic Cone",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -9149,6 +9287,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Cousin IT",
      "posts_here": 0,
      "last_q": null,
@@ -9264,6 +9408,12 @@
     },
     {
      "name": "Triple Lindy",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -10358,6 +10508,12 @@
      "days_since": 275
     },
     {
+     "name": "Charmin",
+     "posts_here": 3,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Earhart",
      "posts_here": 3,
      "last_q": null,
@@ -11275,6 +11431,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Compound W",
      "posts_here": 0,
      "last_q": null,
@@ -11408,6 +11570,12 @@
     },
     {
      "name": "Traffic Cone",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -11940,6 +12108,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Compound W",
      "posts_here": 0,
      "last_q": null,
@@ -12169,6 +12343,12 @@
     },
     {
      "name": "Triple Lindy",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -12615,6 +12795,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Clockwork",
      "posts_here": 0,
      "last_q": null,
@@ -12760,6 +12946,12 @@
     },
     {
      "name": "Traffic Cone",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -13185,6 +13377,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Franklin",
      "posts_here": 1,
      "last_q": null,
@@ -13462,6 +13660,12 @@
     },
     {
      "name": "The Chicken Little",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Two Factor",
      "posts_here": 0,
      "last_q": null,
      "days_since": null
@@ -13885,6 +14089,12 @@
      "days_since": null
     },
     {
+     "name": "Charmin",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Clockwork",
      "posts_here": 0,
      "last_q": null,
@@ -14059,6 +14269,12 @@
      "days_since": null
     },
     {
+     "name": "Two Factor",
+     "posts_here": 0,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Yahoo",
      "posts_here": 0,
      "last_q": null,
@@ -14192,6 +14408,6 @@
    "q_sheet_url": "https://docs.google.com/spreadsheets/d/13aEBXExY-04Lq8cCtnqIeOhaxSDh0CGuUPY9vrYW8Io/edit#gid=1972411165"
   }
  ],
- "upcoming_qs_as_of": "2026-12-17T13:59:15+00:00",
- "refreshed_at": "2026-12-17T13:59:15+00:00"
+ "upcoming_qs_as_of": "2026-12-17T20:00:33+00:00",
+ "refreshed_at": "2026-12-17T20:00:33+00:00"
 }
