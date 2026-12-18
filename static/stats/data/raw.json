@@ -18230,5 +18230,9 @@
 {"Date": "2026-12-17", "Name": "Old Maid", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-17 17:47:27", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-17", "Name": "QWERTY", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-17 17:47:27", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-17", "Name": "Slim Shady", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-17 17:47:27", "SourceFile": "Attendance!C"},
-{"Date": "2026-12-17", "Name": "Yahoo", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-17 17:47:27", "SourceFile": "Attendance!C"}
+{"Date": "2026-12-17", "Name": "Yahoo", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-17 17:47:27", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-18", "Name": "Banana Seat (F3SW)", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-18 13:35:13", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-18", "Name": "Breach", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-18 13:35:13", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-18", "Name": "Cadence", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-18 13:35:13", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-18", "Name": "Pinto", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-18 13:35:13", "SourceFile": "BigQuery:analytics.attendance_info"}
 ]
