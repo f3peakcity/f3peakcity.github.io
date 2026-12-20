@@ -18304,5 +18304,8 @@
 {"Date": "2026-12-19", "Name": "Hitchhiker", "Site": "Umstead Trails Collaborative", "Role": "P", "ImportedAt": "2026-12-20 13:00:12", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-19", "Name": "Pierogi", "Site": "Umstead Trails Collaborative", "Role": "P", "ImportedAt": "2026-12-20 13:58:41", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-19", "Name": "Tea Party (Carpex)", "Site": "Umstead Trails Collaborative", "Role": "P", "ImportedAt": "2026-12-20 13:58:41", "SourceFile": "Attendance!C"},
-{"Date": "2026-12-20", "Name": "Breach", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-20 13:00:12", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-12-20", "Name": "Breach", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-20 13:00:12", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-20", "Name": "Iceman", "Site": "Shieldlock", "Role": "P", "ImportedAt": "2026-12-20 17:01:01", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-20", "Name": "Jockey", "Site": "Shieldlock", "Role": "P", "ImportedAt": "2026-12-20 17:01:01", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-20", "Name": "Squeeze Bag", "Site": "Shieldlock", "Role": "P", "ImportedAt": "2026-12-20 17:01:01", "SourceFile": "Attendance!C"}
 ]
