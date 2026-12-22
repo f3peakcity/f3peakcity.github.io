@@ -18376,6 +18376,8 @@
 {"Date": "2026-12-22", "Name": "Sunny", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-22 14:45:48", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-22", "Name": "Tiny Arms", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-22 14:45:48", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-22", "Name": "Tolstoy", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-22 14:45:48", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-22", "Name": "Vortex (Raleigh)", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-22 15:28:16", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-22", "Name": "Glizzy", "Site": "Ruck this Way", "Role": "P", "ImportedAt": "2026-12-22 15:28:16", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-22", "Name": "Quitter", "Site": "Ruck this Way", "Role": "Q", "ImportedAt": "2026-12-22 14:45:48", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-22", "Name": "Shocker", "Site": "Ruck this Way", "Role": "P", "ImportedAt": "2026-12-22 14:45:48", "SourceFile": "BigQuery:analytics.attendance_info"}
 ]
