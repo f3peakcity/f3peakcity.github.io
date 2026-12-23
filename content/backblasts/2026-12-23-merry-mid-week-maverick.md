@@ -4,30 +4,20 @@ date: 2026-12-23
 author: Imp
 AOs: ["7th-inning-stretch"]
 pax: ["CLOCKWORK", "ROONEY", "JOCKEY", "I-BEAM", "MR. SAFETY", "ZERO DROP", "HITCHHIKER", "IMP"]
-bigimg: [{ src: "/img/backblasts/maverick/merry-maverick-victorian.jpg" }]
+bigimg: [{ src: "/img/backblasts/maverick/merry-maverick-manga.jpg" }]
 ---
 
 > Five PAX departed into the 0500 gloom for an ✈️-shaped 8-ish mile run—and met the three Ghosts of Christmas along the way.
 
-![Merry Mid-Week Maverick — Victorian Christmas Card](/img/backblasts/maverick/merry-maverick-victorian.jpg)
-
-**DATE:** 2026-12-23  
-**AO:** 7th Inning Stretch  
-**Q:** Imp  
-**PAX:** Clockwork, Rooney, Jockey, I-Beam, Mr. Safety, Zero Drop, Hitchhiker, Imp  
-**FNGs:** None  
-**COUNT:** 8  
-**Route:** [The Maverick (Strava)](https://www.strava.com/routes/3547721979233902966)
-
 ## The Journey Begins
 
-Five PAX showed up to run the ✈️-shaped 8-ish mile route we call [“The Maverick.”](https://www.strava.com/routes/3547721979233902966) Little did we know as we departed at 0500 that we would encounter the same three ghosts as Ebenezer Scrooge along our journey.
+Five PAX showed up to run the ✈️-shaped 8-ish mile route we call [`The Maverick`](https://www.strava.com/routes/3547721979233902966). Little did we know as we departed at 0500 that we would encounter the same three ghosts as Ebenezer Scrooge along our journey.
 
 The first 3 miles passed very quickly as **Jockey** and **Hitchhiker** set a blazing pace down Olde Raleigh Rd. and through the greenway. **I-Beam** and **Zero Drop** circled back for YHC mainly to hear stories of Apex Parks & Rec Basketball glory. Soon we would encounter the Spirits that would help us remember the true joy of this special time of year.
 
 ## The Three Spirits of the Maverick
 
-![Merry Mid-Week Maverick — Manga Edition](/img/backblasts/maverick/merry-maverick-manga.jpg)
+![Merry Mid-Week Maverick](/img/backblasts/maverick/merry-maverick-manga.jpg)
 
 ### The Ghost of Christmas Past
 
