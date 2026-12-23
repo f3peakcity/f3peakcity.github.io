@@ -4,7 +4,7 @@ date: 2026-12-23
 author: Imp
 AOs: ["7th-inning-stretch"]
 pax: ["CLOCKWORK", "ROONEY", "JOCKEY", "I-BEAM", "MR. SAFETY", "ZERO DROP", "HITCHHIKER", "IMP"]
-bigimg: [{ src: "/img/backblasts/maverick/merry-maverick-manga.jpg" }]
+bigimg: [{ src: "/img/backblasts/maverick/merry-maverick-victorian.jpg" }]
 ---
 
 > Five PAX departed into the 0500 gloom for an ✈️-shaped 8-ish mile run—and met the three Ghosts of Christmas along the way.
