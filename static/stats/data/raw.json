@@ -18394,14 +18394,17 @@
 {"Date": "2026-12-23", "Name": "Bumper Sticker", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Cataracts", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Decal", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-23", "Name": "Doggy Paddle", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 15:24:36", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-23", "Name": "Hail Naw", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Henny Penny", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Maestro", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Red Ryder", "Site": "Lion's Den", "Role": "Q", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Triple Lindy", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Bobby Boucher", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-23", "Name": "Bolton", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-23 15:24:36", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-23", "Name": "Brownout", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Honeycomb", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-23", "Name": "Ottoman", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
-{"Date": "2026-12-23", "Name": "Squeeze Bag", "Site": "The Foundry", "Role": "Q", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-12-23", "Name": "Squeeze Bag", "Site": "The Foundry", "Role": "Q", "ImportedAt": "2026-12-23 14:36:53", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-23", "Name": "Stone Age", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-23 15:24:36", "SourceFile": "Attendance!C"}
 ]
