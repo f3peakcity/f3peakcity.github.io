@@ -18429,6 +18429,7 @@
 {"Date": "2026-12-24", "Name": "Sky Blue", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-24 14:36:34", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-24", "Name": "Malware", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-24 14:36:34", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-24", "Name": "Sputnik", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-24 14:36:34", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-24", "Name": "WahWah", "Site": "Bounty Hunters", "Role": "P", "ImportedAt": "2026-12-24 15:18:11", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-24", "Name": "Wahoo", "Site": "Bounty Hunters", "Role": "Q", "ImportedAt": "2026-12-24 14:36:34", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-24", "Name": "Cheap Trick", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-24 14:36:34", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-24", "Name": "Clockwork", "Site": "Hot for Teacher", "Role": "Q", "ImportedAt": "2026-12-24 14:36:34", "SourceFile": "BigQuery:analytics.attendance_info"},
