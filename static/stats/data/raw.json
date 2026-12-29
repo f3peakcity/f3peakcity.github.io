@@ -18480,6 +18480,7 @@
 {"Date": "2026-12-28", "Name": "Big Red", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "Cadence", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "McCants", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-28", "Name": "One D", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "Pivot", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "Shut-In", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "Sky Blue", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
@@ -18495,5 +18496,17 @@
 {"Date": "2026-12-28", "Name": "Maestro", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "Squeeze Bag", "Site": "Off The Rails", "Role": "Q", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-28", "Name": "Tolstoy", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
-{"Date": "2026-12-28", "Name": "Yahoo", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-12-28", "Name": "Yahoo", "Site": "Off The Rails", "Role": "P", "ImportedAt": "2026-12-28 17:27:46", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Crimson", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Disco Duck", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "McCants", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Pinto", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Vegemite", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "WWW", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Chalupa", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Egon", "Site": "Pump Fiction", "Role": "Q", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Mama's Boy", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Orphan", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Silver fox", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-29", "Name": "Sunny", "Site": "Pump Fiction", "Role": "P", "ImportedAt": "2026-12-29 15:35:09", "SourceFile": "BigQuery:analytics.attendance_info"}
 ]
