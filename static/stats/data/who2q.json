@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28",
+ "generated_at": "2026-12-29",
  "params": {
   "window_weeks": 12,
   "regular_threshold": 0.3,
@@ -19,133 +19,133 @@
     {
      "name": "Squeeze Bag",
      "last_q": "2025-08-06",
-     "days_since": 509,
+     "days_since": 510,
      "attended_in_window": 0
     },
     {
      "name": "Schroeder",
      "last_q": "2025-08-13",
-     "days_since": 502,
+     "days_since": 503,
      "attended_in_window": 0
     },
     {
      "name": "Peaches",
      "last_q": "2025-08-27",
-     "days_since": 488,
+     "days_since": 489,
      "attended_in_window": 0
     },
     {
      "name": "Amway",
      "last_q": "2025-11-19",
-     "days_since": 404,
+     "days_since": 405,
      "attended_in_window": 0
     },
     {
      "name": "Kanki",
      "last_q": "2025-12-17",
-     "days_since": 376,
+     "days_since": 377,
      "attended_in_window": 0
     },
     {
      "name": "Mr. Safety",
      "last_q": "2026-02-04",
-     "days_since": 327,
+     "days_since": 328,
      "attended_in_window": 5
     },
     {
      "name": "Rooney",
      "last_q": "2026-02-18",
-     "days_since": 313,
+     "days_since": 314,
      "attended_in_window": 3
     },
     {
      "name": "Sparks",
      "last_q": "2026-03-18",
-     "days_since": 285,
+     "days_since": 286,
      "attended_in_window": 1
     },
     {
      "name": "Spam",
      "last_q": "2026-04-01",
-     "days_since": 271,
+     "days_since": 272,
      "attended_in_window": 1
     },
     {
      "name": "Yahoo",
      "last_q": "2026-05-20",
-     "days_since": 222,
+     "days_since": 223,
      "attended_in_window": 2
     },
     {
      "name": "Pivot",
      "last_q": "2026-06-17",
-     "days_since": 194,
+     "days_since": 195,
      "attended_in_window": 0
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-07-08",
-     "days_since": 173,
+     "days_since": 174,
      "attended_in_window": 1
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-07-15",
-     "days_since": 166,
+     "days_since": 167,
      "attended_in_window": 0
     },
     {
      "name": "Open Concept",
      "last_q": "2026-07-22",
-     "days_since": 159,
+     "days_since": 160,
      "attended_in_window": 0
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-08-05",
-     "days_since": 145,
+     "days_since": 146,
      "attended_in_window": 1
     },
     {
      "name": "Soft Tail",
      "last_q": "2026-08-12",
-     "days_since": 138,
+     "days_since": 139,
      "attended_in_window": 0
     },
     {
      "name": "Earhart",
      "last_q": "2026-08-26",
-     "days_since": 124,
+     "days_since": 125,
      "attended_in_window": 1
     },
     {
      "name": "Bumper Sticker",
      "last_q": "2026-09-02",
-     "days_since": 117,
+     "days_since": 118,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-09-09",
-     "days_since": 110,
+     "days_since": 111,
      "attended_in_window": 0
     },
     {
      "name": "The Chicken Little",
      "last_q": "2026-09-16",
-     "days_since": 103,
+     "days_since": 104,
      "attended_in_window": 0
     },
     {
      "name": "Santa Maria",
      "last_q": "2026-09-23",
-     "days_since": 96,
+     "days_since": 97,
      "attended_in_window": 1
     },
     {
      "name": "Gibraltar",
      "last_q": "2026-10-14",
-     "days_since": 75,
+     "days_since": 76,
      "attended_in_window": 2
     }
    ],
@@ -162,49 +162,49 @@
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-02-04",
-     "days_since": 327
+     "days_since": 328
     },
     {
      "name": "Jockey",
      "attended": 10,
      "rate": 0.833,
      "last_q": "2026-11-18",
-     "days_since": 40
+     "days_since": 41
     },
     {
      "name": "I-Beam",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-11-25",
-     "days_since": 33
+     "days_since": 34
     },
     {
      "name": "Ramsay",
      "attended": 10,
      "rate": 0.833,
      "last_q": "2026-12-02",
-     "days_since": 26
+     "days_since": 27
     },
     {
      "name": "Clockwork",
      "attended": 10,
      "rate": 0.833,
      "last_q": "2026-12-09",
-     "days_since": 19
+     "days_since": 20
     },
     {
      "name": "Hitchhiker",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-12-16",
-     "days_since": 12
+     "days_since": 13
     },
     {
      "name": "Imp",
      "attended": 11,
      "rate": 0.917,
      "last_q": "2026-12-23",
-     "days_since": 5
+     "days_since": 6
     }
    ],
    "pc_regulars": [
@@ -218,7 +218,7 @@
      "name": "Rooney",
      "posts_here": 5,
      "last_q": "2026-02-18",
-     "days_since": 313
+     "days_since": 314
     },
     {
      "name": "Chalupa",
@@ -248,7 +248,7 @@
      "name": "Yahoo",
      "posts_here": 3,
      "last_q": "2026-05-20",
-     "days_since": 222
+     "days_since": 223
     },
     {
      "name": "Blindside",
@@ -302,7 +302,7 @@
      "name": "Kanki",
      "posts_here": 1,
      "last_q": "2025-12-17",
-     "days_since": 376
+     "days_since": 377
     },
     {
      "name": "Big Red",
@@ -518,7 +518,7 @@
      "name": "Squeeze Bag",
      "posts_here": 0,
      "last_q": "2025-08-06",
-     "days_since": 509
+     "days_since": 510
     }
    ],
    "q_load": [
@@ -674,203 +674,203 @@
   },
   {
    "name": "Beaver Chase",
-   "workouts_in_window": 13,
+   "workouts_in_window": 12,
    "stale_qs": [
     {
      "name": "Mama's Boy",
      "last_q": "2025-09-22",
-     "days_since": 462,
+     "days_since": 463,
      "attended_in_window": 0
     },
     {
      "name": "Sparks",
      "last_q": "2025-09-29",
-     "days_since": 455,
+     "days_since": 456,
      "attended_in_window": 0
     },
     {
      "name": "Theismann",
      "last_q": "2025-11-03",
-     "days_since": 420,
+     "days_since": 421,
      "attended_in_window": 0
     },
     {
      "name": "Hail Naw",
      "last_q": "2025-11-17",
-     "days_since": 406,
+     "days_since": 407,
      "attended_in_window": 0
     },
     {
      "name": "Henny Penny",
      "last_q": "2025-12-29",
-     "days_since": 364,
+     "days_since": 365,
      "attended_in_window": 0
     },
     {
      "name": "Biner",
      "last_q": "2026-01-12",
-     "days_since": 350,
+     "days_since": 351,
      "attended_in_window": 0
     },
     {
      "name": "Bumper Sticker",
      "last_q": "2026-02-09",
-     "days_since": 322,
+     "days_since": 323,
      "attended_in_window": 0
     },
     {
      "name": "4Chan",
      "last_q": "2026-02-12",
-     "days_since": 319,
+     "days_since": 320,
      "attended_in_window": 0
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-03-23",
-     "days_since": 280,
+     "days_since": 281,
      "attended_in_window": 0
     },
     {
      "name": "16 Steves",
      "last_q": "2026-04-20",
-     "days_since": 252,
+     "days_since": 253,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-05-04",
-     "days_since": 238,
+     "days_since": 239,
      "attended_in_window": 0
     },
     {
      "name": "Astro",
      "last_q": "2026-05-18",
-     "days_since": 224,
+     "days_since": 225,
      "attended_in_window": 0
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-07-20",
-     "days_since": 161,
+     "days_since": 162,
      "attended_in_window": 0
     },
     {
      "name": "Clockwork",
      "last_q": "2026-07-27",
-     "days_since": 154,
-     "attended_in_window": 2
+     "days_since": 155,
+     "attended_in_window": 1
     },
     {
      "name": "Chalupa",
      "last_q": "2026-08-03",
-     "days_since": 147,
+     "days_since": 148,
      "attended_in_window": 0
     },
     {
      "name": "Rooney",
      "last_q": "2026-08-17",
-     "days_since": 133,
+     "days_since": 134,
      "attended_in_window": 1
     },
     {
      "name": "Steaks",
      "last_q": "2026-08-31",
-     "days_since": 119,
+     "days_since": 120,
      "attended_in_window": 1
     },
     {
      "name": "QWERTY",
      "last_q": "2026-09-07",
-     "days_since": 112,
+     "days_since": 113,
      "attended_in_window": 0
     },
     {
      "name": "I-Beam",
      "last_q": "2026-09-14",
-     "days_since": 105,
-     "attended_in_window": 8
+     "days_since": 106,
+     "attended_in_window": 7
     },
     {
      "name": "OTW (On The Way)",
      "last_q": "2026-09-21",
-     "days_since": 98,
+     "days_since": 99,
      "attended_in_window": 0
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-09-28",
-     "days_since": 91,
+     "days_since": 92,
      "attended_in_window": 0
     },
     {
      "name": "Imp",
      "last_q": "2026-10-05",
-     "days_since": 84,
-     "attended_in_window": 11
+     "days_since": 85,
+     "attended_in_window": 10
     },
     {
      "name": "Hitchhiker",
      "last_q": "2026-10-26",
-     "days_since": 63,
-     "attended_in_window": 12
+     "days_since": 64,
+     "attended_in_window": 11
     }
    ],
    "regulars": [
     {
      "name": "I-Beam",
-     "attended": 8,
-     "rate": 0.615,
+     "attended": 7,
+     "rate": 0.583,
      "last_q": "2026-09-14",
-     "days_since": 105
+     "days_since": 106
     },
     {
      "name": "Imp",
-     "attended": 11,
-     "rate": 0.846,
+     "attended": 10,
+     "rate": 0.833,
      "last_q": "2026-10-05",
-     "days_since": 84
+     "days_since": 85
     },
     {
      "name": "Hitchhiker",
-     "attended": 12,
-     "rate": 0.923,
+     "attended": 11,
+     "rate": 0.917,
      "last_q": "2026-10-26",
-     "days_since": 63
+     "days_since": 64
     },
     {
      "name": "Egon",
      "attended": 4,
-     "rate": 0.308,
+     "rate": 0.333,
      "last_q": "2026-11-30",
-     "days_since": 28
+     "days_since": 29
     },
     {
      "name": "Jockey",
      "attended": 9,
-     "rate": 0.692,
+     "rate": 0.75,
      "last_q": "2026-12-07",
-     "days_since": 21
+     "days_since": 22
     },
     {
      "name": "Zero Drop",
-     "attended": 5,
-     "rate": 0.385,
+     "attended": 4,
+     "rate": 0.333,
      "last_q": "2026-12-14",
-     "days_since": 14
+     "days_since": 15
     },
     {
      "name": "Mr. Safety",
-     "attended": 8,
-     "rate": 0.615,
+     "attended": 7,
+     "rate": 0.583,
      "last_q": "2026-12-21",
-     "days_since": 7
+     "days_since": 8
     },
     {
      "name": "Ramsay",
-     "attended": 12,
-     "rate": 0.923,
+     "attended": 11,
+     "rate": 0.917,
      "last_q": "2026-12-28",
-     "days_since": 0
+     "days_since": 1
     }
    ],
    "pc_regulars": [
@@ -899,12 +899,6 @@
      "days_since": null
     },
     {
-     "name": "Old Maid",
-     "posts_here": 2,
-     "last_q": null,
-     "days_since": null
-    },
-    {
      "name": "The Joker",
      "posts_here": 2,
      "last_q": null,
@@ -918,6 +912,12 @@
     },
     {
      "name": "Cheap Trick",
+     "posts_here": 1,
+     "last_q": null,
+     "days_since": null
+    },
+    {
+     "name": "Old Maid",
      "posts_here": 1,
      "last_q": null,
      "days_since": null
@@ -950,7 +950,7 @@
      "name": "Hail Naw",
      "posts_here": 1,
      "last_q": "2025-11-17",
-     "days_since": 406
+     "days_since": 407
     },
     {
      "name": "Big Red",
@@ -1154,56 +1154,56 @@
      "name": "Biner",
      "posts_here": 0,
      "last_q": "2026-01-12",
-     "days_since": 350
+     "days_since": 351
     },
     {
      "name": "Bumper Sticker",
      "posts_here": 0,
      "last_q": "2026-02-09",
-     "days_since": 322
+     "days_since": 323
     },
     {
      "name": "Hamm",
      "posts_here": 0,
      "last_q": "2026-05-04",
-     "days_since": 238
+     "days_since": 239
     },
     {
      "name": "Henny Penny",
      "posts_here": 0,
      "last_q": "2025-12-29",
-     "days_since": 364
+     "days_since": 365
     },
     {
      "name": "Mama's Boy",
      "posts_here": 0,
      "last_q": "2025-09-22",
-     "days_since": 462
+     "days_since": 463
     },
     {
      "name": "Theismann",
      "posts_here": 0,
      "last_q": "2025-11-03",
-     "days_since": 420
+     "days_since": 421
     },
     {
      "name": "Zinfandel",
      "posts_here": 0,
      "last_q": "2026-03-23",
-     "days_since": 280
+     "days_since": 281
     }
    ],
    "q_load": [
     {
-     "name": "Ramsay",
-     "qs": 3,
-     "last_q": "2026-12-28",
-     "regular": true
-    },
-    {
      "name": "Jockey",
      "qs": 3,
      "last_q": "2026-12-07",
+     "regular": true
+    },
+    {
+     "name": "Ramsay",
+     "qs": 2,
+     "last_q": "2026-12-28",
      "regular": true
     },
     {
@@ -1326,8 +1326,8 @@
    "candidates": [
     {
      "name": "Mr. Safety",
-     "attended": 14,
-     "rate": 0.519,
+     "attended": 13,
+     "rate": 0.5,
      "qs_here": 2,
      "q_aos": 4,
      "first_seen": "2025-08-07",
@@ -1336,8 +1336,8 @@
     },
     {
      "name": "Zero Drop",
-     "attended": 12,
-     "rate": 0.444,
+     "attended": 11,
+     "rate": 0.423,
      "qs_here": 2,
      "q_aos": 9,
      "first_seen": "2025-08-07",
@@ -1372,122 +1372,128 @@
     {
      "name": "Charmin",
      "last_q": "2026-02-26",
-     "days_since": 305,
+     "days_since": 306,
      "attended_in_window": 1
     },
     {
      "name": "Malware",
      "last_q": "2026-03-19",
-     "days_since": 284,
+     "days_since": 285,
      "attended_in_window": 8
     },
     {
      "name": "Crimson",
      "last_q": "2026-04-16",
-     "days_since": 256,
+     "days_since": 257,
      "attended_in_window": 1
     },
     {
      "name": "Firedog",
      "last_q": "2026-04-23",
-     "days_since": 249,
+     "days_since": 250,
      "attended_in_window": 0
     },
     {
      "name": "Jigglypuff",
      "last_q": "2026-04-30",
-     "days_since": 242,
+     "days_since": 243,
      "attended_in_window": 0
     },
     {
      "name": "WahWah",
      "last_q": "2026-05-07",
-     "days_since": 235,
+     "days_since": 236,
      "attended_in_window": 1
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-05-28",
-     "days_since": 214,
+     "days_since": 215,
      "attended_in_window": 2
     },
     {
      "name": "Dadbod",
      "last_q": "2026-06-11",
-     "days_since": 200,
+     "days_since": 201,
      "attended_in_window": 2
     },
     {
      "name": "Yahoo",
      "last_q": "2026-06-25",
-     "days_since": 186,
+     "days_since": 187,
      "attended_in_window": 0
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-07-23",
-     "days_since": 158,
+     "days_since": 159,
      "attended_in_window": 2
     },
     {
      "name": "The Joker",
      "last_q": "2026-07-30",
-     "days_since": 151,
+     "days_since": 152,
      "attended_in_window": 4
     },
     {
      "name": "Tolstoy",
      "last_q": "2026-08-06",
-     "days_since": 144,
+     "days_since": 145,
      "attended_in_window": 2
     },
     {
      "name": "Hamm",
      "last_q": "2026-08-13",
-     "days_since": 137,
+     "days_since": 138,
      "attended_in_window": 1
     },
     {
      "name": "Clockwork",
      "last_q": "2026-08-20",
-     "days_since": 130,
+     "days_since": 131,
      "attended_in_window": 0
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-08-27",
-     "days_since": 123,
+     "days_since": 124,
      "attended_in_window": 1
     },
     {
      "name": "Imp",
      "last_q": "2026-09-10",
-     "days_since": 109,
+     "days_since": 110,
      "attended_in_window": 2
     },
     {
      "name": "Silver fox",
      "last_q": "2026-09-17",
-     "days_since": 102,
+     "days_since": 103,
      "attended_in_window": 6
     },
     {
      "name": "Chalupa",
      "last_q": "2026-10-08",
-     "days_since": 81,
+     "days_since": 82,
      "attended_in_window": 9
     },
     {
      "name": "Jockey",
      "last_q": "2026-10-15",
-     "days_since": 74,
+     "days_since": 75,
      "attended_in_window": 2
     },
     {
      "name": "Orphan",
      "last_q": "2026-10-22",
-     "days_since": 67,
+     "days_since": 68,
      "attended_in_window": 1
+    },
+    {
+     "name": "Sputnik",
+     "last_q": "2026-10-29",
+     "days_since": 61,
+     "attended_in_window": 5
     }
    ],
    "regulars": [
@@ -1552,49 +1558,49 @@
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-03-19",
-     "days_since": 284
+     "days_since": 285
     },
     {
      "name": "The Joker",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-07-30",
-     "days_since": 151
+     "days_since": 152
     },
     {
      "name": "Silver fox",
      "attended": 6,
      "rate": 0.5,
      "last_q": "2026-09-17",
-     "days_since": 102
+     "days_since": 103
     },
     {
      "name": "Chalupa",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-10-08",
-     "days_since": 81
+     "days_since": 82
     },
     {
      "name": "Sputnik",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-10-29",
-     "days_since": 60
+     "days_since": 61
     },
     {
      "name": "Egon",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-12-03",
-     "days_since": 25
+     "days_since": 26
     },
     {
      "name": "Rooney",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-12-10",
-     "days_since": 18
+     "days_since": 19
     }
    ],
    "pc_regulars": [
@@ -1632,7 +1638,7 @@
      "name": "Zero Drop",
      "posts_here": 3,
      "last_q": "2026-05-28",
-     "days_since": 214
+     "days_since": 215
     },
     {
      "name": "Biner",
@@ -1854,7 +1860,7 @@
      "name": "Yahoo",
      "posts_here": 0,
      "last_q": "2026-06-25",
-     "days_since": 186
+     "days_since": 187
     }
    ],
    "q_load": [
@@ -2021,259 +2027,259 @@
     {
      "name": "Earhart",
      "last_q": "2025-08-12",
-     "days_since": 503,
+     "days_since": 504,
      "attended_in_window": 3
     },
     {
      "name": "Imp",
      "last_q": "2025-08-20",
-     "days_since": 495,
+     "days_since": 496,
      "attended_in_window": 1
     },
     {
      "name": "Crimson",
      "last_q": "2025-09-02",
-     "days_since": 482,
+     "days_since": 483,
      "attended_in_window": 0
     },
     {
      "name": "Steaks",
      "last_q": "2025-09-30",
-     "days_since": 454,
+     "days_since": 455,
      "attended_in_window": 0
     },
     {
      "name": "Shut-In",
      "last_q": "2025-10-07",
-     "days_since": 447,
+     "days_since": 448,
      "attended_in_window": 0
     },
     {
      "name": "Peaches",
      "last_q": "2025-10-08",
-     "days_since": 446,
+     "days_since": 447,
      "attended_in_window": 0
     },
     {
      "name": "Pet Sounds",
      "last_q": "2025-10-14",
-     "days_since": 440,
+     "days_since": 441,
      "attended_in_window": 0
     },
     {
      "name": "Open Concept",
      "last_q": "2025-10-15",
-     "days_since": 439,
+     "days_since": 440,
      "attended_in_window": 0
     },
     {
      "name": "Burt Reynolds",
      "last_q": "2025-10-21",
-     "days_since": 433,
+     "days_since": 434,
      "attended_in_window": 0
     },
     {
      "name": "Wahoo",
      "last_q": "2025-10-29",
-     "days_since": 425,
+     "days_since": 426,
      "attended_in_window": 0
     },
     {
      "name": "Kanki",
      "last_q": "2025-11-04",
-     "days_since": 419,
+     "days_since": 420,
      "attended_in_window": 0
     },
     {
      "name": "Old Maid",
      "last_q": "2025-11-11",
-     "days_since": 412,
+     "days_since": 413,
      "attended_in_window": 3
     },
     {
      "name": "Henny Penny",
      "last_q": "2025-11-12",
-     "days_since": 411,
+     "days_since": 412,
      "attended_in_window": 0
     },
     {
      "name": "Big Red",
      "last_q": "2025-11-18",
-     "days_since": 405,
+     "days_since": 406,
      "attended_in_window": 0
     },
     {
      "name": "Iceman",
      "last_q": "2025-12-03",
-     "days_since": 390,
+     "days_since": 391,
      "attended_in_window": 0
     },
     {
      "name": "Decal",
      "last_q": "2025-12-09",
-     "days_since": 384,
+     "days_since": 385,
      "attended_in_window": 0
     },
     {
      "name": "Bumper Sticker",
      "last_q": "2025-12-17",
-     "days_since": 376,
+     "days_since": 377,
      "attended_in_window": 0
     },
     {
      "name": "16 Steves",
      "last_q": "2026-01-13",
-     "days_since": 349,
+     "days_since": 350,
      "attended_in_window": 0
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-01-20",
-     "days_since": 342,
+     "days_since": 343,
      "attended_in_window": 0
     },
     {
      "name": "Orphan",
      "last_q": "2026-02-03",
-     "days_since": 328,
+     "days_since": 329,
      "attended_in_window": 0
     },
     {
      "name": "The Joker",
      "last_q": "2026-02-10",
-     "days_since": 321,
+     "days_since": 322,
      "attended_in_window": 0
     },
     {
      "name": "Bobby Boucher",
      "last_q": "2026-02-17",
-     "days_since": 314,
+     "days_since": 315,
      "attended_in_window": 1
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-03-03",
-     "days_since": 300,
+     "days_since": 301,
      "attended_in_window": 1
     },
     {
      "name": "Egon",
      "last_q": "2026-05-05",
-     "days_since": 237,
+     "days_since": 238,
      "attended_in_window": 0
     },
     {
      "name": "Maestro",
      "last_q": "2026-05-12",
-     "days_since": 230,
+     "days_since": 231,
      "attended_in_window": 1
     },
     {
      "name": "Flenderson",
      "last_q": "2026-05-26",
-     "days_since": 216,
+     "days_since": 217,
      "attended_in_window": 0
     },
     {
      "name": "Sour Mash",
      "last_q": "2026-06-02",
-     "days_since": 209,
+     "days_since": 210,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-06-09",
-     "days_since": 202,
+     "days_since": 203,
      "attended_in_window": 1
     },
     {
      "name": "Franklin",
      "last_q": "2026-06-16",
-     "days_since": 195,
+     "days_since": 196,
      "attended_in_window": 1
     },
     {
      "name": "Malware",
      "last_q": "2026-06-23",
-     "days_since": 188,
+     "days_since": 189,
      "attended_in_window": 5
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-07-14",
-     "days_since": 167,
+     "days_since": 168,
      "attended_in_window": 1
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-07-21",
-     "days_since": 160,
+     "days_since": 161,
      "attended_in_window": 2
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-07-28",
-     "days_since": 153,
+     "days_since": 154,
      "attended_in_window": 1
     },
     {
      "name": "Chalupa",
      "last_q": "2026-08-04",
-     "days_since": 146,
+     "days_since": 147,
      "attended_in_window": 0
     },
     {
      "name": "Traffic Cone",
      "last_q": "2026-08-18",
-     "days_since": 132,
+     "days_since": 133,
      "attended_in_window": 6
     },
     {
      "name": "Tolstoy",
      "last_q": "2026-08-25",
-     "days_since": 125,
+     "days_since": 126,
      "attended_in_window": 0
     },
     {
      "name": "Jockey",
      "last_q": "2026-09-01",
-     "days_since": 118,
+     "days_since": 119,
      "attended_in_window": 2
     },
     {
      "name": "QWERTY",
      "last_q": "2026-09-08",
-     "days_since": 111,
+     "days_since": 112,
      "attended_in_window": 0
     },
     {
      "name": "Ramsay",
      "last_q": "2026-09-15",
-     "days_since": 104,
+     "days_since": 105,
      "attended_in_window": 8
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-09-29",
-     "days_since": 90,
+     "days_since": 91,
      "attended_in_window": 2
     },
     {
      "name": "Headgear",
      "last_q": "2026-10-13",
-     "days_since": 76,
+     "days_since": 77,
      "attended_in_window": 1
     },
     {
      "name": "Cataracts",
      "last_q": "2026-10-20",
-     "days_since": 69,
+     "days_since": 70,
      "attended_in_window": 2
     },
     {
      "name": "Hello Kitty",
      "last_q": "2026-10-27",
-     "days_since": 62,
+     "days_since": 63,
      "attended_in_window": 1
     }
    ],
@@ -2290,42 +2296,42 @@
      "attended": 5,
      "rate": 0.455,
      "last_q": "2026-06-23",
-     "days_since": 188
+     "days_since": 189
     },
     {
      "name": "Traffic Cone",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-08-18",
-     "days_since": 132
+     "days_since": 133
     },
     {
      "name": "Ramsay",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-09-15",
-     "days_since": 104
+     "days_since": 105
     },
     {
      "name": "Hitchhiker",
      "attended": 10,
      "rate": 0.909,
      "last_q": "2026-11-03",
-     "days_since": 55
+     "days_since": 56
     },
     {
      "name": "I-Beam",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-11-10",
-     "days_since": 48
+     "days_since": 49
     },
     {
      "name": "Smithers",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-11-24",
-     "days_since": 34
+     "days_since": 35
     }
    ],
    "pc_regulars": [
@@ -2333,13 +2339,13 @@
      "name": "Earhart",
      "posts_here": 6,
      "last_q": "2025-08-12",
-     "days_since": 503
+     "days_since": 504
     },
     {
      "name": "Old Maid",
      "posts_here": 5,
      "last_q": "2025-11-11",
-     "days_since": 412
+     "days_since": 413
     },
     {
      "name": "9-Lives",
@@ -2375,7 +2381,7 @@
      "name": "Triple Lindy",
      "posts_here": 2,
      "last_q": "2026-03-03",
-     "days_since": 300
+     "days_since": 301
     },
     {
      "name": "Clockwork",
@@ -2393,43 +2399,43 @@
      "name": "Franklin",
      "posts_here": 1,
      "last_q": "2026-06-16",
-     "days_since": 195
+     "days_since": 196
     },
     {
      "name": "Hamm",
      "posts_here": 1,
      "last_q": "2026-06-09",
-     "days_since": 202
+     "days_since": 203
     },
     {
      "name": "Imp",
      "posts_here": 1,
      "last_q": "2025-08-20",
-     "days_since": 495
+     "days_since": 496
     },
     {
      "name": "Kanki",
      "posts_here": 1,
      "last_q": "2025-11-04",
-     "days_since": 419
+     "days_since": 420
     },
     {
      "name": "Maestro",
      "posts_here": 1,
      "last_q": "2026-05-12",
-     "days_since": 230
+     "days_since": 231
     },
     {
      "name": "Open Concept",
      "posts_here": 1,
      "last_q": "2025-10-15",
-     "days_since": 439
+     "days_since": 440
     },
     {
      "name": "Orphan",
      "posts_here": 1,
      "last_q": "2026-02-03",
-     "days_since": 328
+     "days_since": 329
     },
     {
      "name": "Blindside",
@@ -2561,67 +2567,67 @@
      "name": "Big Red",
      "posts_here": 0,
      "last_q": "2025-11-18",
-     "days_since": 405
+     "days_since": 406
     },
     {
      "name": "Bumper Sticker",
      "posts_here": 0,
      "last_q": "2025-12-17",
-     "days_since": 376
+     "days_since": 377
     },
     {
      "name": "Decal",
      "posts_here": 0,
      "last_q": "2025-12-09",
-     "days_since": 384
+     "days_since": 385
     },
     {
      "name": "Egon",
      "posts_here": 0,
      "last_q": "2026-05-05",
-     "days_since": 237
+     "days_since": 238
     },
     {
      "name": "Flenderson",
      "posts_here": 0,
      "last_q": "2026-05-26",
-     "days_since": 216
+     "days_since": 217
     },
     {
      "name": "Henny Penny",
      "posts_here": 0,
      "last_q": "2025-11-12",
-     "days_since": 411
+     "days_since": 412
     },
     {
      "name": "Shut-In",
      "posts_here": 0,
      "last_q": "2025-10-07",
-     "days_since": 447
+     "days_since": 448
     },
     {
      "name": "Steaks",
      "posts_here": 0,
      "last_q": "2025-09-30",
-     "days_since": 454
+     "days_since": 455
     },
     {
      "name": "The Joker",
      "posts_here": 0,
      "last_q": "2026-02-10",
-     "days_since": 321
+     "days_since": 322
     },
     {
      "name": "Wahoo",
      "posts_here": 0,
      "last_q": "2025-10-29",
-     "days_since": 425
+     "days_since": 426
     },
     {
      "name": "Zinfandel",
      "posts_here": 0,
      "last_q": "2026-01-20",
-     "days_since": 342
+     "days_since": 343
     }
    ],
    "q_load": [
@@ -2777,10 +2783,6 @@
    ],
    "upcoming_qs": [
     {
-     "date": "2026-12-29",
-     "q": "Hitchhiker"
-    },
-    {
      "date": "2027-01-05",
      "q": null
     },
@@ -2790,6 +2792,10 @@
     },
     {
      "date": "2027-01-19",
+     "q": null
+    },
+    {
+     "date": "2027-01-26",
      "q": null
     }
    ],
@@ -2802,175 +2808,175 @@
     {
      "name": "Ramsay",
      "last_q": "2025-11-14",
-     "days_since": 409,
+     "days_since": 410,
      "attended_in_window": 9
     },
     {
      "name": "Chalupa",
      "last_q": "2025-11-21",
-     "days_since": 402,
+     "days_since": 403,
      "attended_in_window": 0
     },
     {
      "name": "Decal",
      "last_q": "2025-11-26",
-     "days_since": 397,
+     "days_since": 398,
      "attended_in_window": 1
     },
     {
      "name": "Silver fox",
      "last_q": "2025-12-19",
-     "days_since": 374,
+     "days_since": 375,
      "attended_in_window": 0
     },
     {
      "name": "Egon",
      "last_q": "2026-01-02",
-     "days_since": 360,
+     "days_since": 361,
      "attended_in_window": 1
     },
     {
      "name": "Hamm",
      "last_q": "2026-01-23",
-     "days_since": 339,
+     "days_since": 340,
      "attended_in_window": 9
     },
     {
      "name": "Malware",
      "last_q": "2026-01-30",
-     "days_since": 332,
+     "days_since": 333,
      "attended_in_window": 3
     },
     {
      "name": "Old Maid",
      "last_q": "2026-02-13",
-     "days_since": 318,
+     "days_since": 319,
      "attended_in_window": 7
     },
     {
      "name": "Rooney",
      "last_q": "2026-03-06",
-     "days_since": 297,
+     "days_since": 298,
      "attended_in_window": 4
     },
     {
      "name": "Firedog",
      "last_q": "2026-03-20",
-     "days_since": 283,
+     "days_since": 284,
      "attended_in_window": 0
     },
     {
      "name": "Yahoo",
      "last_q": "2026-03-27",
-     "days_since": 276,
+     "days_since": 277,
      "attended_in_window": 3
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-05-01",
-     "days_since": 241,
+     "days_since": 242,
      "attended_in_window": 7
     },
     {
      "name": "Sour Mash",
      "last_q": "2026-05-08",
-     "days_since": 234,
+     "days_since": 235,
      "attended_in_window": 0
     },
     {
      "name": "Piggly Wiggly",
      "last_q": "2026-05-15",
-     "days_since": 227,
+     "days_since": 228,
      "attended_in_window": 0
     },
     {
      "name": "9-Lives",
      "last_q": "2026-05-25",
-     "days_since": 217,
+     "days_since": 218,
      "attended_in_window": 2
     },
     {
      "name": "Sasquat",
      "last_q": "2026-05-29",
-     "days_since": 213,
+     "days_since": 214,
      "attended_in_window": 4
     },
     {
      "name": "QWERTY",
      "last_q": "2026-06-19",
-     "days_since": 192,
+     "days_since": 193,
      "attended_in_window": 1
     },
     {
      "name": "Jockey",
      "last_q": "2026-07-03",
-     "days_since": 178,
+     "days_since": 179,
      "attended_in_window": 3
     },
     {
      "name": "Iceman",
      "last_q": "2026-07-10",
-     "days_since": 171,
+     "days_since": 172,
      "attended_in_window": 8
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-07-24",
-     "days_since": 157,
+     "days_since": 158,
      "attended_in_window": 4
     },
     {
      "name": "Hail Naw",
      "last_q": "2026-08-07",
-     "days_since": 143,
+     "days_since": 144,
      "attended_in_window": 7
     },
     {
      "name": "High School Musical",
      "last_q": "2026-08-28",
-     "days_since": 122,
+     "days_since": 123,
      "attended_in_window": 0
     },
     {
      "name": "Imp",
      "last_q": "2026-09-04",
-     "days_since": 115,
+     "days_since": 116,
      "attended_in_window": 10
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-09-11",
-     "days_since": 108,
+     "days_since": 109,
      "attended_in_window": 3
     },
     {
      "name": "Cataracts",
      "last_q": "2026-09-18",
-     "days_since": 101,
+     "days_since": 102,
      "attended_in_window": 0
     },
     {
      "name": "Blindside",
      "last_q": "2026-10-02",
-     "days_since": 87,
+     "days_since": 88,
      "attended_in_window": 4
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-10-09",
-     "days_since": 80,
+     "days_since": 81,
      "attended_in_window": 5
     },
     {
      "name": "Biner",
      "last_q": "2026-10-16",
-     "days_since": 73,
+     "days_since": 74,
      "attended_in_window": 3
     },
     {
      "name": "Franklin",
      "last_q": "2026-10-23",
-     "days_since": 66,
+     "days_since": 67,
      "attended_in_window": 4
     }
    ],
@@ -3022,126 +3028,126 @@
      "attended": 9,
      "rate": 0.818,
      "last_q": "2025-11-14",
-     "days_since": 409
+     "days_since": 410
     },
     {
      "name": "Hamm",
      "attended": 9,
      "rate": 0.818,
      "last_q": "2026-01-23",
-     "days_since": 339
+     "days_since": 340
     },
     {
      "name": "Old Maid",
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-02-13",
-     "days_since": 318
+     "days_since": 319
     },
     {
      "name": "Rooney",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-03-06",
-     "days_since": 297
+     "days_since": 298
     },
     {
      "name": "Red Ryder",
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-05-01",
-     "days_since": 241
+     "days_since": 242
     },
     {
      "name": "Sasquat",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-05-29",
-     "days_since": 213
+     "days_since": 214
     },
     {
      "name": "Iceman",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-07-10",
-     "days_since": 171
+     "days_since": 172
     },
     {
      "name": "Zero Drop",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-07-24",
-     "days_since": 157
+     "days_since": 158
     },
     {
      "name": "Hail Naw",
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-08-07",
-     "days_since": 143
+     "days_since": 144
     },
     {
      "name": "Imp",
      "attended": 10,
      "rate": 0.909,
      "last_q": "2026-09-04",
-     "days_since": 115
+     "days_since": 116
     },
     {
      "name": "Blindside",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-10-02",
-     "days_since": 87
+     "days_since": 88
     },
     {
      "name": "Squeeze Bag",
      "attended": 5,
      "rate": 0.455,
      "last_q": "2026-10-09",
-     "days_since": 80
+     "days_since": 81
     },
     {
      "name": "Franklin",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-10-23",
-     "days_since": 66
+     "days_since": 67
     },
     {
      "name": "Clockwork",
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-11-06",
-     "days_since": 52
+     "days_since": 53
     },
     {
      "name": "Headgear",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-11-13",
-     "days_since": 45
+     "days_since": 46
     },
     {
      "name": "Hitchhiker",
      "attended": 10,
      "rate": 0.909,
      "last_q": "2026-11-27",
-     "days_since": 31
+     "days_since": 32
     },
     {
      "name": "Cheap Trick",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-12-11",
-     "days_since": 17
+     "days_since": 18
     },
     {
      "name": "Shut-In",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-12-18",
-     "days_since": 10
+     "days_since": 11
     }
    ],
    "pc_regulars": [
@@ -3149,7 +3155,7 @@
      "name": "9-Lives",
      "posts_here": 10,
      "last_q": "2026-05-25",
-     "days_since": 217
+     "days_since": 218
     },
     {
      "name": "Pongo",
@@ -3173,7 +3179,7 @@
      "name": "Malware",
      "posts_here": 7,
      "last_q": "2026-01-30",
-     "days_since": 332
+     "days_since": 333
     },
     {
      "name": "Henny Penny",
@@ -3215,7 +3221,7 @@
      "name": "Yahoo",
      "posts_here": 5,
      "last_q": "2026-03-27",
-     "days_since": 276
+     "days_since": 277
     },
     {
      "name": "Compound W",
@@ -3269,13 +3275,13 @@
      "name": "Decal",
      "posts_here": 2,
      "last_q": "2025-11-26",
-     "days_since": 397
+     "days_since": 398
     },
     {
      "name": "Egon",
      "posts_here": 2,
      "last_q": "2026-01-02",
-     "days_since": 360
+     "days_since": 361
     },
     {
      "name": "Bullwinkle",
@@ -3311,7 +3317,7 @@
      "name": "QWERTY",
      "posts_here": 1,
      "last_q": "2026-06-19",
-     "days_since": 192
+     "days_since": 193
     },
     {
      "name": "Big Red",
@@ -3389,13 +3395,13 @@
      "name": "Chalupa",
      "posts_here": 0,
      "last_q": "2025-11-21",
-     "days_since": 402
+     "days_since": 403
     },
     {
      "name": "Silver fox",
      "posts_here": 0,
      "last_q": "2025-12-19",
-     "days_since": 374
+     "days_since": 375
     }
    ],
    "q_load": [
@@ -3593,181 +3599,181 @@
     {
      "name": "Biner",
      "last_q": "2026-01-24",
-     "days_since": 338,
+     "days_since": 339,
      "attended_in_window": 7
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-02-07",
-     "days_since": 324,
+     "days_since": 325,
      "attended_in_window": 4
     },
     {
      "name": "Sour Mash",
      "last_q": "2026-02-14",
-     "days_since": 317,
+     "days_since": 318,
      "attended_in_window": 0
     },
     {
      "name": "Earhart",
      "last_q": "2026-02-21",
-     "days_since": 310,
+     "days_since": 311,
      "attended_in_window": 9
     },
     {
      "name": "Hello Kitty",
      "last_q": "2026-02-28",
-     "days_since": 303,
+     "days_since": 304,
      "attended_in_window": 0
     },
     {
      "name": "Burt Reynolds",
      "last_q": "2026-03-14",
-     "days_since": 289,
+     "days_since": 290,
      "attended_in_window": 1
     },
     {
      "name": "High School Musical",
      "last_q": "2026-04-04",
-     "days_since": 268,
+     "days_since": 269,
      "attended_in_window": 0
     },
     {
      "name": "Gump",
      "last_q": "2026-04-11",
-     "days_since": 261,
+     "days_since": 262,
      "attended_in_window": 0
     },
     {
      "name": "Loom",
      "last_q": "2026-04-18",
-     "days_since": 254,
+     "days_since": 255,
      "attended_in_window": 1
     },
     {
      "name": "Sky Blue",
      "last_q": "2026-04-25",
-     "days_since": 247,
+     "days_since": 248,
      "attended_in_window": 0
     },
     {
      "name": "Cadence",
      "last_q": "2026-05-02",
-     "days_since": 240,
+     "days_since": 241,
      "attended_in_window": 0
     },
     {
      "name": "Sunshine",
      "last_q": "2026-05-09",
-     "days_since": 233,
+     "days_since": 234,
      "attended_in_window": 0
     },
     {
      "name": "Ramsay",
      "last_q": "2026-05-16",
-     "days_since": 226,
+     "days_since": 227,
      "attended_in_window": 0
     },
     {
      "name": "Jockey",
      "last_q": "2026-05-23",
-     "days_since": 219,
+     "days_since": 220,
      "attended_in_window": 6
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-06-06",
-     "days_since": 205,
+     "days_since": 206,
      "attended_in_window": 0
     },
     {
      "name": "Big Red",
      "last_q": "2026-06-13",
-     "days_since": 198,
+     "days_since": 199,
      "attended_in_window": 0
     },
     {
      "name": "Compound W",
      "last_q": "2026-06-20",
-     "days_since": 191,
+     "days_since": 192,
      "attended_in_window": 1
     },
     {
      "name": "Maestro",
      "last_q": "2026-07-04",
-     "days_since": 177,
+     "days_since": 178,
      "attended_in_window": 3
     },
     {
      "name": "Astro",
      "last_q": "2026-07-11",
-     "days_since": 170,
+     "days_since": 171,
      "attended_in_window": 0
     },
     {
      "name": "OTW (On The Way)",
      "last_q": "2026-07-18",
-     "days_since": 163,
+     "days_since": 164,
      "attended_in_window": 0
     },
     {
      "name": "Kitty Litter",
      "last_q": "2026-07-25",
-     "days_since": 156,
+     "days_since": 157,
      "attended_in_window": 0
     },
     {
      "name": "Chalupa",
      "last_q": "2026-08-01",
-     "days_since": 149,
+     "days_since": 150,
      "attended_in_window": 9
     },
     {
      "name": "Amway",
      "last_q": "2026-08-08",
-     "days_since": 142,
+     "days_since": 143,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-08-29",
-     "days_since": 121,
+     "days_since": 122,
      "attended_in_window": 0
     },
     {
      "name": "Tolstoy",
      "last_q": "2026-09-05",
-     "days_since": 114,
+     "days_since": 115,
      "attended_in_window": 4
     },
     {
      "name": "Egon",
      "last_q": "2026-09-12",
-     "days_since": 107,
+     "days_since": 108,
      "attended_in_window": 1
     },
     {
      "name": "Old Maid",
      "last_q": "2026-09-19",
-     "days_since": 100,
+     "days_since": 101,
      "attended_in_window": 5
     },
     {
      "name": "Astronomer",
      "last_q": "2026-09-26",
-     "days_since": 93,
+     "days_since": 94,
      "attended_in_window": 0
     },
     {
      "name": "Franklin",
      "last_q": "2026-10-03",
-     "days_since": 86,
+     "days_since": 87,
      "attended_in_window": 8
     },
     {
      "name": "Shut-In",
      "last_q": "2026-10-24",
-     "days_since": 65,
+     "days_since": 66,
      "attended_in_window": 4
     }
    ],
@@ -3854,91 +3860,91 @@
      "attended": 7,
      "rate": 0.583,
      "last_q": "2026-01-24",
-     "days_since": 338
+     "days_since": 339
     },
     {
      "name": "Squeeze Bag",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-02-07",
-     "days_since": 324
+     "days_since": 325
     },
     {
      "name": "Earhart",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-02-21",
-     "days_since": 310
+     "days_since": 311
     },
     {
      "name": "Jockey",
      "attended": 6,
      "rate": 0.5,
      "last_q": "2026-05-23",
-     "days_since": 219
+     "days_since": 220
     },
     {
      "name": "Chalupa",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-08-01",
-     "days_since": 149
+     "days_since": 150
     },
     {
      "name": "Tolstoy",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-09-05",
-     "days_since": 114
+     "days_since": 115
     },
     {
      "name": "Old Maid",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-09-19",
-     "days_since": 100
+     "days_since": 101
     },
     {
      "name": "Franklin",
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-10-03",
-     "days_since": 86
+     "days_since": 87
     },
     {
      "name": "Shut-In",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-10-24",
-     "days_since": 65
+     "days_since": 66
     },
     {
      "name": "Cataracts",
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-10-31",
-     "days_since": 58
+     "days_since": 59
     },
     {
      "name": "Sputnik",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-11-21",
-     "days_since": 37
+     "days_since": 38
     },
     {
      "name": "Clockwork",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-12-05",
-     "days_since": 23
+     "days_since": 24
     },
     {
      "name": "Henny Penny",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-12-19",
-     "days_since": 9
+     "days_since": 10
     }
    ],
    "pc_regulars": [
@@ -4000,7 +4006,7 @@
      "name": "Big Red",
      "posts_here": 4,
      "last_q": "2026-06-13",
-     "days_since": 198
+     "days_since": 199
     },
     {
      "name": "Digorno",
@@ -4024,7 +4030,7 @@
      "name": "Compound W",
      "posts_here": 3,
      "last_q": "2026-06-20",
-     "days_since": 191
+     "days_since": 192
     },
     {
      "name": "Bullwinkle",
@@ -4102,7 +4108,7 @@
      "name": "Triple Lindy",
      "posts_here": 1,
      "last_q": "2026-06-06",
-     "days_since": 205
+     "days_since": 206
     },
     {
      "name": "Bolton (Nomad)",
@@ -4186,7 +4192,7 @@
      "name": "Ramsay",
      "posts_here": 0,
      "last_q": "2026-05-16",
-     "days_since": 226
+     "days_since": 227
     }
    ],
    "q_load": [
@@ -4380,157 +4386,157 @@
     {
      "name": "Triple Lindy",
      "last_q": "2026-01-06",
-     "days_since": 356,
+     "days_since": 357,
      "attended_in_window": 2
     },
     {
      "name": "Orphan",
      "last_q": "2026-01-20",
-     "days_since": 342,
+     "days_since": 343,
      "attended_in_window": 1
     },
     {
      "name": "Sooey",
      "last_q": "2026-01-27",
-     "days_since": 335,
+     "days_since": 336,
      "attended_in_window": 1
     },
     {
      "name": "Hello Kitty",
      "last_q": "2026-02-10",
-     "days_since": 321,
+     "days_since": 322,
      "attended_in_window": 0
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-02-17",
-     "days_since": 314,
+     "days_since": 315,
      "attended_in_window": 1
     },
     {
      "name": "Smithers",
      "last_q": "2026-02-24",
-     "days_since": 307,
+     "days_since": 308,
      "attended_in_window": 3
     },
     {
      "name": "Big Red",
      "last_q": "2026-03-10",
-     "days_since": 293,
+     "days_since": 294,
      "attended_in_window": 4
     },
     {
      "name": "Soft Tail",
      "last_q": "2026-04-07",
-     "days_since": 265,
+     "days_since": 266,
      "attended_in_window": 2
     },
     {
      "name": "Headgear",
      "last_q": "2026-04-14",
-     "days_since": 258,
+     "days_since": 259,
      "attended_in_window": 8
     },
     {
      "name": "Firedog",
      "last_q": "2026-05-05",
-     "days_since": 237,
+     "days_since": 238,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-05-19",
-     "days_since": 223,
+     "days_since": 224,
      "attended_in_window": 2
     },
     {
      "name": "Egon",
      "last_q": "2026-05-26",
-     "days_since": 216,
+     "days_since": 217,
      "attended_in_window": 1
     },
     {
      "name": "Pierogi",
      "last_q": "2026-06-23",
-     "days_since": 188,
+     "days_since": 189,
      "attended_in_window": 0
     },
     {
      "name": "F3 Yoda",
      "last_q": "2026-06-30",
-     "days_since": 181,
+     "days_since": 182,
      "attended_in_window": 0
     },
     {
      "name": "Hitchhiker",
      "last_q": "2026-07-06",
-     "days_since": 175,
+     "days_since": 176,
      "attended_in_window": 1
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-07-07",
-     "days_since": 174,
+     "days_since": 175,
      "attended_in_window": 1
     },
     {
      "name": "Imp",
      "last_q": "2026-08-04",
-     "days_since": 146,
+     "days_since": 147,
      "attended_in_window": 6
     },
     {
      "name": "Hail Naw",
      "last_q": "2026-08-18",
-     "days_since": 132,
+     "days_since": 133,
      "attended_in_window": 3
     },
     {
      "name": "Side effect",
      "last_q": "2026-08-25",
-     "days_since": 125,
+     "days_since": 126,
      "attended_in_window": 1
     },
     {
      "name": "Chalupa",
      "last_q": "2026-09-01",
-     "days_since": 118,
+     "days_since": 119,
      "attended_in_window": 5
     },
     {
      "name": "16 Steves",
      "last_q": "2026-09-08",
-     "days_since": 111,
+     "days_since": 112,
      "attended_in_window": 3
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-09-15",
-     "days_since": 104,
+     "days_since": 105,
      "attended_in_window": 1
     },
     {
      "name": "Rooney",
      "last_q": "2026-09-29",
-     "days_since": 90,
+     "days_since": 91,
      "attended_in_window": 2
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-10-13",
-     "days_since": 76,
+     "days_since": 77,
      "attended_in_window": 1
     },
     {
      "name": "The Chicken Little",
      "last_q": "2026-10-20",
-     "days_since": 69,
+     "days_since": 70,
      "attended_in_window": 5
     },
     {
      "name": "Kanki",
      "last_q": "2026-10-27",
-     "days_since": 62,
+     "days_since": 63,
      "attended_in_window": 8
     }
    ],
@@ -4589,70 +4595,70 @@
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-03-10",
-     "days_since": 293
+     "days_since": 294
     },
     {
      "name": "Headgear",
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-04-14",
-     "days_since": 258
+     "days_since": 259
     },
     {
      "name": "Imp",
      "attended": 6,
      "rate": 0.5,
      "last_q": "2026-08-04",
-     "days_since": 146
+     "days_since": 147
     },
     {
      "name": "Chalupa",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-09-01",
-     "days_since": 118
+     "days_since": 119
     },
     {
      "name": "The Chicken Little",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-10-20",
-     "days_since": 69
+     "days_since": 70
     },
     {
      "name": "Kanki",
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-10-27",
-     "days_since": 62
+     "days_since": 63
     },
     {
      "name": "The Joker",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-11-03",
-     "days_since": 55
+     "days_since": 56
     },
     {
      "name": "Bumper Sticker",
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-11-17",
-     "days_since": 41
+     "days_since": 42
     },
     {
      "name": "Jockey",
      "attended": 6,
      "rate": 0.5,
      "last_q": "2026-12-01",
-     "days_since": 27
+     "days_since": 28
     },
     {
      "name": "Clockwork",
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-12-08",
-     "days_since": 20
+     "days_since": 21
     }
    ],
    "pc_regulars": [
@@ -4678,7 +4684,7 @@
      "name": "Hamm",
      "posts_here": 5,
      "last_q": "2026-05-19",
-     "days_since": 223
+     "days_since": 224
     },
     {
      "name": "Henny Penny",
@@ -4690,13 +4696,13 @@
      "name": "Smithers",
      "posts_here": 4,
      "last_q": "2026-02-24",
-     "days_since": 307
+     "days_since": 308
     },
     {
      "name": "Triple Lindy",
      "posts_here": 4,
      "last_q": "2026-01-06",
-     "days_since": 356
+     "days_since": 357
     },
     {
      "name": "Blindside",
@@ -4720,7 +4726,7 @@
      "name": "Orphan",
      "posts_here": 3,
      "last_q": "2026-01-20",
-     "days_since": 342
+     "days_since": 343
     },
     {
      "name": "Biner",
@@ -4792,7 +4798,7 @@
      "name": "Soft Tail",
      "posts_here": 2,
      "last_q": "2026-04-07",
-     "days_since": 265
+     "days_since": 266
     },
     {
      "name": "Hobbit",
@@ -4828,19 +4834,19 @@
      "name": "Cheap Trick",
      "posts_here": 1,
      "last_q": "2026-02-17",
-     "days_since": 314
+     "days_since": 315
     },
     {
      "name": "Egon",
      "posts_here": 1,
      "last_q": "2026-05-26",
-     "days_since": 216
+     "days_since": 217
     },
     {
      "name": "Sooey",
      "posts_here": 1,
      "last_q": "2026-01-27",
-     "days_since": 335
+     "days_since": 336
     },
     {
      "name": "Bolton (Nomad)",
@@ -5077,10 +5083,6 @@
    ],
    "upcoming_qs": [
     {
-     "date": "2026-12-29",
-     "q": "Imp"
-    },
-    {
      "date": "2027-01-05",
      "q": null
     },
@@ -5091,6 +5093,10 @@
     {
      "date": "2027-01-19",
      "q": null
+    },
+    {
+     "date": "2027-01-26",
+     "q": "Rooney"
     }
    ],
    "q_sheet_url": "https://docs.google.com/spreadsheets/d/13aEBXExY-04Lq8cCtnqIeOhaxSDh0CGuUPY9vrYW8Io/edit#gid=1309770370"
@@ -5102,157 +5108,157 @@
     {
      "name": "Hamm",
      "last_q": "2025-08-07",
-     "days_since": 508,
+     "days_since": 509,
      "attended_in_window": 0
     },
     {
      "name": "Steaks",
      "last_q": "2025-08-21",
-     "days_since": 494,
+     "days_since": 495,
      "attended_in_window": 0
     },
     {
      "name": "Gump",
      "last_q": "2025-09-04",
-     "days_since": 480,
+     "days_since": 481,
      "attended_in_window": 0
     },
     {
      "name": "PBX",
      "last_q": "2025-09-18",
-     "days_since": 466,
+     "days_since": 467,
      "attended_in_window": 0
     },
     {
      "name": "Pivot",
      "last_q": "2025-10-09",
-     "days_since": 445,
+     "days_since": 446,
      "attended_in_window": 0
     },
     {
      "name": "Two Factor",
      "last_q": "2025-10-16",
-     "days_since": 438,
+     "days_since": 439,
      "attended_in_window": 2
     },
     {
      "name": "Cheap Trick",
      "last_q": "2025-11-13",
-     "days_since": 410,
+     "days_since": 411,
      "attended_in_window": 0
     },
     {
      "name": "Prodigal",
      "last_q": "2025-11-20",
-     "days_since": 403,
+     "days_since": 404,
      "attended_in_window": 0
     },
     {
      "name": "High School Musical",
      "last_q": "2025-12-11",
-     "days_since": 382,
+     "days_since": 383,
      "attended_in_window": 0
     },
     {
      "name": "Kanki",
      "last_q": "2026-02-05",
-     "days_since": 326,
+     "days_since": 327,
      "attended_in_window": 0
     },
     {
      "name": "Cataracts",
      "last_q": "2026-02-12",
-     "days_since": 319,
+     "days_since": 320,
      "attended_in_window": 0
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-04-16",
-     "days_since": 256,
+     "days_since": 257,
      "attended_in_window": 1
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-05-14",
-     "days_since": 228,
+     "days_since": 229,
      "attended_in_window": 2
     },
     {
      "name": "The Count",
      "last_q": "2026-05-21",
-     "days_since": 221,
+     "days_since": 222,
      "attended_in_window": 0
     },
     {
      "name": "Clockwork",
      "last_q": "2026-06-04",
-     "days_since": 207,
+     "days_since": 208,
      "attended_in_window": 2
     },
     {
      "name": "Imp",
      "last_q": "2026-07-02",
-     "days_since": 179,
+     "days_since": 180,
      "attended_in_window": 6
     },
     {
      "name": "Rooney",
      "last_q": "2026-07-23",
-     "days_since": 158,
+     "days_since": 159,
      "attended_in_window": 0
     },
     {
      "name": "F3 Yoda",
      "last_q": "2026-08-13",
-     "days_since": 137,
+     "days_since": 138,
      "attended_in_window": 0
     },
     {
      "name": "Charmin",
      "last_q": "2026-08-27",
-     "days_since": 123,
+     "days_since": 124,
      "attended_in_window": 2
     },
     {
      "name": "Mr. Safety",
      "last_q": "2026-09-03",
-     "days_since": 116,
+     "days_since": 117,
      "attended_in_window": 1
     },
     {
      "name": "Egon",
      "last_q": "2026-09-10",
-     "days_since": 109,
+     "days_since": 110,
      "attended_in_window": 1
     },
     {
      "name": "Biner",
      "last_q": "2026-09-17",
-     "days_since": 102,
+     "days_since": 103,
      "attended_in_window": 0
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-10-01",
-     "days_since": 88,
+     "days_since": 89,
      "attended_in_window": 6
     },
     {
      "name": "Ramsay",
      "last_q": "2026-10-08",
-     "days_since": 81,
+     "days_since": 82,
      "attended_in_window": 1
     },
     {
      "name": "Orphan",
      "last_q": "2026-10-15",
-     "days_since": 74,
+     "days_since": 75,
      "attended_in_window": 8
     },
     {
      "name": "Old Maid",
      "last_q": "2026-10-22",
-     "days_since": 67,
+     "days_since": 68,
      "attended_in_window": 5
     }
    ],
@@ -5262,49 +5268,49 @@
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-07-02",
-     "days_since": 179
+     "days_since": 180
     },
     {
      "name": "Zinfandel",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-10-01",
-     "days_since": 88
+     "days_since": 89
     },
     {
      "name": "Orphan",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-10-15",
-     "days_since": 74
+     "days_since": 75
     },
     {
      "name": "Old Maid",
      "attended": 5,
      "rate": 0.455,
      "last_q": "2026-10-22",
-     "days_since": 67
+     "days_since": 68
     },
     {
      "name": "Hitchhiker",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-11-05",
-     "days_since": 53
+     "days_since": 54
     },
     {
      "name": "Jockey",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-11-19",
-     "days_since": 39
+     "days_since": 40
     },
     {
      "name": "I-Beam",
      "attended": 11,
      "rate": 1.0,
      "last_q": "2026-12-10",
-     "days_since": 18
+     "days_since": 19
     }
    ],
    "pc_regulars": [
@@ -5324,7 +5330,7 @@
      "name": "Clockwork",
      "posts_here": 4,
      "last_q": "2026-06-04",
-     "days_since": 207
+     "days_since": 208
     },
     {
      "name": "Smithers",
@@ -5336,13 +5342,13 @@
      "name": "Squeeze Bag",
      "posts_here": 2,
      "last_q": "2026-05-14",
-     "days_since": 228
+     "days_since": 229
     },
     {
      "name": "Zero Drop",
      "posts_here": 2,
      "last_q": "2026-04-16",
-     "days_since": 256
+     "days_since": 257
     },
     {
      "name": "9-Lives",
@@ -5390,7 +5396,7 @@
      "name": "Cheap Trick",
      "posts_here": 1,
      "last_q": "2025-11-13",
-     "days_since": 410
+     "days_since": 411
     },
     {
      "name": "Big Red",
@@ -5618,25 +5624,25 @@
      "name": "Cataracts",
      "posts_here": 0,
      "last_q": "2026-02-12",
-     "days_since": 319
+     "days_since": 320
     },
     {
      "name": "Hamm",
      "posts_here": 0,
      "last_q": "2025-08-07",
-     "days_since": 508
+     "days_since": 509
     },
     {
      "name": "Kanki",
      "posts_here": 0,
      "last_q": "2026-02-05",
-     "days_since": 326
+     "days_since": 327
     },
     {
      "name": "Steaks",
      "posts_here": 0,
      "last_q": "2025-08-21",
-     "days_since": 494
+     "days_since": 495
     }
    ],
    "q_load": [
@@ -5797,340 +5803,327 @@
   },
   {
    "name": "Hell's Bells",
-   "workouts_in_window": 16,
+   "workouts_in_window": 15,
    "stale_qs": [
     {
      "name": "Shut-In",
      "last_q": "2025-08-06",
-     "days_since": 509,
+     "days_since": 510,
      "attended_in_window": 0
     },
     {
      "name": "Dumas",
      "last_q": "2025-08-11",
-     "days_since": 504,
+     "days_since": 505,
      "attended_in_window": 0
     },
     {
      "name": "Maestro",
      "last_q": "2025-09-17",
-     "days_since": 467,
+     "days_since": 468,
      "attended_in_window": 0
     },
     {
      "name": "Poi",
      "last_q": "2025-09-29",
-     "days_since": 455,
+     "days_since": 456,
      "attended_in_window": 0
     },
     {
      "name": "Ausfahrt",
      "last_q": "2025-10-13",
-     "days_since": 441,
+     "days_since": 442,
      "attended_in_window": 0
     },
     {
      "name": "Rooney",
      "last_q": "2025-10-17",
-     "days_since": 437,
+     "days_since": 438,
      "attended_in_window": 1
     },
     {
      "name": "Adjacent",
      "last_q": "2025-10-20",
-     "days_since": 434,
+     "days_since": 435,
      "attended_in_window": 1
     },
     {
      "name": "Kanki",
      "last_q": "2025-10-22",
-     "days_since": 432,
+     "days_since": 433,
      "attended_in_window": 1
     },
     {
      "name": "Decal",
      "last_q": "2025-10-29",
-     "days_since": 425,
+     "days_since": 426,
      "attended_in_window": 0
     },
     {
      "name": "Zamboni",
      "last_q": "2025-11-12",
-     "days_since": 411,
+     "days_since": 412,
      "attended_in_window": 0
     },
     {
      "name": "Cataracts",
      "last_q": "2025-11-28",
-     "days_since": 395,
+     "days_since": 396,
      "attended_in_window": 0
     },
     {
      "name": "Side effect",
      "last_q": "2025-12-03",
-     "days_since": 390,
+     "days_since": 391,
      "attended_in_window": 0
     },
     {
      "name": "Crimson",
      "last_q": "2025-12-12",
-     "days_since": 381,
+     "days_since": 382,
      "attended_in_window": 1
     },
     {
      "name": "Flounder",
      "last_q": "2025-12-15",
-     "days_since": 378,
+     "days_since": 379,
      "attended_in_window": 0
     },
     {
      "name": "Red Ryder",
      "last_q": "2025-12-18",
-     "days_since": 375,
+     "days_since": 376,
      "attended_in_window": 1
     },
     {
      "name": "Henny Penny",
      "last_q": "2025-12-22",
-     "days_since": 371,
+     "days_since": 372,
      "attended_in_window": 0
     },
     {
      "name": "Go Fasters",
      "last_q": "2026-01-05",
-     "days_since": 357,
+     "days_since": 358,
      "attended_in_window": 0
     },
     {
      "name": "Mama's Boy",
      "last_q": "2026-01-19",
-     "days_since": 343,
+     "days_since": 344,
      "attended_in_window": 1
     },
     {
      "name": "Egon",
      "last_q": "2026-02-02",
-     "days_since": 329,
+     "days_since": 330,
      "attended_in_window": 1
     },
     {
      "name": "Yahoo",
      "last_q": "2026-02-11",
-     "days_since": 320,
+     "days_since": 321,
      "attended_in_window": 0
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-03-16",
-     "days_since": 287,
+     "days_since": 288,
      "attended_in_window": 1
     },
     {
      "name": "Scott Thomas",
      "last_q": "2026-05-11",
-     "days_since": 231,
+     "days_since": 232,
      "attended_in_window": 0
     },
     {
      "name": "The Count",
      "last_q": "2026-06-08",
-     "days_since": 203,
+     "days_since": 204,
      "attended_in_window": 0
     },
     {
      "name": "Hobbit",
      "last_q": "2026-06-12",
-     "days_since": 199,
+     "days_since": 200,
      "attended_in_window": 5
     },
     {
      "name": "Soft Tail",
      "last_q": "2026-06-29",
-     "days_since": 182,
-     "attended_in_window": 6
+     "days_since": 183,
+     "attended_in_window": 5
     },
     {
      "name": "Malware",
      "last_q": "2026-07-06",
-     "days_since": 175,
-     "attended_in_window": 5
+     "days_since": 176,
+     "attended_in_window": 4
     },
     {
      "name": "Theismann",
      "last_q": "2026-07-13",
-     "days_since": 168,
+     "days_since": 169,
      "attended_in_window": 1
     },
     {
      "name": "Momento",
      "last_q": "2026-07-15",
-     "days_since": 166,
+     "days_since": 167,
      "attended_in_window": 4
     },
     {
      "name": "Earhart",
      "last_q": "2026-08-03",
-     "days_since": 147,
+     "days_since": 148,
      "attended_in_window": 8
     },
     {
      "name": "Firedog",
      "last_q": "2026-08-17",
-     "days_since": 133,
-     "attended_in_window": 1
+     "days_since": 134,
+     "attended_in_window": 0
     },
     {
      "name": "Moonwalk",
      "last_q": "2026-08-31",
-     "days_since": 119,
+     "days_since": 120,
      "attended_in_window": 0
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-09-11",
-     "days_since": 108,
+     "days_since": 109,
      "attended_in_window": 1
     },
     {
      "name": "Promo",
      "last_q": "2026-09-21",
-     "days_since": 98,
+     "days_since": 99,
      "attended_in_window": 0
     },
     {
      "name": "McEnroe",
      "last_q": "2026-10-19",
-     "days_since": 70,
-     "attended_in_window": 11
+     "days_since": 71,
+     "attended_in_window": 10
     },
     {
      "name": "Traffic Cone",
      "last_q": "2026-10-26",
-     "days_since": 63,
-     "attended_in_window": 11
+     "days_since": 64,
+     "attended_in_window": 10
     }
    ],
    "regulars": [
     {
      "name": "Bolton (Nomad)",
-     "attended": 7,
-     "rate": 0.438,
+     "attended": 6,
+     "rate": 0.4,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "Donatello",
-     "attended": 8,
-     "rate": 0.5,
+     "attended": 7,
+     "rate": 0.467,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "Hobbit",
      "attended": 5,
-     "rate": 0.312,
+     "rate": 0.333,
      "last_q": "2026-06-12",
-     "days_since": 199
+     "days_since": 200
     },
     {
      "name": "Soft Tail",
-     "attended": 6,
-     "rate": 0.375,
-     "last_q": "2026-06-29",
-     "days_since": 182
-    },
-    {
-     "name": "Malware",
      "attended": 5,
-     "rate": 0.312,
-     "last_q": "2026-07-06",
-     "days_since": 175
+     "rate": 0.333,
+     "last_q": "2026-06-29",
+     "days_since": 183
     },
     {
      "name": "Earhart",
      "attended": 8,
-     "rate": 0.5,
+     "rate": 0.533,
      "last_q": "2026-08-03",
-     "days_since": 147
+     "days_since": 148
     },
     {
      "name": "McEnroe",
-     "attended": 11,
-     "rate": 0.688,
+     "attended": 10,
+     "rate": 0.667,
      "last_q": "2026-10-19",
-     "days_since": 70
+     "days_since": 71
     },
     {
      "name": "Traffic Cone",
-     "attended": 11,
-     "rate": 0.688,
+     "attended": 10,
+     "rate": 0.667,
      "last_q": "2026-10-26",
-     "days_since": 63
+     "days_since": 64
     },
     {
      "name": "Cheap Trick",
-     "attended": 12,
-     "rate": 0.75,
+     "attended": 11,
+     "rate": 0.733,
      "last_q": "2026-11-02",
-     "days_since": 56
+     "days_since": 57
     },
     {
      "name": "Squeeze Bag",
      "attended": 5,
-     "rate": 0.312,
+     "rate": 0.333,
      "last_q": "2026-11-06",
-     "days_since": 52
+     "days_since": 53
     },
     {
      "name": "Kubota",
-     "attended": 9,
-     "rate": 0.562,
+     "attended": 8,
+     "rate": 0.533,
      "last_q": "2026-11-16",
-     "days_since": 42
+     "days_since": 43
     },
     {
      "name": "Wahoo",
-     "attended": 14,
-     "rate": 0.875,
+     "attended": 13,
+     "rate": 0.867,
      "last_q": "2026-11-23",
-     "days_since": 35
+     "days_since": 36
     },
     {
      "name": "Sunny",
      "attended": 10,
-     "rate": 0.625,
+     "rate": 0.667,
      "last_q": "2026-12-18",
-     "days_since": 10
+     "days_since": 11
     },
     {
      "name": "Cousin IT",
-     "attended": 14,
-     "rate": 0.875,
+     "attended": 13,
+     "rate": 0.867,
      "last_q": "2026-12-28",
-     "days_since": 0
+     "days_since": 1
     }
    ],
    "pc_regulars": [
     {
      "name": "Blindside",
-     "posts_here": 10,
+     "posts_here": 9,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "Open Concept",
-     "posts_here": 7,
+     "posts_here": 6,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "The Joker",
-     "posts_here": 7,
-     "last_q": null,
-     "days_since": null
-    },
-    {
-     "name": "Moline",
      "posts_here": 6,
      "last_q": null,
      "days_since": null
@@ -6139,7 +6132,13 @@
      "name": "Zinfandel",
      "posts_here": 6,
      "last_q": "2026-03-16",
-     "days_since": 287
+     "days_since": 288
+    },
+    {
+     "name": "Moline",
+     "posts_here": 5,
+     "last_q": null,
+     "days_since": null
     },
     {
      "name": "Biner",
@@ -6152,12 +6151,6 @@
      "posts_here": 4,
      "last_q": null,
      "days_since": null
-    },
-    {
-     "name": "Mama's Boy",
-     "posts_here": 4,
-     "last_q": "2026-01-19",
-     "days_since": 343
     },
     {
      "name": "Quitter",
@@ -6175,13 +6168,19 @@
      "name": "Kanki",
      "posts_here": 3,
      "last_q": "2025-10-22",
-     "days_since": 432
+     "days_since": 433
+    },
+    {
+     "name": "Mama's Boy",
+     "posts_here": 3,
+     "last_q": "2026-01-19",
+     "days_since": 344
     },
     {
      "name": "Rooney",
      "posts_here": 3,
      "last_q": "2025-10-17",
-     "days_since": 437
+     "days_since": 438
     },
     {
      "name": "9-Lives",
@@ -6211,13 +6210,13 @@
      "name": "Red Ryder",
      "posts_here": 2,
      "last_q": "2025-12-18",
-     "days_since": 375
+     "days_since": 376
     },
     {
      "name": "Shut-In",
      "posts_here": 2,
      "last_q": "2025-08-06",
-     "days_since": 509
+     "days_since": 510
     },
     {
      "name": "Big Red",
@@ -6259,13 +6258,13 @@
      "name": "Cataracts",
      "posts_here": 1,
      "last_q": "2025-11-28",
-     "days_since": 395
+     "days_since": 396
     },
     {
      "name": "Egon",
      "posts_here": 1,
      "last_q": "2026-02-02",
-     "days_since": 329
+     "days_since": 330
     },
     {
      "name": "Brownout",
@@ -6385,25 +6384,25 @@
      "name": "Decal",
      "posts_here": 0,
      "last_q": "2025-10-29",
-     "days_since": 425
+     "days_since": 426
     },
     {
      "name": "Henny Penny",
      "posts_here": 0,
      "last_q": "2025-12-22",
-     "days_since": 371
+     "days_since": 372
     },
     {
      "name": "Maestro",
      "posts_here": 0,
      "last_q": "2025-09-17",
-     "days_since": 467
+     "days_since": 468
     },
     {
      "name": "Yahoo",
      "posts_here": 0,
      "last_q": "2026-02-11",
-     "days_since": 320
+     "days_since": 321
     }
    ],
    "q_load": [
@@ -6525,13 +6524,7 @@
      "name": "Malware",
      "qs": 1,
      "last_q": "2026-07-06",
-     "regular": true
-    },
-    {
-     "name": "Soft Tail",
-     "qs": 1,
-     "last_q": "2026-06-29",
-     "regular": true
+     "regular": false
     }
    ],
    "site_qs": [
@@ -6551,8 +6544,8 @@
    "candidates": [
     {
      "name": "McEnroe",
-     "attended": 19,
-     "rate": 0.543,
+     "attended": 18,
+     "rate": 0.529,
      "qs_here": 1,
      "q_aos": 1,
      "first_seen": "2026-03-18",
@@ -6562,7 +6555,7 @@
     {
      "name": "Sunny",
      "attended": 17,
-     "rate": 0.486,
+     "rate": 0.5,
      "qs_here": 1,
      "q_aos": 1,
      "first_seen": "2026-08-18",
@@ -6597,182 +6590,188 @@
     {
      "name": "16 Steves",
      "last_q": "2025-08-14",
-     "days_since": 501,
+     "days_since": 502,
      "attended_in_window": 1
     },
     {
      "name": "Wahoo",
      "last_q": "2025-09-25",
-     "days_since": 459,
+     "days_since": 460,
      "attended_in_window": 3
     },
     {
      "name": "Cataracts",
      "last_q": "2025-10-09",
-     "days_since": 445,
+     "days_since": 446,
      "attended_in_window": 0
     },
     {
      "name": "Soft Tail",
      "last_q": "2025-10-23",
-     "days_since": 431,
+     "days_since": 432,
      "attended_in_window": 0
     },
     {
      "name": "Egon",
      "last_q": "2025-10-30",
-     "days_since": 424,
+     "days_since": 425,
      "attended_in_window": 0
     },
     {
      "name": "Ramsay",
      "last_q": "2025-11-06",
-     "days_since": 417,
+     "days_since": 418,
      "attended_in_window": 1
     },
     {
      "name": "Hall Pass",
      "last_q": "2025-11-13",
-     "days_since": 410,
+     "days_since": 411,
      "attended_in_window": 0
     },
     {
      "name": "Franklin",
      "last_q": "2025-12-18",
-     "days_since": 375,
+     "days_since": 376,
      "attended_in_window": 1
     },
     {
      "name": "Iceman",
      "last_q": "2026-01-15",
-     "days_since": 347,
+     "days_since": 348,
      "attended_in_window": 0
     },
     {
      "name": "Kanki",
      "last_q": "2026-01-22",
-     "days_since": 340,
+     "days_since": 341,
      "attended_in_window": 0
     },
     {
      "name": "Decal",
      "last_q": "2026-02-05",
-     "days_since": 326,
+     "days_since": 327,
      "attended_in_window": 0
     },
     {
      "name": "QWERTY",
      "last_q": "2026-02-12",
-     "days_since": 319,
+     "days_since": 320,
      "attended_in_window": 10
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-02-19",
-     "days_since": 312,
+     "days_since": 313,
      "attended_in_window": 0
     },
     {
      "name": "I-Beam",
      "last_q": "2026-03-12",
-     "days_since": 291,
+     "days_since": 292,
      "attended_in_window": 0
     },
     {
      "name": "Orphan",
      "last_q": "2026-03-19",
-     "days_since": 284,
+     "days_since": 285,
      "attended_in_window": 0
     },
     {
      "name": "The Joker",
      "last_q": "2026-04-02",
-     "days_since": 270,
+     "days_since": 271,
      "attended_in_window": 0
     },
     {
      "name": "Rooney",
      "last_q": "2026-04-09",
-     "days_since": 263,
+     "days_since": 264,
      "attended_in_window": 0
     },
     {
      "name": "Imp",
      "last_q": "2026-05-07",
-     "days_since": 235,
+     "days_since": 236,
      "attended_in_window": 0
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-05-28",
-     "days_since": 214,
+     "days_since": 215,
      "attended_in_window": 6
     },
     {
      "name": "Earhart",
      "last_q": "2026-06-11",
-     "days_since": 200,
+     "days_since": 201,
      "attended_in_window": 3
     },
     {
      "name": "F3 Yoda",
      "last_q": "2026-06-18",
-     "days_since": 193,
+     "days_since": 194,
      "attended_in_window": 0
     },
     {
      "name": "Two Factor",
      "last_q": "2026-06-25",
-     "days_since": 186,
+     "days_since": 187,
      "attended_in_window": 0
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-07-02",
-     "days_since": 179,
+     "days_since": 180,
      "attended_in_window": 1
     },
     {
      "name": "Hamm",
      "last_q": "2026-07-09",
-     "days_since": 172,
+     "days_since": 173,
      "attended_in_window": 1
     },
     {
      "name": "Yahoo",
      "last_q": "2026-08-13",
-     "days_since": 137,
+     "days_since": 138,
      "attended_in_window": 4
     },
     {
      "name": "Tolstoy",
      "last_q": "2026-09-17",
-     "days_since": 102,
+     "days_since": 103,
      "attended_in_window": 3
     },
     {
      "name": "Hobbit",
      "last_q": "2026-10-01",
-     "days_since": 88,
+     "days_since": 89,
      "attended_in_window": 7
     },
     {
      "name": "Headgear",
      "last_q": "2026-10-08",
-     "days_since": 81,
+     "days_since": 82,
      "attended_in_window": 2
     },
     {
      "name": "Henny Penny",
      "last_q": "2026-10-15",
-     "days_since": 74,
+     "days_since": 75,
      "attended_in_window": 2
     },
     {
      "name": "Moline",
      "last_q": "2026-10-22",
-     "days_since": 67,
+     "days_since": 68,
      "attended_in_window": 8
+    },
+    {
+     "name": "Squeeze Bag",
+     "last_q": "2026-10-29",
+     "days_since": 61,
+     "attended_in_window": 2
     }
    ],
    "regulars": [
@@ -6781,63 +6780,63 @@
      "attended": 10,
      "rate": 0.909,
      "last_q": "2026-02-12",
-     "days_since": 319
+     "days_since": 320
     },
     {
      "name": "Cheap Trick",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-05-28",
-     "days_since": 214
+     "days_since": 215
     },
     {
      "name": "Yahoo",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-08-13",
-     "days_since": 137
+     "days_since": 138
     },
     {
      "name": "Hobbit",
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-10-01",
-     "days_since": 88
+     "days_since": 89
     },
     {
      "name": "Moline",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-10-22",
-     "days_since": 67
+     "days_since": 68
     },
     {
      "name": "Brownout",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-11-12",
-     "days_since": 46
+     "days_since": 47
     },
     {
      "name": "The Chicken Little",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-11-19",
-     "days_since": 39
+     "days_since": 40
     },
     {
      "name": "9-Lives",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-12-03",
-     "days_since": 25
+     "days_since": 26
     },
     {
      "name": "Biner",
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-12-10",
-     "days_since": 18
+     "days_since": 19
     }
    ],
    "pc_regulars": [
@@ -6851,7 +6850,7 @@
      "name": "Earhart",
      "posts_here": 5,
      "last_q": "2026-06-11",
-     "days_since": 200
+     "days_since": 201
     },
     {
      "name": "Big Red",
@@ -6881,13 +6880,13 @@
      "name": "The Joker",
      "posts_here": 3,
      "last_q": "2026-04-02",
-     "days_since": 270
+     "days_since": 271
     },
     {
      "name": "Wahoo",
      "posts_here": 3,
      "last_q": "2025-09-25",
-     "days_since": 459
+     "days_since": 460
     },
     {
      "name": "Quitter",
@@ -6929,31 +6928,31 @@
      "name": "Cataracts",
      "posts_here": 1,
      "last_q": "2025-10-09",
-     "days_since": 445
+     "days_since": 446
     },
     {
      "name": "Franklin",
      "posts_here": 1,
      "last_q": "2025-12-18",
-     "days_since": 375
+     "days_since": 376
     },
     {
      "name": "Ramsay",
      "posts_here": 1,
      "last_q": "2025-11-06",
-     "days_since": 417
+     "days_since": 418
     },
     {
      "name": "Red Ryder",
      "posts_here": 1,
      "last_q": "2026-02-19",
-     "days_since": 312
+     "days_since": 313
     },
     {
      "name": "Rooney",
      "posts_here": 1,
      "last_q": "2026-04-09",
-     "days_since": 263
+     "days_since": 264
     },
     {
      "name": "Bolton (Nomad)",
@@ -7109,43 +7108,43 @@
      "name": "Decal",
      "posts_here": 0,
      "last_q": "2026-02-05",
-     "days_since": 326
+     "days_since": 327
     },
     {
      "name": "Egon",
      "posts_here": 0,
      "last_q": "2025-10-30",
-     "days_since": 424
+     "days_since": 425
     },
     {
      "name": "I-Beam",
      "posts_here": 0,
      "last_q": "2026-03-12",
-     "days_since": 291
+     "days_since": 292
     },
     {
      "name": "Imp",
      "posts_here": 0,
      "last_q": "2026-05-07",
-     "days_since": 235
+     "days_since": 236
     },
     {
      "name": "Kanki",
      "posts_here": 0,
      "last_q": "2026-01-22",
-     "days_since": 340
+     "days_since": 341
     },
     {
      "name": "Orphan",
      "posts_here": 0,
      "last_q": "2026-03-19",
-     "days_since": 284
+     "days_since": 285
     },
     {
      "name": "Soft Tail",
      "posts_here": 0,
      "last_q": "2025-10-23",
-     "days_since": 431
+     "days_since": 432
     }
    ],
    "q_load": [
@@ -7309,163 +7308,163 @@
     {
      "name": "16 Steves",
      "last_q": "2026-02-11",
-     "days_since": 320,
+     "days_since": 321,
      "attended_in_window": 0
     },
     {
      "name": "Yahoo",
      "last_q": "2026-02-25",
-     "days_since": 306,
+     "days_since": 307,
      "attended_in_window": 2
     },
     {
      "name": "Smithers",
      "last_q": "2026-03-04",
-     "days_since": 299,
+     "days_since": 300,
      "attended_in_window": 0
     },
     {
      "name": "Hello Kitty",
      "last_q": "2026-03-11",
-     "days_since": 292,
+     "days_since": 293,
      "attended_in_window": 0
     },
     {
      "name": "Cataracts",
      "last_q": "2026-04-01",
-     "days_since": 271,
+     "days_since": 272,
      "attended_in_window": 2
     },
     {
      "name": "Kitty Litter",
      "last_q": "2026-04-08",
-     "days_since": 264,
+     "days_since": 265,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-04-22",
-     "days_since": 250,
+     "days_since": 251,
      "attended_in_window": 0
     },
     {
      "name": "Decal",
      "last_q": "2026-04-29",
-     "days_since": 243,
+     "days_since": 244,
      "attended_in_window": 8
     },
     {
      "name": "The Joker",
      "last_q": "2026-05-20",
-     "days_since": 222,
+     "days_since": 223,
      "attended_in_window": 2
     },
     {
      "name": "Band Camp-Samer Issa",
      "last_q": "2026-06-10",
-     "days_since": 201,
+     "days_since": 202,
      "attended_in_window": 0
     },
     {
      "name": "Headgear",
      "last_q": "2026-06-17",
-     "days_since": 194,
+     "days_since": 195,
      "attended_in_window": 0
     },
     {
      "name": "Pet Sounds",
      "last_q": "2026-07-01",
-     "days_since": 180,
+     "days_since": 181,
      "attended_in_window": 0
     },
     {
      "name": "Jockey",
      "last_q": "2026-07-08",
-     "days_since": 173,
+     "days_since": 174,
      "attended_in_window": 0
     },
     {
      "name": "Mr. Safety",
      "last_q": "2026-07-22",
-     "days_since": 159,
+     "days_since": 160,
      "attended_in_window": 1
     },
     {
      "name": "Ramsay",
      "last_q": "2026-07-29",
-     "days_since": 152,
+     "days_since": 153,
      "attended_in_window": 1
     },
     {
      "name": "Pierogi",
      "last_q": "2026-08-05",
-     "days_since": 145,
+     "days_since": 146,
      "attended_in_window": 0
     },
     {
      "name": "QWERTY",
      "last_q": "2026-08-12",
-     "days_since": 138,
+     "days_since": 139,
      "attended_in_window": 0
     },
     {
      "name": "I-Beam",
      "last_q": "2026-08-19",
-     "days_since": 131,
+     "days_since": 132,
      "attended_in_window": 1
     },
     {
      "name": "Biner",
      "last_q": "2026-08-26",
-     "days_since": 124,
+     "days_since": 125,
      "attended_in_window": 2
     },
     {
      "name": "Maestro",
      "last_q": "2026-09-02",
-     "days_since": 117,
+     "days_since": 118,
      "attended_in_window": 6
     },
     {
      "name": "Kanki",
      "last_q": "2026-09-09",
-     "days_since": 110,
+     "days_since": 111,
      "attended_in_window": 1
     },
     {
      "name": "Pongo",
      "last_q": "2026-09-16",
-     "days_since": 103,
+     "days_since": 104,
      "attended_in_window": 1
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-09-30",
-     "days_since": 89,
+     "days_since": 90,
      "attended_in_window": 0
     },
     {
      "name": "Poi",
      "last_q": "2026-10-07",
-     "days_since": 82,
+     "days_since": 83,
      "attended_in_window": 1
     },
     {
      "name": "Open Concept",
      "last_q": "2026-10-14",
-     "days_since": 75,
+     "days_since": 76,
      "attended_in_window": 1
     },
     {
      "name": "Traffic Cone",
      "last_q": "2026-10-21",
-     "days_since": 68,
+     "days_since": 69,
      "attended_in_window": 1
     },
     {
      "name": "Egon",
      "last_q": "2026-10-28",
-     "days_since": 61,
+     "days_since": 62,
      "attended_in_window": 1
     }
    ],
@@ -7475,42 +7474,42 @@
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-04-29",
-     "days_since": 243
+     "days_since": 244
     },
     {
      "name": "Maestro",
      "attended": 6,
      "rate": 0.5,
      "last_q": "2026-09-02",
-     "days_since": 117
+     "days_since": 118
     },
     {
      "name": "Bumper Sticker",
      "attended": 12,
      "rate": 1.0,
      "last_q": "2026-11-04",
-     "days_since": 54
+     "days_since": 55
     },
     {
      "name": "Zinfandel",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-12-02",
-     "days_since": 26
+     "days_since": 27
     },
     {
      "name": "Triple Lindy",
      "attended": 7,
      "rate": 0.583,
      "last_q": "2026-12-09",
-     "days_since": 19
+     "days_since": 20
     },
     {
      "name": "Red Ryder",
      "attended": 4,
      "rate": 0.333,
      "last_q": "2026-12-23",
-     "days_since": 5
+     "days_since": 6
     }
    ],
    "pc_regulars": [
@@ -7524,7 +7523,7 @@
      "name": "The Joker",
      "posts_here": 8,
      "last_q": "2026-05-20",
-     "days_since": 222
+     "days_since": 223
     },
     {
      "name": "Malware",
@@ -7536,13 +7535,13 @@
      "name": "Cataracts",
      "posts_here": 6,
      "last_q": "2026-04-01",
-     "days_since": 271
+     "days_since": 272
     },
     {
      "name": "Yahoo",
      "posts_here": 4,
      "last_q": "2026-02-25",
-     "days_since": 306
+     "days_since": 307
     },
     {
      "name": "Rooney",
@@ -7620,13 +7619,13 @@
      "name": "Hamm",
      "posts_here": 1,
      "last_q": "2026-04-22",
-     "days_since": 250
+     "days_since": 251
     },
     {
      "name": "Smithers",
      "posts_here": 1,
      "last_q": "2026-03-04",
-     "days_since": 299
+     "days_since": 300
     },
     {
      "name": "9-Lives",
@@ -7800,7 +7799,7 @@
      "name": "Headgear",
      "posts_here": 0,
      "last_q": "2026-06-17",
-     "days_since": 194
+     "days_since": 195
     }
    ],
    "q_load": [
@@ -7991,25 +7990,25 @@
     {
      "name": "Orphan",
      "last_q": "2026-04-18",
-     "days_since": 254,
+     "days_since": 255,
      "attended_in_window": 0
     },
     {
      "name": "Hobbit",
      "last_q": "2026-05-30",
-     "days_since": 212,
+     "days_since": 213,
      "attended_in_window": 0
     },
     {
      "name": "Imp",
      "last_q": "2026-06-27",
-     "days_since": 184,
+     "days_since": 185,
      "attended_in_window": 0
     },
     {
      "name": "Biner",
      "last_q": "2026-09-26",
-     "days_since": 93,
+     "days_since": 94,
      "attended_in_window": 0
     }
    ],
@@ -8026,14 +8025,14 @@
      "attended": 1,
      "rate": 0.333,
      "last_q": "2026-12-05",
-     "days_since": 23
+     "days_since": 24
     },
     {
      "name": "Jockey",
      "attended": 2,
      "rate": 0.667,
      "last_q": "2026-12-19",
-     "days_since": 9
+     "days_since": 10
     }
    ],
    "pc_regulars": [
@@ -8413,19 +8412,19 @@
      "name": "Hobbit",
      "posts_here": 0,
      "last_q": "2026-05-30",
-     "days_since": 212
+     "days_since": 213
     },
     {
      "name": "Imp",
      "posts_here": 0,
      "last_q": "2026-06-27",
-     "days_since": 184
+     "days_since": 185
     },
     {
      "name": "Orphan",
      "posts_here": 0,
      "last_q": "2026-04-18",
-     "days_since": 254
+     "days_since": 255
     }
    ],
    "q_load": [
@@ -8479,295 +8478,294 @@
   },
   {
    "name": "Off The Rails",
-   "workouts_in_window": 13,
+   "workouts_in_window": 12,
    "stale_qs": [
     {
      "name": "Silver fox",
      "last_q": "2025-08-07",
-     "days_since": 508,
+     "days_since": 509,
      "attended_in_window": 0
     },
     {
      "name": "Theismann",
      "last_q": "2025-08-21",
-     "days_since": 494,
-     "attended_in_window": 3
+     "days_since": 495,
+     "attended_in_window": 2
     },
     {
      "name": "Chalupa",
      "last_q": "2025-10-27",
-     "days_since": 427,
+     "days_since": 428,
      "attended_in_window": 0
     },
     {
      "name": "Open Concept",
      "last_q": "2025-11-03",
-     "days_since": 420,
+     "days_since": 421,
      "attended_in_window": 2
     },
     {
      "name": "Franklin",
      "last_q": "2025-11-10",
-     "days_since": 413,
+     "days_since": 414,
      "attended_in_window": 8
     },
     {
      "name": "Clockwork",
      "last_q": "2025-11-14",
-     "days_since": 409,
+     "days_since": 410,
      "attended_in_window": 1
     },
     {
      "name": "Side effect",
      "last_q": "2025-11-27",
-     "days_since": 396,
+     "days_since": 397,
      "attended_in_window": 0
     },
     {
      "name": "Malware",
      "last_q": "2025-12-11",
-     "days_since": 382,
+     "days_since": 383,
      "attended_in_window": 0
     },
     {
      "name": "Sooey",
      "last_q": "2026-01-12",
-     "days_since": 350,
+     "days_since": 351,
      "attended_in_window": 1
     },
     {
      "name": "Disco Duck",
      "last_q": "2026-01-15",
-     "days_since": 347,
+     "days_since": 348,
      "attended_in_window": 0
     },
     {
      "name": "Hello Kitty",
      "last_q": "2026-02-02",
-     "days_since": 329,
+     "days_since": 330,
      "attended_in_window": 0
     },
     {
      "name": "Henny Penny",
      "last_q": "2026-02-16",
-     "days_since": 315,
+     "days_since": 316,
      "attended_in_window": 1
     },
     {
      "name": "Big Red",
      "last_q": "2026-03-02",
-     "days_since": 301,
+     "days_since": 302,
      "attended_in_window": 0
     },
     {
      "name": "Flenderson",
      "last_q": "2026-03-09",
-     "days_since": 294,
+     "days_since": 295,
      "attended_in_window": 0
     },
     {
      "name": "Ramsay",
      "last_q": "2026-03-16",
-     "days_since": 287,
+     "days_since": 288,
      "attended_in_window": 0
     },
     {
      "name": "Traffic Cone",
      "last_q": "2026-04-13",
-     "days_since": 259,
+     "days_since": 260,
      "attended_in_window": 0
     },
     {
      "name": "Cataracts",
      "last_q": "2026-06-01",
-     "days_since": 210,
+     "days_since": 211,
      "attended_in_window": 0
     },
     {
      "name": "Hobbit",
      "last_q": "2026-06-08",
-     "days_since": 203,
+     "days_since": 204,
      "attended_in_window": 0
     },
     {
      "name": "Piggly Wiggly",
      "last_q": "2026-06-15",
-     "days_since": 196,
+     "days_since": 197,
      "attended_in_window": 0
     },
     {
      "name": "Earhart",
      "last_q": "2026-06-22",
-     "days_since": 189,
+     "days_since": 190,
      "attended_in_window": 1
     },
     {
      "name": "Hitchhiker",
      "last_q": "2026-07-06",
-     "days_since": 175,
+     "days_since": 176,
      "attended_in_window": 0
     },
     {
      "name": "Maestro",
      "last_q": "2026-07-13",
-     "days_since": 168,
-     "attended_in_window": 9
+     "days_since": 169,
+     "attended_in_window": 8
     },
     {
      "name": "Moline",
      "last_q": "2026-08-03",
-     "days_since": 147,
-     "attended_in_window": 3
+     "days_since": 148,
+     "attended_in_window": 2
     },
     {
      "name": "Sour Mash",
      "last_q": "2026-08-17",
-     "days_since": 133,
-     "attended_in_window": 1
+     "days_since": 134,
+     "attended_in_window": 0
     },
     {
      "name": "Brownout",
      "last_q": "2026-08-24",
-     "days_since": 126,
+     "days_since": 127,
      "attended_in_window": 0
     },
     {
      "name": "Egon",
      "last_q": "2026-08-31",
-     "days_since": 119,
+     "days_since": 120,
      "attended_in_window": 0
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-09-07",
-     "days_since": 112,
+     "days_since": 113,
      "attended_in_window": 2
     },
     {
      "name": "Hamm",
      "last_q": "2026-09-14",
-     "days_since": 105,
+     "days_since": 106,
      "attended_in_window": 0
     },
     {
      "name": "Amway",
      "last_q": "2026-09-21",
-     "days_since": 98,
+     "days_since": 99,
      "attended_in_window": 0
     },
     {
      "name": "Shut-In",
      "last_q": "2026-09-28",
-     "days_since": 91,
+     "days_since": 92,
      "attended_in_window": 1
     },
     {
      "name": "Tolstoy",
      "last_q": "2026-10-05",
-     "days_since": 84,
-     "attended_in_window": 13
+     "days_since": 85,
+     "attended_in_window": 12
     },
     {
      "name": "Sputnik",
      "last_q": "2026-10-12",
-     "days_since": 77,
+     "days_since": 78,
      "attended_in_window": 1
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-10-19",
-     "days_since": 70,
-     "attended_in_window": 5
+     "days_since": 71,
+     "attended_in_window": 4
     },
     {
      "name": "Rooney",
      "last_q": "2026-10-26",
-     "days_since": 63,
+     "days_since": 64,
      "attended_in_window": 1
     }
    ],
    "regulars": [
     {
-     "name": "Blindside",
-     "attended": 4,
-     "rate": 0.308,
-     "last_q": null,
-     "days_since": null
-    },
-    {
      "name": "Old Maid",
      "attended": 4,
-     "rate": 0.308,
+     "rate": 0.333,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "Franklin",
      "attended": 8,
-     "rate": 0.615,
+     "rate": 0.667,
      "last_q": "2025-11-10",
-     "days_since": 413
+     "days_since": 414
     },
     {
      "name": "Maestro",
-     "attended": 9,
-     "rate": 0.692,
+     "attended": 8,
+     "rate": 0.667,
      "last_q": "2026-07-13",
-     "days_since": 168
+     "days_since": 169
     },
     {
      "name": "Tolstoy",
-     "attended": 13,
+     "attended": 12,
      "rate": 1.0,
      "last_q": "2026-10-05",
-     "days_since": 84
+     "days_since": 85
     },
     {
      "name": "Zinfandel",
-     "attended": 5,
-     "rate": 0.385,
+     "attended": 4,
+     "rate": 0.333,
      "last_q": "2026-10-19",
-     "days_since": 70
+     "days_since": 71
     },
     {
      "name": "Yahoo",
      "attended": 6,
-     "rate": 0.462,
+     "rate": 0.5,
      "last_q": "2026-11-23",
-     "days_since": 35
+     "days_since": 36
     },
     {
      "name": "Poi",
      "attended": 5,
-     "rate": 0.385,
+     "rate": 0.417,
      "last_q": "2026-12-07",
-     "days_since": 21
+     "days_since": 22
     }
    ],
    "pc_regulars": [
     {
+     "name": "Blindside",
+     "posts_here": 5,
+     "last_q": null,
+     "days_since": null
+    },
+    {
      "name": "Open Concept",
      "posts_here": 5,
      "last_q": "2025-11-03",
-     "days_since": 420
+     "days_since": 421
     },
     {
      "name": "Theismann",
      "posts_here": 5,
      "last_q": "2025-08-21",
-     "days_since": 494
+     "days_since": 495
     },
     {
      "name": "Earhart",
      "posts_here": 3,
      "last_q": "2026-06-22",
-     "days_since": 189
+     "days_since": 190
     },
     {
      "name": "Hobbit",
      "posts_here": 3,
      "last_q": "2026-06-08",
-     "days_since": 203
+     "days_since": 204
     },
     {
      "name": "Bullwinkle",
@@ -8791,7 +8789,7 @@
      "name": "Ramsay",
      "posts_here": 2,
      "last_q": "2026-03-16",
-     "days_since": 287
+     "days_since": 288
     },
     {
      "name": "9-Lives",
@@ -8827,37 +8825,37 @@
      "name": "Chalupa",
      "posts_here": 1,
      "last_q": "2025-10-27",
-     "days_since": 427
+     "days_since": 428
     },
     {
      "name": "Clockwork",
      "posts_here": 1,
      "last_q": "2025-11-14",
-     "days_since": 409
+     "days_since": 410
     },
     {
      "name": "Henny Penny",
      "posts_here": 1,
      "last_q": "2026-02-16",
-     "days_since": 315
+     "days_since": 316
     },
     {
      "name": "Malware",
      "posts_here": 1,
      "last_q": "2025-12-11",
-     "days_since": 382
+     "days_since": 383
     },
     {
      "name": "Silver fox",
      "posts_here": 1,
      "last_q": "2025-08-07",
-     "days_since": 508
+     "days_since": 509
     },
     {
      "name": "Sooey",
      "posts_here": 1,
      "last_q": "2026-01-12",
-     "days_since": 350
+     "days_since": 351
     },
     {
      "name": "Biner",
@@ -9001,25 +8999,25 @@
      "name": "Big Red",
      "posts_here": 0,
      "last_q": "2026-03-02",
-     "days_since": 301
+     "days_since": 302
     },
     {
      "name": "Cataracts",
      "posts_here": 0,
      "last_q": "2026-06-01",
-     "days_since": 210
+     "days_since": 211
     },
     {
      "name": "Flenderson",
      "posts_here": 0,
      "last_q": "2026-03-09",
-     "days_since": 294
+     "days_since": 295
     },
     {
      "name": "Traffic Cone",
      "posts_here": 0,
      "last_q": "2026-04-13",
-     "days_since": 259
+     "days_since": 260
     }
    ],
    "q_load": [
@@ -9028,12 +9026,6 @@
      "qs": 2,
      "last_q": "2026-12-07",
      "regular": true
-    },
-    {
-     "name": "Kanki",
-     "qs": 2,
-     "last_q": "2026-11-30",
-     "regular": false
     },
     {
      "name": "Tolstoy",
@@ -9063,6 +9055,12 @@
      "name": "Cheap Trick",
      "qs": 1,
      "last_q": "2026-12-14",
+     "regular": false
+    },
+    {
+     "name": "Kanki",
+     "qs": 1,
+     "last_q": "2026-11-30",
      "regular": false
     },
     {
@@ -9185,8 +9183,8 @@
    "candidates": [
     {
      "name": "Cheap Trick",
-     "attended": 13,
-     "rate": 0.481,
+     "attended": 12,
+     "rate": 0.462,
      "qs_here": 1,
      "q_aos": 8,
      "first_seen": "2025-08-07",
@@ -9196,7 +9194,7 @@
     {
      "name": "Poi",
      "attended": 13,
-     "rate": 0.481,
+     "rate": 0.5,
      "qs_here": 2,
      "q_aos": 4,
      "first_seen": "2025-08-07",
@@ -9205,8 +9203,8 @@
     },
     {
      "name": "Yahoo",
-     "attended": 13,
-     "rate": 0.481,
+     "attended": 12,
+     "rate": 0.462,
      "qs_here": 1,
      "q_aos": 6,
      "first_seen": "2025-08-11",
@@ -9241,31 +9239,31 @@
     {
      "name": "Two Factor",
      "last_q": "2026-06-02",
-     "days_since": 209,
+     "days_since": 210,
      "attended_in_window": 2
     },
     {
      "name": "Charmin",
      "last_q": "2026-06-23",
-     "days_since": 188,
+     "days_since": 189,
      "attended_in_window": 2
     },
     {
      "name": "Orphan",
      "last_q": "2026-07-28",
-     "days_since": 153,
+     "days_since": 154,
      "attended_in_window": 0
     },
     {
      "name": "Gibraltar",
      "last_q": "2026-08-11",
-     "days_since": 139,
+     "days_since": 140,
      "attended_in_window": 2
     },
     {
      "name": "Clockwork",
      "last_q": "2026-10-27",
-     "days_since": 62,
+     "days_since": 63,
      "attended_in_window": 2
     }
    ],
@@ -9296,28 +9294,28 @@
      "attended": 2,
      "rate": 1.0,
      "last_q": "2026-06-02",
-     "days_since": 209
+     "days_since": 210
     },
     {
      "name": "Charmin",
      "attended": 2,
      "rate": 1.0,
      "last_q": "2026-06-23",
-     "days_since": 188
+     "days_since": 189
     },
     {
      "name": "Gibraltar",
      "attended": 2,
      "rate": 1.0,
      "last_q": "2026-08-11",
-     "days_since": 139
+     "days_since": 140
     },
     {
      "name": "Clockwork",
      "attended": 2,
      "rate": 1.0,
      "last_q": "2026-10-27",
-     "days_since": 62
+     "days_since": 63
     }
    ],
    "pc_regulars": [
@@ -9761,222 +9759,222 @@
   },
   {
    "name": "Pump Fiction",
-   "workouts_in_window": 11,
+   "workouts_in_window": 12,
    "stale_qs": [
     {
      "name": "Pierogi",
      "last_q": "2025-08-19",
-     "days_since": 496,
+     "days_since": 497,
      "attended_in_window": 0
     },
     {
      "name": "Franklin",
      "last_q": "2025-08-26",
-     "days_since": 489,
+     "days_since": 490,
      "attended_in_window": 0
     },
     {
      "name": "Bumper Sticker",
      "last_q": "2025-10-21",
-     "days_since": 433,
+     "days_since": 434,
      "attended_in_window": 0
     },
     {
      "name": "Sour Mash",
      "last_q": "2025-11-05",
-     "days_since": 418,
+     "days_since": 419,
      "attended_in_window": 0
     },
     {
      "name": "Clockwork",
      "last_q": "2025-11-11",
-     "days_since": 412,
+     "days_since": 413,
      "attended_in_window": 0
     },
     {
      "name": "Decal",
      "last_q": "2025-11-25",
-     "days_since": 398,
+     "days_since": 399,
      "attended_in_window": 0
     },
     {
      "name": "Kubota",
      "last_q": "2025-12-09",
-     "days_since": 384,
+     "days_since": 385,
      "attended_in_window": 0
     },
     {
      "name": "I Pity The Fool",
      "last_q": "2025-12-23",
-     "days_since": 370,
+     "days_since": 371,
      "attended_in_window": 1
     },
     {
      "name": "Tiny Arms",
      "last_q": "2025-12-30",
-     "days_since": 363,
+     "days_since": 364,
      "attended_in_window": 4
     },
     {
      "name": "Kwikstop",
      "last_q": "2026-01-20",
-     "days_since": 342,
+     "days_since": 343,
      "attended_in_window": 0
     },
     {
      "name": "Chalupa",
      "last_q": "2026-01-27",
-     "days_since": 335,
-     "attended_in_window": 4
+     "days_since": 336,
+     "attended_in_window": 5
     },
     {
      "name": "Prodigal",
      "last_q": "2026-03-03",
-     "days_since": 300,
+     "days_since": 301,
      "attended_in_window": 0
     },
     {
      "name": "Big Red",
      "last_q": "2026-03-17",
-     "days_since": 286,
+     "days_since": 287,
      "attended_in_window": 4
     },
     {
      "name": "Hello Kitty",
      "last_q": "2026-04-07",
-     "days_since": 265,
+     "days_since": 266,
      "attended_in_window": 0
     },
     {
      "name": "Pet Sounds",
      "last_q": "2026-04-14",
-     "days_since": 258,
+     "days_since": 259,
      "attended_in_window": 0
     },
     {
      "name": "Kanki",
      "last_q": "2026-04-21",
-     "days_since": 251,
+     "days_since": 252,
      "attended_in_window": 0
     },
     {
      "name": "Ramsay",
      "last_q": "2026-05-05",
-     "days_since": 237,
+     "days_since": 238,
      "attended_in_window": 0
     },
     {
      "name": "Shut-In",
      "last_q": "2026-05-12",
-     "days_since": 230,
+     "days_since": 231,
      "attended_in_window": 0
     },
     {
      "name": "Rooney",
      "last_q": "2026-05-19",
-     "days_since": 223,
+     "days_since": 224,
      "attended_in_window": 0
     },
     {
      "name": "Piggly Wiggly",
      "last_q": "2026-05-26",
-     "days_since": 216,
+     "days_since": 217,
      "attended_in_window": 0
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-06-02",
-     "days_since": 209,
+     "days_since": 210,
      "attended_in_window": 0
     },
     {
      "name": "Side effect",
      "last_q": "2026-06-09",
-     "days_since": 202,
+     "days_since": 203,
      "attended_in_window": 0
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-06-16",
-     "days_since": 195,
+     "days_since": 196,
      "attended_in_window": 0
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-06-30",
-     "days_since": 181,
+     "days_since": 182,
      "attended_in_window": 0
     },
     {
      "name": "Jockey",
      "last_q": "2026-07-14",
-     "days_since": 167,
+     "days_since": 168,
      "attended_in_window": 0
     },
     {
      "name": "Cataracts",
      "last_q": "2026-07-28",
-     "days_since": 153,
+     "days_since": 154,
      "attended_in_window": 0
     },
     {
      "name": "Orphan",
      "last_q": "2026-08-04",
-     "days_since": 146,
-     "attended_in_window": 10
+     "days_since": 147,
+     "attended_in_window": 11
     },
     {
      "name": "The Joker",
      "last_q": "2026-08-11",
-     "days_since": 139,
+     "days_since": 140,
      "attended_in_window": 0
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-08-18",
-     "days_since": 132,
+     "days_since": 133,
      "attended_in_window": 0
     },
     {
      "name": "Imp",
      "last_q": "2026-08-25",
-     "days_since": 125,
+     "days_since": 126,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-09-01",
-     "days_since": 118,
+     "days_since": 119,
      "attended_in_window": 1
     },
     {
      "name": "Dominic Hardy",
      "last_q": "2026-09-08",
-     "days_since": 111,
+     "days_since": 112,
      "attended_in_window": 0
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-09-29",
-     "days_since": 90,
+     "days_since": 91,
      "attended_in_window": 4
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-10-13",
-     "days_since": 76,
+     "days_since": 77,
      "attended_in_window": 1
     },
     {
      "name": "Biner",
      "last_q": "2026-10-20",
-     "days_since": 69,
+     "days_since": 70,
      "attended_in_window": 2
     },
     {
      "name": "Tolstoy",
      "last_q": "2026-10-27",
-     "days_since": 62,
+     "days_since": 63,
      "attended_in_window": 8
     }
    ],
@@ -9984,93 +9982,93 @@
     {
      "name": "Shamu",
      "attended": 9,
-     "rate": 0.818,
+     "rate": 0.75,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "Sunny",
-     "attended": 4,
-     "rate": 0.364,
+     "attended": 5,
+     "rate": 0.417,
      "last_q": null,
      "days_since": null
     },
     {
      "name": "Tiny Arms",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
      "last_q": "2025-12-30",
-     "days_since": 363
+     "days_since": 364
     },
     {
      "name": "Chalupa",
-     "attended": 4,
-     "rate": 0.364,
+     "attended": 5,
+     "rate": 0.417,
      "last_q": "2026-01-27",
-     "days_since": 335
+     "days_since": 336
     },
     {
      "name": "Big Red",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
      "last_q": "2026-03-17",
-     "days_since": 286
+     "days_since": 287
     },
     {
      "name": "Orphan",
-     "attended": 10,
-     "rate": 0.909,
+     "attended": 11,
+     "rate": 0.917,
      "last_q": "2026-08-04",
-     "days_since": 146
+     "days_since": 147
     },
     {
      "name": "Zinfandel",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
      "last_q": "2026-09-29",
-     "days_since": 90
+     "days_since": 91
     },
     {
      "name": "Tolstoy",
      "attended": 8,
-     "rate": 0.727,
+     "rate": 0.667,
      "last_q": "2026-10-27",
-     "days_since": 62
+     "days_since": 63
     },
     {
      "name": "Mama's Boy",
-     "attended": 10,
-     "rate": 0.909,
+     "attended": 11,
+     "rate": 0.917,
      "last_q": "2026-11-03",
-     "days_since": 55
+     "days_since": 56
     },
     {
      "name": "Sputnik",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
      "last_q": "2026-11-17",
-     "days_since": 41
+     "days_since": 42
     },
     {
      "name": "Sooey",
      "attended": 4,
-     "rate": 0.364,
+     "rate": 0.333,
      "last_q": "2026-12-01",
-     "days_since": 27
-    },
-    {
-     "name": "Egon",
-     "attended": 7,
-     "rate": 0.636,
-     "last_q": "2026-12-08",
-     "days_since": 20
+     "days_since": 28
     },
     {
      "name": "Silver fox",
-     "attended": 11,
+     "attended": 12,
      "rate": 1.0,
      "last_q": "2026-12-22",
-     "days_since": 6
+     "days_since": 7
+    },
+    {
+     "name": "Egon",
+     "attended": 8,
+     "rate": 0.667,
+     "last_q": "2026-12-29",
+     "days_since": 0
     }
    ],
    "pc_regulars": [
@@ -10084,7 +10082,7 @@
      "name": "Rooney",
      "posts_here": 2,
      "last_q": "2026-05-19",
-     "days_since": 223
+     "days_since": 224
     },
     {
      "name": "Blindside",
@@ -10108,7 +10106,7 @@
      "name": "Kanki",
      "posts_here": 1,
      "last_q": "2026-04-21",
-     "days_since": 251
+     "days_since": 252
     },
     {
      "name": "9-Lives",
@@ -10312,68 +10310,68 @@
      "name": "Bumper Sticker",
      "posts_here": 0,
      "last_q": "2025-10-21",
-     "days_since": 433
+     "days_since": 434
     },
     {
      "name": "Clockwork",
      "posts_here": 0,
      "last_q": "2025-11-11",
-     "days_since": 412
+     "days_since": 413
     },
     {
      "name": "Decal",
      "posts_here": 0,
      "last_q": "2025-11-25",
-     "days_since": 398
+     "days_since": 399
     },
     {
      "name": "Franklin",
      "posts_here": 0,
      "last_q": "2025-08-26",
-     "days_since": 489
+     "days_since": 490
     },
     {
      "name": "Kubota",
      "posts_here": 0,
      "last_q": "2025-12-09",
-     "days_since": 384
+     "days_since": 385
     },
     {
      "name": "Ramsay",
      "posts_here": 0,
      "last_q": "2026-05-05",
-     "days_since": 237
+     "days_since": 238
     },
     {
      "name": "Shut-In",
      "posts_here": 0,
      "last_q": "2026-05-12",
-     "days_since": 230
+     "days_since": 231
     },
     {
      "name": "Squeeze Bag",
      "posts_here": 0,
      "last_q": "2026-06-16",
-     "days_since": 195
+     "days_since": 196
     },
     {
      "name": "Triple Lindy",
      "posts_here": 0,
      "last_q": "2026-06-02",
-     "days_since": 209
+     "days_since": 210
     }
    ],
    "q_load": [
     {
-     "name": "Silver fox",
-     "qs": 2,
-     "last_q": "2026-12-22",
+     "name": "Egon",
+     "qs": 3,
+     "last_q": "2026-12-29",
      "regular": true
     },
     {
-     "name": "Egon",
+     "name": "Silver fox",
      "qs": 2,
-     "last_q": "2026-12-08",
+     "last_q": "2026-12-22",
      "regular": true
     },
     {
@@ -10508,8 +10506,8 @@
    "candidates": [
     {
      "name": "Orphan",
-     "attended": 17,
-     "rate": 0.708,
+     "attended": 18,
+     "rate": 0.72,
      "qs_here": 2,
      "q_aos": 5,
      "first_seen": "2025-08-12",
@@ -10518,10 +10516,6 @@
     }
    ],
    "upcoming_qs": [
-    {
-     "date": "2026-12-29",
-     "q": null
-    },
     {
      "date": "2027-01-05",
      "q": null
@@ -10532,6 +10526,10 @@
     },
     {
      "date": "2027-01-19",
+     "q": null
+    },
+    {
+     "date": "2027-01-26",
      "q": null
     }
    ],
@@ -10544,319 +10542,319 @@
     {
      "name": "Hamm",
      "last_q": "2025-08-09",
-     "days_since": 506,
+     "days_since": 507,
      "attended_in_window": 0
     },
     {
      "name": "Bobby Boucher",
      "last_q": "2025-08-15",
-     "days_since": 500,
+     "days_since": 501,
      "attended_in_window": 0
     },
     {
      "name": "Mr. Safety",
      "last_q": "2025-08-16",
-     "days_since": 499,
+     "days_since": 500,
      "attended_in_window": 0
     },
     {
      "name": "Dewey Decimal",
      "last_q": "2025-08-19",
-     "days_since": 496,
+     "days_since": 497,
      "attended_in_window": 1
     },
     {
      "name": "Torpedo",
      "last_q": "2025-08-23",
-     "days_since": 492,
+     "days_since": 493,
      "attended_in_window": 0
     },
     {
      "name": "Scott Thomas",
      "last_q": "2025-08-26",
-     "days_since": 489,
+     "days_since": 490,
      "attended_in_window": 0
     },
     {
      "name": "Big Red",
      "last_q": "2025-08-29",
-     "days_since": 486,
+     "days_since": 487,
      "attended_in_window": 0
     },
     {
      "name": "Earhart",
      "last_q": "2025-08-30",
-     "days_since": 485,
+     "days_since": 486,
      "attended_in_window": 1
     },
     {
      "name": "ViewMaster",
      "last_q": "2025-09-09",
-     "days_since": 475,
+     "days_since": 476,
      "attended_in_window": 0
     },
     {
      "name": "Bumper Sticker",
      "last_q": "2025-09-12",
-     "days_since": 472,
+     "days_since": 473,
      "attended_in_window": 0
     },
     {
      "name": "Sour Mash",
      "last_q": "2025-09-13",
-     "days_since": 471,
+     "days_since": 472,
      "attended_in_window": 0
     },
     {
      "name": "Pet Sounds",
      "last_q": "2025-09-16",
-     "days_since": 468,
+     "days_since": 469,
      "attended_in_window": 0
     },
     {
      "name": "Schroeder",
      "last_q": "2025-09-20",
-     "days_since": 464,
+     "days_since": 465,
      "attended_in_window": 0
     },
     {
      "name": "Gadget",
      "last_q": "2025-09-26",
-     "days_since": 458,
+     "days_since": 459,
      "attended_in_window": 0
     },
     {
      "name": "Imp",
      "last_q": "2025-10-04",
-     "days_since": 450,
+     "days_since": 451,
      "attended_in_window": 0
     },
     {
      "name": "Sasquat",
      "last_q": "2025-10-24",
-     "days_since": 430,
+     "days_since": 431,
      "attended_in_window": 0
     },
     {
      "name": "Cauliflower",
      "last_q": "2025-10-25",
-     "days_since": 429,
+     "days_since": 430,
      "attended_in_window": 0
     },
     {
      "name": "Chalupa",
      "last_q": "2025-10-28",
-     "days_since": 426,
+     "days_since": 427,
      "attended_in_window": 0
     },
     {
      "name": "Triple Lindy",
      "last_q": "2025-11-01",
-     "days_since": 422,
+     "days_since": 423,
      "attended_in_window": 0
     },
     {
      "name": "Steaks",
      "last_q": "2025-11-04",
-     "days_since": 419,
+     "days_since": 420,
      "attended_in_window": 0
     },
     {
      "name": "short circuit",
      "last_q": "2025-11-08",
-     "days_since": 415,
+     "days_since": 416,
      "attended_in_window": 0
     },
     {
      "name": "Henny Penny",
      "last_q": "2025-11-15",
-     "days_since": 408,
+     "days_since": 409,
      "attended_in_window": 0
     },
     {
      "name": "Clockwork",
      "last_q": "2025-11-18",
-     "days_since": 405,
+     "days_since": 406,
      "attended_in_window": 0
     },
     {
      "name": "Wahoo",
      "last_q": "2025-11-18",
-     "days_since": 405,
+     "days_since": 406,
      "attended_in_window": 7
     },
     {
      "name": "I-Beam",
      "last_q": "2025-11-25",
-     "days_since": 398,
+     "days_since": 399,
      "attended_in_window": 0
     },
     {
      "name": "16 Steves",
      "last_q": "2025-11-29",
-     "days_since": 394,
+     "days_since": 395,
      "attended_in_window": 0
     },
     {
      "name": "Rooney",
      "last_q": "2025-12-05",
-     "days_since": 388,
+     "days_since": 389,
      "attended_in_window": 0
     },
     {
      "name": "The Chicken Little",
      "last_q": "2025-12-06",
-     "days_since": 387,
+     "days_since": 388,
      "attended_in_window": 0
     },
     {
      "name": "Headgear",
      "last_q": "2025-12-09",
-     "days_since": 384,
+     "days_since": 385,
      "attended_in_window": 0
     },
     {
      "name": "Kanki",
      "last_q": "2025-12-16",
-     "days_since": 377,
+     "days_since": 378,
      "attended_in_window": 0
     },
     {
      "name": "Zero Drop",
      "last_q": "2025-12-20",
-     "days_since": 373,
+     "days_since": 374,
      "attended_in_window": 1
     },
     {
      "name": "Piggly Wiggly",
      "last_q": "2025-12-23",
-     "days_since": 370,
+     "days_since": 371,
      "attended_in_window": 0
     },
     {
      "name": "Largemouth",
      "last_q": "2025-12-27",
-     "days_since": 366,
+     "days_since": 367,
      "attended_in_window": 0
     },
     {
      "name": "Hail Naw",
      "last_q": "2025-12-30",
-     "days_since": 363,
+     "days_since": 364,
      "attended_in_window": 0
     },
     {
      "name": "Sooey",
      "last_q": "2026-01-03",
-     "days_since": 359,
+     "days_since": 360,
      "attended_in_window": 0
     },
     {
      "name": "High School Musical",
      "last_q": "2026-01-10",
-     "days_since": 352,
+     "days_since": 353,
      "attended_in_window": 0
     },
     {
      "name": "Astronomer",
      "last_q": "2026-01-13",
-     "days_since": 349,
+     "days_since": 350,
      "attended_in_window": 0
     },
     {
      "name": "The Joker",
      "last_q": "2026-01-13",
-     "days_since": 349,
+     "days_since": 350,
      "attended_in_window": 0
     },
     {
      "name": "Decal",
      "last_q": "2026-02-10",
-     "days_since": 321,
+     "days_since": 322,
      "attended_in_window": 0
     },
     {
      "name": "Shut-In",
      "last_q": "2026-03-24",
-     "days_since": 279,
+     "days_since": 280,
      "attended_in_window": 0
     },
     {
      "name": "Old Maid",
      "last_q": "2026-03-31",
-     "days_since": 272,
+     "days_since": 273,
      "attended_in_window": 0
     },
     {
      "name": "Red Ryder",
      "last_q": "2026-05-26",
-     "days_since": 216,
+     "days_since": 217,
      "attended_in_window": 0
     },
     {
      "name": "Cataracts",
      "last_q": "2026-06-30",
-     "days_since": 181,
+     "days_since": 182,
      "attended_in_window": 1
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-07-21",
-     "days_since": 160,
+     "days_since": 161,
      "attended_in_window": 3
     },
     {
      "name": "Side effect",
      "last_q": "2026-08-04",
-     "days_since": 146,
+     "days_since": 147,
      "attended_in_window": 1
     },
     {
      "name": "Zinfandel",
      "last_q": "2026-08-11",
-     "days_since": 139,
+     "days_since": 140,
      "attended_in_window": 2
     },
     {
      "name": "Franklin",
      "last_q": "2026-08-18",
-     "days_since": 132,
+     "days_since": 133,
      "attended_in_window": 1
     },
     {
      "name": "Biner",
      "last_q": "2026-09-01",
-     "days_since": 118,
+     "days_since": 119,
      "attended_in_window": 1
     },
     {
      "name": "Jockey",
      "last_q": "2026-09-15",
-     "days_since": 104,
+     "days_since": 105,
      "attended_in_window": 0
     },
     {
      "name": "Malware",
      "last_q": "2026-10-06",
-     "days_since": 83,
+     "days_since": 84,
      "attended_in_window": 4
     },
     {
      "name": "Shocker",
      "last_q": "2026-10-13",
-     "days_since": 76,
+     "days_since": 77,
      "attended_in_window": 8
     },
     {
      "name": "Squeeze Bag",
      "last_q": "2026-10-20",
-     "days_since": 69,
+     "days_since": 70,
      "attended_in_window": 2
     },
     {
      "name": "Flenderson",
      "last_q": "2026-10-27",
-     "days_since": 62,
+     "days_since": 63,
      "attended_in_window": 8
     }
    ],
@@ -10866,49 +10864,49 @@
      "attended": 7,
      "rate": 0.636,
      "last_q": "2025-11-18",
-     "days_since": 405
+     "days_since": 406
     },
     {
      "name": "Malware",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-10-06",
-     "days_since": 83
+     "days_since": 84
     },
     {
      "name": "Shocker",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-10-13",
-     "days_since": 76
+     "days_since": 77
     },
     {
      "name": "Flenderson",
      "attended": 8,
      "rate": 0.727,
      "last_q": "2026-10-27",
-     "days_since": 62
+     "days_since": 63
     },
     {
      "name": "Hobbit",
      "attended": 5,
      "rate": 0.455,
      "last_q": "2026-12-01",
-     "days_since": 27
+     "days_since": 28
     },
     {
      "name": "Yahoo",
      "attended": 5,
      "rate": 0.455,
      "last_q": "2026-12-08",
-     "days_since": 20
+     "days_since": 21
     },
     {
      "name": "Quitter",
      "attended": 5,
      "rate": 0.455,
      "last_q": "2026-12-22",
-     "days_since": 6
+     "days_since": 7
     }
    ],
    "pc_regulars": [
@@ -10928,7 +10926,7 @@
      "name": "Triple Lindy",
      "posts_here": 3,
      "last_q": "2025-11-01",
-     "days_since": 422
+     "days_since": 423
     },
     {
      "name": "Digorno",
@@ -10946,19 +10944,19 @@
      "name": "Decal",
      "posts_here": 1,
      "last_q": "2026-02-10",
-     "days_since": 321
+     "days_since": 322
     },
     {
      "name": "Earhart",
      "posts_here": 1,
      "last_q": "2025-08-30",
-     "days_since": 485
+     "days_since": 486
     },
     {
      "name": "Zero Drop",
      "posts_here": 1,
      "last_q": "2025-12-20",
-     "days_since": 373
+     "days_since": 374
     },
     {
      "name": "9-Lives",
@@ -11108,121 +11106,121 @@
      "name": "Big Red",
      "posts_here": 0,
      "last_q": "2025-08-29",
-     "days_since": 486
+     "days_since": 487
     },
     {
      "name": "Bumper Sticker",
      "posts_here": 0,
      "last_q": "2025-09-12",
-     "days_since": 472
+     "days_since": 473
     },
     {
      "name": "Chalupa",
      "posts_here": 0,
      "last_q": "2025-10-28",
-     "days_since": 426
+     "days_since": 427
     },
     {
      "name": "Clockwork",
      "posts_here": 0,
      "last_q": "2025-11-18",
-     "days_since": 405
+     "days_since": 406
     },
     {
      "name": "Hail Naw",
      "posts_here": 0,
      "last_q": "2025-12-30",
-     "days_since": 363
+     "days_since": 364
     },
     {
      "name": "Hamm",
      "posts_here": 0,
      "last_q": "2025-08-09",
-     "days_since": 506
+     "days_since": 507
     },
     {
      "name": "Headgear",
      "posts_here": 0,
      "last_q": "2025-12-09",
-     "days_since": 384
+     "days_since": 385
     },
     {
      "name": "Henny Penny",
      "posts_here": 0,
      "last_q": "2025-11-15",
-     "days_since": 408
+     "days_since": 409
     },
     {
      "name": "I-Beam",
      "posts_here": 0,
      "last_q": "2025-11-25",
-     "days_since": 398
+     "days_since": 399
     },
     {
      "name": "Imp",
      "posts_here": 0,
      "last_q": "2025-10-04",
-     "days_since": 450
+     "days_since": 451
     },
     {
      "name": "Kanki",
      "posts_here": 0,
      "last_q": "2025-12-16",
-     "days_since": 377
+     "days_since": 378
     },
     {
      "name": "Mr. Safety",
      "posts_here": 0,
      "last_q": "2025-08-16",
-     "days_since": 499
+     "days_since": 500
     },
     {
      "name": "Old Maid",
      "posts_here": 0,
      "last_q": "2026-03-31",
-     "days_since": 272
+     "days_since": 273
     },
     {
      "name": "Red Ryder",
      "posts_here": 0,
      "last_q": "2026-05-26",
-     "days_since": 216
+     "days_since": 217
     },
     {
      "name": "Rooney",
      "posts_here": 0,
      "last_q": "2025-12-05",
-     "days_since": 388
+     "days_since": 389
     },
     {
      "name": "Shut-In",
      "posts_here": 0,
      "last_q": "2026-03-24",
-     "days_since": 279
+     "days_since": 280
     },
     {
      "name": "Sooey",
      "posts_here": 0,
      "last_q": "2026-01-03",
-     "days_since": 359
+     "days_since": 360
     },
     {
      "name": "Steaks",
      "posts_here": 0,
      "last_q": "2025-11-04",
-     "days_since": 419
+     "days_since": 420
     },
     {
      "name": "The Chicken Little",
      "posts_here": 0,
      "last_q": "2025-12-06",
-     "days_since": 387
+     "days_since": 388
     },
     {
      "name": "The Joker",
      "posts_here": 0,
      "last_q": "2026-01-13",
-     "days_since": 349
+     "days_since": 350
     }
    ],
    "q_load": [
@@ -11371,10 +11369,6 @@
    ],
    "upcoming_qs": [
     {
-     "date": "2026-12-29",
-     "q": "Malware"
-    },
-    {
      "date": "2027-01-05",
      "q": null
     },
@@ -11384,6 +11378,10 @@
     },
     {
      "date": "2027-01-19",
+     "q": null
+    },
+    {
+     "date": "2027-01-26",
      "q": null
     }
    ],
@@ -11396,61 +11394,61 @@
     {
      "name": "Scott Thomas",
      "last_q": "2025-09-07",
-     "days_since": 477,
+     "days_since": 478,
      "attended_in_window": 0
     },
     {
      "name": "Steaks",
      "last_q": "2025-12-07",
-     "days_since": 386,
+     "days_since": 387,
      "attended_in_window": 0
     },
     {
      "name": "Spam",
      "last_q": "2026-01-04",
-     "days_since": 358,
+     "days_since": 359,
      "attended_in_window": 0
     },
     {
      "name": "Sooey",
      "last_q": "2026-01-11",
-     "days_since": 351,
+     "days_since": 352,
      "attended_in_window": 0
     },
     {
      "name": "Old Maid",
      "last_q": "2026-01-18",
-     "days_since": 344,
+     "days_since": 345,
      "attended_in_window": 1
     },
     {
      "name": "Franklin",
      "last_q": "2026-06-21",
-     "days_since": 190,
+     "days_since": 191,
      "attended_in_window": 1
     },
     {
      "name": "Yahoo",
      "last_q": "2026-07-12",
-     "days_since": 169,
+     "days_since": 170,
      "attended_in_window": 0
     },
     {
      "name": "Shut-In",
      "last_q": "2026-08-23",
-     "days_since": 127,
+     "days_since": 128,
      "attended_in_window": 2
     },
     {
      "name": "Schroeder",
      "last_q": "2026-08-30",
-     "days_since": 120,
+     "days_since": 121,
      "attended_in_window": 0
     },
     {
      "name": "Orphan",
      "last_q": "2026-10-18",
-     "days_since": 71,
+     "days_since": 72,
      "attended_in_window": 1
     }
    ],
@@ -11460,14 +11458,14 @@
      "attended": 2,
      "rate": 0.5,
      "last_q": "2026-08-23",
-     "days_since": 127
+     "days_since": 128
     },
     {
      "name": "Jockey",
      "attended": 2,
      "rate": 0.5,
      "last_q": "2026-12-27",
-     "days_since": 1
+     "days_since": 2
     }
    ],
    "pc_regulars": [
@@ -11511,7 +11509,7 @@
      "name": "Sooey",
      "posts_here": 2,
      "last_q": "2026-01-11",
-     "days_since": 351
+     "days_since": 352
     },
     {
      "name": "Henny Penny",
@@ -11547,19 +11545,19 @@
      "name": "Franklin",
      "posts_here": 1,
      "last_q": "2026-06-21",
-     "days_since": 190
+     "days_since": 191
     },
     {
      "name": "Old Maid",
      "posts_here": 1,
      "last_q": "2026-01-18",
-     "days_since": 344
+     "days_since": 345
     },
     {
      "name": "Steaks",
      "posts_here": 1,
      "last_q": "2025-12-07",
-     "days_since": 386
+     "days_since": 387
     },
     {
      "name": "9-Lives",
@@ -11910,205 +11908,205 @@
     {
      "name": "Bumper Sticker",
      "last_q": "2025-08-06",
-     "days_since": 509,
+     "days_since": 510,
      "attended_in_window": 0
     },
     {
      "name": "Rooney",
      "last_q": "2025-08-13",
-     "days_since": 502,
+     "days_since": 503,
      "attended_in_window": 0
     },
     {
      "name": "Red Ryder",
      "last_q": "2025-08-27",
-     "days_since": 488,
+     "days_since": 489,
      "attended_in_window": 0
     },
     {
      "name": "Peaches",
      "last_q": "2025-09-10",
-     "days_since": 474,
+     "days_since": 475,
      "attended_in_window": 0
     },
     {
      "name": "Biner",
      "last_q": "2025-10-08",
-     "days_since": 446,
+     "days_since": 447,
      "attended_in_window": 0
     },
     {
      "name": "Iceman",
      "last_q": "2025-10-15",
-     "days_since": 439,
+     "days_since": 440,
      "attended_in_window": 0
     },
     {
      "name": "Hail Naw",
      "last_q": "2025-10-29",
-     "days_since": 425,
+     "days_since": 426,
      "attended_in_window": 0
     },
     {
      "name": "Zinfandel",
      "last_q": "2025-11-19",
-     "days_since": 404,
+     "days_since": 405,
      "attended_in_window": 2
     },
     {
      "name": "Kanki",
      "last_q": "2025-12-10",
-     "days_since": 383,
+     "days_since": 384,
      "attended_in_window": 1
     },
     {
      "name": "Earhart",
      "last_q": "2025-12-31",
-     "days_since": 362,
+     "days_since": 363,
      "attended_in_window": 1
     },
     {
      "name": "Henny Penny",
      "last_q": "2026-01-14",
-     "days_since": 348,
+     "days_since": 349,
      "attended_in_window": 1
     },
     {
      "name": "Pom Pom",
      "last_q": "2026-02-04",
-     "days_since": 327,
+     "days_since": 328,
      "attended_in_window": 0
     },
     {
      "name": "Boom Boom",
      "last_q": "2026-02-11",
-     "days_since": 320,
+     "days_since": 321,
      "attended_in_window": 1
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-02-18",
-     "days_since": 313,
+     "days_since": 314,
      "attended_in_window": 1
     },
     {
      "name": "Kubota",
      "last_q": "2026-03-04",
-     "days_since": 299,
+     "days_since": 300,
      "attended_in_window": 0
     },
     {
      "name": "Dewey Decimal",
      "last_q": "2026-03-18",
-     "days_since": 285,
+     "days_since": 286,
      "attended_in_window": 1
     },
     {
      "name": "Maestro",
      "last_q": "2026-03-25",
-     "days_since": 278,
+     "days_since": 279,
      "attended_in_window": 0
     },
     {
      "name": "Cheap Trick",
      "last_q": "2026-04-01",
-     "days_since": 271,
+     "days_since": 272,
      "attended_in_window": 0
     },
     {
      "name": "Egon",
      "last_q": "2026-04-29",
-     "days_since": 243,
+     "days_since": 244,
      "attended_in_window": 0
     },
     {
      "name": "The Chicken Little",
      "last_q": "2026-05-13",
-     "days_since": 229,
+     "days_since": 230,
      "attended_in_window": 0
     },
     {
      "name": "Hamm",
      "last_q": "2026-06-03",
-     "days_since": 208,
+     "days_since": 209,
      "attended_in_window": 0
     },
     {
      "name": "Hobbit",
      "last_q": "2026-06-10",
-     "days_since": 201,
+     "days_since": 202,
      "attended_in_window": 1
     },
     {
      "name": "Dadbod",
      "last_q": "2026-07-08",
-     "days_since": 173,
+     "days_since": 174,
      "attended_in_window": 5
     },
     {
      "name": "Coco Crisp (F3 Carpex)",
      "last_q": "2026-07-15",
-     "days_since": 166,
+     "days_since": 167,
      "attended_in_window": 0
     },
     {
      "name": "Chalupa",
      "last_q": "2026-08-05",
-     "days_since": 145,
+     "days_since": 146,
      "attended_in_window": 0
     },
     {
      "name": "Hitchhiker",
      "last_q": "2026-08-12",
-     "days_since": 138,
+     "days_since": 139,
      "attended_in_window": 2
     },
     {
      "name": "Shut-In",
      "last_q": "2026-08-19",
-     "days_since": 131,
+     "days_since": 132,
      "attended_in_window": 9
     },
     {
      "name": "Poi",
      "last_q": "2026-08-26",
-     "days_since": 124,
+     "days_since": 125,
      "attended_in_window": 0
     },
     {
      "name": "Jockey",
      "last_q": "2026-09-09",
-     "days_since": 110,
+     "days_since": 111,
      "attended_in_window": 0
     },
     {
      "name": "Bobby Boucher",
      "last_q": "2026-09-16",
-     "days_since": 103,
+     "days_since": 104,
      "attended_in_window": 3
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-10-07",
-     "days_since": 82,
+     "days_since": 83,
      "attended_in_window": 1
     },
     {
      "name": "QWERTY",
      "last_q": "2026-10-14",
-     "days_since": 75,
+     "days_since": 76,
      "attended_in_window": 2
     },
     {
      "name": "Flenderson",
      "last_q": "2026-10-21",
-     "days_since": 68,
+     "days_since": 69,
      "attended_in_window": 1
     },
     {
      "name": "F3 Yoda",
      "last_q": "2026-10-28",
-     "days_since": 61,
+     "days_since": 62,
      "attended_in_window": 1
     }
    ],
@@ -12139,35 +12137,35 @@
      "attended": 5,
      "rate": 0.417,
      "last_q": "2026-07-08",
-     "days_since": 173
+     "days_since": 174
     },
     {
      "name": "Shut-In",
      "attended": 9,
      "rate": 0.75,
      "last_q": "2026-08-19",
-     "days_since": 131
+     "days_since": 132
     },
     {
      "name": "Brownout",
      "attended": 11,
      "rate": 0.917,
      "last_q": "2026-11-11",
-     "days_since": 47
+     "days_since": 48
     },
     {
      "name": "Moline",
      "attended": 8,
      "rate": 0.667,
      "last_q": "2026-12-16",
-     "days_since": 12
+     "days_since": 13
     },
     {
      "name": "Squeeze Bag",
      "attended": 11,
      "rate": 0.917,
      "last_q": "2026-12-23",
-     "days_since": 5
+     "days_since": 6
     }
    ],
    "pc_regulars": [
@@ -12187,7 +12185,7 @@
      "name": "Hobbit",
      "posts_here": 3,
      "last_q": "2026-06-10",
-     "days_since": 201
+     "days_since": 202
     },
     {
      "name": "Bolton (Nomad)",
@@ -12205,19 +12203,19 @@
      "name": "Rooney",
      "posts_here": 2,
      "last_q": "2025-08-13",
-     "days_since": 502
+     "days_since": 503
     },
     {
      "name": "Zero Drop",
      "posts_here": 2,
      "last_q": "2026-02-18",
-     "days_since": 313
+     "days_since": 314
     },
     {
      "name": "Zinfandel",
      "posts_here": 2,
      "last_q": "2025-11-19",
-     "days_since": 404
+     "days_since": 405
     },
     {
      "name": "Old Maid",
@@ -12241,31 +12239,31 @@
      "name": "Earhart",
      "posts_here": 1,
      "last_q": "2025-12-31",
-     "days_since": 362
+     "days_since": 363
     },
     {
      "name": "Hail Naw",
      "posts_here": 1,
      "last_q": "2025-10-29",
-     "days_since": 425
+     "days_since": 426
     },
     {
      "name": "Henny Penny",
      "posts_here": 1,
      "last_q": "2026-01-14",
-     "days_since": 348
+     "days_since": 349
     },
     {
      "name": "Kanki",
      "posts_here": 1,
      "last_q": "2025-12-10",
-     "days_since": 383
+     "days_since": 384
     },
     {
      "name": "Maestro",
      "posts_here": 1,
      "last_q": "2026-03-25",
-     "days_since": 278
+     "days_since": 279
     },
     {
      "name": "Big Red",
@@ -12457,49 +12455,49 @@
      "name": "Biner",
      "posts_here": 0,
      "last_q": "2025-10-08",
-     "days_since": 446
+     "days_since": 447
     },
     {
      "name": "Bumper Sticker",
      "posts_here": 0,
      "last_q": "2025-08-06",
-     "days_since": 509
+     "days_since": 510
     },
     {
      "name": "Cheap Trick",
      "posts_here": 0,
      "last_q": "2026-04-01",
-     "days_since": 271
+     "days_since": 272
     },
     {
      "name": "Egon",
      "posts_here": 0,
      "last_q": "2026-04-29",
-     "days_since": 243
+     "days_since": 244
     },
     {
      "name": "Hamm",
      "posts_here": 0,
      "last_q": "2026-06-03",
-     "days_since": 208
+     "days_since": 209
     },
     {
      "name": "Kubota",
      "posts_here": 0,
      "last_q": "2026-03-04",
-     "days_since": 299
+     "days_since": 300
     },
     {
      "name": "Red Ryder",
      "posts_here": 0,
      "last_q": "2025-08-27",
-     "days_since": 488
+     "days_since": 489
     },
     {
      "name": "The Chicken Little",
      "posts_here": 0,
      "last_q": "2026-05-13",
-     "days_since": 229
+     "days_since": 230
     }
    ],
    "q_load": [
@@ -12671,43 +12669,43 @@
     {
      "name": "Zinfandel",
      "last_q": "2026-01-30",
-     "days_since": 332,
+     "days_since": 333,
      "attended_in_window": 1
     },
     {
      "name": "Cousin IT",
      "last_q": "2026-04-03",
-     "days_since": 269,
+     "days_since": 270,
      "attended_in_window": 4
     },
     {
      "name": "Go Fasters",
      "last_q": "2026-07-10",
-     "days_since": 171,
+     "days_since": 172,
      "attended_in_window": 0
     },
     {
      "name": "Soft Tail",
      "last_q": "2026-07-17",
-     "days_since": 164,
+     "days_since": 165,
      "attended_in_window": 4
     },
     {
      "name": "Chalupa",
      "last_q": "2026-07-24",
-     "days_since": 157,
+     "days_since": 158,
      "attended_in_window": 0
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-08-14",
-     "days_since": 136,
+     "days_since": 137,
      "attended_in_window": 1
     },
     {
      "name": "Biner",
      "last_q": "2026-10-02",
-     "days_since": 87,
+     "days_since": 88,
      "attended_in_window": 1
     }
    ],
@@ -12724,35 +12722,35 @@
      "attended": 4,
      "rate": 0.5,
      "last_q": "2026-04-03",
-     "days_since": 269
+     "days_since": 270
     },
     {
      "name": "Soft Tail",
      "attended": 4,
      "rate": 0.5,
      "last_q": "2026-07-17",
-     "days_since": 164
+     "days_since": 165
     },
     {
      "name": "Wahoo",
      "attended": 6,
      "rate": 0.75,
      "last_q": "2026-11-27",
-     "days_since": 31
+     "days_since": 32
     },
     {
      "name": "Traffic Cone",
      "attended": 5,
      "rate": 0.625,
      "last_q": "2026-12-04",
-     "days_since": 24
+     "days_since": 25
     },
     {
      "name": "Kubota",
      "attended": 5,
      "rate": 0.625,
      "last_q": "2026-12-11",
-     "days_since": 17
+     "days_since": 18
     }
    ],
    "pc_regulars": [
@@ -12760,7 +12758,7 @@
      "name": "Zinfandel",
      "posts_here": 6,
      "last_q": "2026-01-30",
-     "days_since": 332
+     "days_since": 333
     },
     {
      "name": "Zero Drop",
@@ -13209,79 +13207,79 @@
     {
      "name": "Hobbit",
      "last_q": "2026-01-14",
-     "days_since": 348,
+     "days_since": 349,
      "attended_in_window": 7
     },
     {
      "name": "Kubota",
      "last_q": "2026-01-28",
-     "days_since": 334,
+     "days_since": 335,
      "attended_in_window": 2
     },
     {
      "name": "Crimson",
      "last_q": "2026-03-04",
-     "days_since": 299,
+     "days_since": 300,
      "attended_in_window": 2
     },
     {
      "name": "Disco Duck",
      "last_q": "2026-03-11",
-     "days_since": 292,
+     "days_since": 293,
      "attended_in_window": 1
     },
     {
      "name": "Zero Drop",
      "last_q": "2026-03-18",
-     "days_since": 285,
+     "days_since": 286,
      "attended_in_window": 0
     },
     {
      "name": "Kindergarten Cop",
      "last_q": "2026-06-10",
-     "days_since": 201,
+     "days_since": 202,
      "attended_in_window": 0
     },
     {
      "name": "Wahoo",
      "last_q": "2026-06-24",
-     "days_since": 187,
+     "days_since": 188,
      "attended_in_window": 10
     },
     {
      "name": "Theismann",
      "last_q": "2026-07-08",
-     "days_since": 173,
+     "days_since": 174,
      "attended_in_window": 0
     },
     {
      "name": "Triple Lindy",
      "last_q": "2026-08-12",
-     "days_since": 138,
+     "days_since": 139,
      "attended_in_window": 0
     },
     {
      "name": "Earhart",
      "last_q": "2026-09-02",
-     "days_since": 117,
+     "days_since": 118,
      "attended_in_window": 0
     },
     {
      "name": "Sooey",
      "last_q": "2026-09-09",
-     "days_since": 110,
+     "days_since": 111,
      "attended_in_window": 3
     },
     {
      "name": "Soft Tail",
      "last_q": "2026-10-14",
-     "days_since": 75,
+     "days_since": 76,
      "attended_in_window": 6
     },
     {
      "name": "Malware",
      "last_q": "2026-10-21",
-     "days_since": 68,
+     "days_since": 69,
      "attended_in_window": 4
     }
    ],
@@ -13326,49 +13324,49 @@
      "attended": 7,
      "rate": 0.636,
      "last_q": "2026-01-14",
-     "days_since": 348
+     "days_since": 349
     },
     {
      "name": "Wahoo",
      "attended": 10,
      "rate": 0.909,
      "last_q": "2026-06-24",
-     "days_since": 187
+     "days_since": 188
     },
     {
      "name": "Soft Tail",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-10-14",
-     "days_since": 75
+     "days_since": 76
     },
     {
      "name": "Malware",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-10-21",
-     "days_since": 68
+     "days_since": 69
     },
     {
      "name": "Sputnik",
      "attended": 6,
      "rate": 0.545,
      "last_q": "2026-11-18",
-     "days_since": 40
+     "days_since": 41
     },
     {
      "name": "WWW",
      "attended": 4,
      "rate": 0.364,
      "last_q": "2026-12-16",
-     "days_since": 12
+     "days_since": 13
     },
     {
      "name": "Traffic Cone",
      "attended": 10,
      "rate": 0.909,
      "last_q": "2026-12-23",
-     "days_since": 5
+     "days_since": 6
     }
    ],
    "pc_regulars": [
@@ -13418,7 +13416,7 @@
      "name": "Kubota",
      "posts_here": 4,
      "last_q": "2026-01-28",
-     "days_since": 334
+     "days_since": 335
     },
     {
      "name": "Silver fox",
@@ -13448,7 +13446,7 @@
      "name": "Zero Drop",
      "posts_here": 2,
      "last_q": "2026-03-18",
-     "days_since": 285
+     "days_since": 286
     },
     {
      "name": "Cataracts",
@@ -13806,6 +13804,6 @@
    "q_sheet_url": "https://docs.google.com/spreadsheets/d/13aEBXExY-04Lq8cCtnqIeOhaxSDh0CGuUPY9vrYW8Io/edit#gid=1972411165"
   }
  ],
- "upcoming_qs_as_of": "2026-12-28T17:29:14+00:00",
- "refreshed_at": "2026-12-28T17:29:14+00:00"
+ "upcoming_qs_as_of": "2026-12-29T15:36:29+00:00",
+ "refreshed_at": "2026-12-29T15:36:29+00:00"
 }
