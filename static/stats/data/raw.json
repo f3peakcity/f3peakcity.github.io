@@ -18551,6 +18551,7 @@
 {"Date": "2026-12-30", "Name": "Tolstoy", "Site": "Lion's Den", "Role": "Q", "ImportedAt": "2026-12-30 14:51:17", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-30", "Name": "Triple Lindy", "Site": "Lion's Den", "Role": "P", "ImportedAt": "2026-12-30 14:51:17", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-30", "Name": "9-Lives", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-30 14:51:17", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-30", "Name": "Double Play", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-30 15:42:11", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-30", "Name": "Earhart", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-30 14:51:17", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-30", "Name": "Ottoman", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-30 14:51:17", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-30", "Name": "Shut-In", "Site": "The Foundry", "Role": "P", "ImportedAt": "2026-12-30 14:51:17", "SourceFile": "BigQuery:analytics.attendance_info"},
