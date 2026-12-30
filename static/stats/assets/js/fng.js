@@ -191,7 +191,8 @@ function fngCohorts(rows, now) {
   return Object.values(cohorts).sort((a, b) => a.month.localeCompare(b.month));
 }
 
-// Three follow-up lists a Site Q or FNG shepherd can act on.
+// Three follow-up lists a Site Q or FNG shepherd can act on. `rows` must be every
+// FNG, not just this year's: December's new guys still need a call in January.
 function fngFollowUps(rows, now) {
   const since = iso => Math.floor((now - f3ParseLocalDate(iso)) / FNG_DAY_MS);
   const byNewest = (a, b) => b['_firstIso'].localeCompare(a['_firstIso']);
@@ -202,8 +203,8 @@ function fngFollowUps(rows, now) {
     // Came back once or twice, then nothing for 3+ weeks (first post in the last 120 days).
     faded: rows.filter(r => r['Total Posts to date'] >= 2 && r['Total Posts to date'] <= 3 &&
       since(r['_lastIso']) >= FNG_FADED_DAYS && fngAgeDays(r, now) <= 120).sort(byNewest),
-    // Stuck around (10+ posts) but hasn't Q'd: ready for the ask.
-    readyToQ: rows.filter(r => r['Total Posts to date'] >= 10 && !r['_hasQd'])
+    // Stuck around (10+ posts, first one in the last year) but hasn't Q'd: ready for the ask.
+    readyToQ: rows.filter(r => r['Total Posts to date'] >= 10 && !r['_hasQd'] && fngAgeDays(r, now) <= 365)
       .sort((a, b) => b['Total Posts to date'] - a['Total Posts to date']),
   };
 }
@@ -220,19 +221,14 @@ const FNG_STATUSES = [
   const now = new Date();
   const IDS = ['fng-journey', 'chart-fng-status', 'chart-days-to-return', 'chart-fng-monthly',
     'chart-fng-return-month', 'fng-cohorts', 'fng-firstq', 'fng-return-ao', 'fng-noreturn', 'fng-faded', 'fng-readytoq', 'fng-table-container'];
-  let allRows = [];
+  let everyFng = [];  // all years, for the follow-up lists
+  let allRows = [];   // this year's FNGs, for everything else
 
   try {
-    const allRawRows = await f3LoadRawRows({ year: '2026' });
-
-    allRows = fngBuildRows(allRawRows, now);
+    everyFng = fngBuildRows(await f3LoadRawRows(), now);
+    allRows = everyFng.filter(r => r['_firstIso'].startsWith(now.getFullYear() + '-'));
   } catch (e) {
     IDS.forEach(id => f3ShowError(id));
-    return;
-  }
-
-  if (!allRows.length) {
-    IDS.forEach(id => f3ShowEmpty(id, 'No FNGs yet this year'));
     return;
   }
 
@@ -246,13 +242,18 @@ const FNG_STATUSES = [
   const pct = (n, of) => (of ? Math.round(n / of * 100) : 0);
   const shortDate = iso => f3ParseLocalDate(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
+  renderFollowUps(everyFng);
   renderStatCards(filteredRows);
+  if (!allRows.length) {
+    IDS.filter(id => !['fng-noreturn', 'fng-faded', 'fng-readytoq'].includes(id))
+      .forEach(id => f3ShowEmpty(id, 'No FNGs yet this year'));
+    return;
+  }
   renderJourney(filteredRows);
   renderFirstQ(filteredRows);
   renderReturnByMonth(filteredRows);
   renderCohorts(filteredRows);
   renderReturnByAo(filteredRows);
-  renderFollowUps(filteredRows);
   renderStatusStack(filteredRows);
   renderDaysBar(filteredRows);
   renderMonthlyTrend(filteredRows);
@@ -264,7 +265,7 @@ const FNG_STATUSES = [
     document.getElementById('stat-retained').textContent = countStatus(rows, 'Developing');
     document.getElementById('stat-pending').textContent = countStatus(rows, 'Pending');
     document.getElementById('stat-regular').textContent = regular;
-    document.getElementById('stat-regular-pct').textContent = `${Math.round(regular / rows.length * 100)}%`;
+    document.getElementById('stat-regular-pct').textContent = `${pct(regular, rows.length)}%`;
   }
 
   function renderJourney(rows) {
@@ -273,7 +274,7 @@ const FNG_STATUSES = [
       <div class="bar-row bar-row--wide${i === 0 ? ' is-top' : ''}">
         <span class="bar-name">${st.label} ${f3InfoDot(st.tip)}<span class="label">${st.n} of ${st.of} FNGs</span></span>
         <span class="bar-track"><span class="bar-fill" style="width:${pct(st.n, st.of)}%"></span></span>
-        <span class="bar-val">${pct(st.n, st.of)}%</span>
+        <span class="bar-val">${st.of ? `${pct(st.n, st.of)}%` : '—'}</span>
       </div>`).join('');
   }
 
@@ -424,7 +425,7 @@ const FNG_STATUSES = [
               ${th('FNG Name', 'FNG', 'PAX F3 handle')}
               ${th('First Post', 'First post', 'Date of first attendance at Peak City')}
               ${th('Home AO', 'AO', 'The AO where this PAX first attended')}
-              ${th('Total Posts to date', 'Posts', 'Total posts in 2026', true)}
+              ${th('Total Posts to date', 'Posts', 'Total posts since his first', true)}
               ${th('2nd Post', '2nd post', 'Date of second attendance')}
               ${th('Days to 2nd post', 'Days to 2nd', 'Days between first and second post; lower is a better retention signal', true)}
               ${th('Days since last seen', 'Last seen', `For FNGs who have posted more than once: days since their most recent post. Rust at ${FNG_FADED_DAYS}+ days, when a guy who came back starts to fade.`, true)}

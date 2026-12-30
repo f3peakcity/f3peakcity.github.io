@@ -7,6 +7,7 @@ const dataUtils = require('../assets/js/data.js');
 global.f3ParseLocalDate = dataUtils.f3ParseLocalDate;
 global.f3CountsTowardAttendance = dataUtils.f3CountsTowardAttendance;
 global.f3IsRealAo = dataUtils.f3IsRealAo;
+global.f3YearRows = dataUtils.f3YearRows;
 global.F3_PC_REGULAR_WEEKS = 26;
 global.F3_MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
 global.f3PcRegularMap = dataUtils.f3PcRegularMap;
@@ -194,6 +195,35 @@ test('a different year works with no code change (Jan 2027 reaches into 2026)', 
   const t = paxRegularTrend(rows, 2027, new Date('2027-01-20T12:00:00'));
   assert.strictEqual(t[0].count, 1);
   assert.strictEqual(t[0].partial, false);
+});
+
+console.log('\npaxBuildRows — early January looks back into last year');
+
+const JAN = new Date('2027-01-05T12:00:00');
+// 26 posts from Dec 1 to Dec 26, 2026.
+const decemberPosts = name => Array.from({ length: 26 }, (_, i) =>
+  row(`2026-12-${String(i + 1).padStart(2, '0')}`, name, 'Half Dome'));
+
+test('a regular stays a PC Regular, and his totals count this year only', () => {
+  const j = byName(paxBuildRows([...decemberPosts('Jockey'), row('2027-01-04', 'Jockey', 'Das Boot', 'Q')], JAN), 'Jockey');
+  assert.strictEqual(j['PC Regular?'], 'TRUE');
+  assert.strictEqual(j['Total Post'], 1);
+  assert.strictEqual(j['Total Q'], 1);
+  assert.strictEqual(j['Favorite AO'], 'Das Boot');
+  assert.strictEqual(j['Last 3 wk'], 12, 'Dec 16-26 plus Jan 4');
+  assert.strictEqual(j['Trajectory'], '🔥 Heating Up');
+});
+
+test('a regular with no post yet this year is listed with 0 posts and his real last-seen', () => {
+  const j = byName(paxBuildRows(decemberPosts('Jockey'), JAN), 'Jockey');
+  assert.strictEqual(j['PC Regular?'], 'TRUE');
+  assert.strictEqual(j['Total Post'], 0);
+  assert.strictEqual(j['Avg/Week'], 0);
+  assert.strictEqual(j['Last Seen'], 10);
+});
+
+test("a non-regular who only posted last year isn't listed", () => {
+  assert.deepStrictEqual(paxBuildRows([row('2026-12-20', 'Visitor', 'Half Dome')], JAN), []);
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);

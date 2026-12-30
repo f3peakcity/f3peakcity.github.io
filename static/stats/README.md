@@ -24,6 +24,17 @@ looks wrong" reports, so check here first.**
 | `fng.html` | One record per **raw record** | First-post tracking |
 | `who2q.html` | One record per event, **1st F events only** (#204) | Who is available to Q at a workout; 2nd/3rd F events (Dante's Peak QSource) don't count. NeighborUp is kept |
 
+### This year vs trailing windows
+
+Totals, averages and favorites on the landing, AO, PAX, FNG and PAX detail pages
+cover the **current calendar year**, taken from today's date, so they need no
+yearly edit. Anything measured over a **trailing window** (PC Regulars, last 3
+weeks, trajectory, Core PAX, weekly trend, Q load, FNG follow-ups, Q per posts)
+uses every year's rows and reaches back past January 1. Load every year with
+`f3LoadRawRows()` and narrow totals with `f3YearRows(rows, year)`; never pass
+year-filtered rows to a trailing-window function. In January the PAX page also
+lists PC Regulars who haven't posted yet this year, with 0 posts.
+
 ### The #112 rule
 
 The challenge is **12 posts plus at least one Peak City Q in a calendar month**.
@@ -152,10 +163,10 @@ Only posts **after** the FNG-tagged post count as coming back.
   led): days from the FNG post to his first Q, and how many counted posts
   (the first included) came before it. Takeover Qs (`f3IsVisitingQ`) and
   #downrange / Shield Lock records don't count. The summary under the journey
-  shows the share of the page's FNGs (2026 cohort) who have Q'd, and the
+  shows the share of the page's FNGs (this year's cohort) who have Q'd, and the
   median days and posts to first Q among those who have.
 - **Retention by cohort** (`fngCohorts`): one row per month of first post
-  (derived from the data, so it carries into 2027). Checkpoints: *back within
+  (this year's months). Checkpoints: *back within
   30 days* (same rule as above), *reached 10+ posts* (the Regular rule), and
   *active in the last 30 days* (latest post, #downrange / Shield Lock excluded).
   Each checkpoint counts only FNGs 30+ days past their first post; a cohort
@@ -163,14 +174,16 @@ Only posts **after** the FNG-tagged post count as coming back.
   uses only its mature men.
 - **Follow-ups**: *no second post* (first post 7–60 days ago), *came back,
   then faded* (2–3 posts, none in 21 days, first post within 120 days),
-  *ready to Q* (10+ posts, no Q on record).
+  *ready to Q* (10+ posts, no Q on record, first post in the last 365 days).
+  These lists cover every FNG, so they reach back past New Year; the rest of
+  the page is this year's FNGs.
 
 ## PAX detail: give and take (`pax-detail.html`)
 
 "Contribute as much as you take." Two reads per man, region-wide:
 
 - **Since last Q:** whole weeks since his most recent Q, with the date.
-  "Never" means no Q on record in the loaded 2026 data.
+  "Never" means no Q on record in any year (records start Jan 2025).
 - **Q per posts:** Qs vs posts over the trailing 26 weeks
   (`PAX_DETAIL_BALANCE_WEEKS`), against a goal of 1 Q per 12 posts
   (`PAX_DETAIL_POSTS_PER_Q`). **On track** = `Qs x 12 >= posts`; otherwise
@@ -194,8 +207,8 @@ The calendar for troubleshooting "why am I at 11 posts?" (Slack_Data_Collector#9
   only runs where `#leaderboard-table` exists). Change credit rules there,
   never in pax-detail.js. `test/pax-detail.test.js` checks every PAX × month in
   `data/raw.json` against `lbMonthlyPostCredit`.
-- Year-scoped by `PAX_DETAIL_YEAR` like the rest of the site; see
-  Slack_Data_Collector#102 for the 2027 rollover.
+- Year-scoped by `PAX_DETAIL_YEAR`, in step with the leaderboard's `MONTHS`; see
+  Slack_Data_Collector#156 for the 2027 rollover.
 
 ## Leadership (`leadership.html`)
 

@@ -247,5 +247,32 @@ test('cohorts: mixed-age month only counts mature men; #downrange ignored', () =
   assert.deepStrictEqual(jul.back30, { n: 1, of: 1 });
 });
 
+console.log('\nfngFollowUps — early January still lists late-2026 FNGs');
+
+test('December FNGs keep their follow-ups and their return counts', () => {
+  const jan = new Date('2027-01-05T12:00:00');
+  const ready = Array.from({ length: 12 }, (_, i) =>
+    row(`2026-11-${String(i + 1).padStart(2, '0')}`, 'Ready', 'Half Dome', i ? 'P' : 'FNG'));
+  const rows = fngBuildRows([
+    row('2026-12-20', 'Once', 'Half Dome', 'FNG'),
+    row('2026-11-20', 'Faded', 'Half Dome', 'FNG'), row('2026-11-27', 'Faded', 'Half Dome'),
+    row('2026-12-30', 'Back', 'Half Dome', 'FNG'), row('2027-01-04', 'Back', 'Half Dome'),
+    ...ready,
+  ], jan);
+  const f = fngFollowUps(rows, jan);
+  assert.deepStrictEqual(f.noReturn.map(r => r['FNG Name']), ['Once']);
+  assert.deepStrictEqual(f.faded.map(r => r['FNG Name']), ['Faded']);
+  assert.deepStrictEqual(f.readyToQ.map(r => r['FNG Name']), ['Ready']);
+  assert.strictEqual(byName(rows, 'Back')['_returnDays'], 5);
+  assert.strictEqual(byName(rows, 'Once')['Status'], '👻 Ghosted');
+});
+
+test('Ready to Q drops a man a year after his first post', () => {
+  const posts = Array.from({ length: 12 }, (_, i) =>
+    row(`2025-11-${String(i + 1).padStart(2, '0')}`, 'Old', 'Half Dome', i ? 'P' : 'FNG'));
+  const jan = new Date('2027-01-05T12:00:00');
+  assert.deepStrictEqual(fngFollowUps(fngBuildRows(posts, jan), jan).readyToQ, []);
+});
+
 console.log(`\n${passed} passed, ${failed} failed\n`);
 process.exit(failed > 0 ? 1 : 0);

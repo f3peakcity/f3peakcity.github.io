@@ -5,7 +5,7 @@ const assert = require('assert');
 
 Object.assign(global, require('../assets/js/data.js'), { F3_MS_PER_WEEK: 604800000 });
 Object.assign(global, require('../assets/js/leaderboard.js'));
-const { paxDetailBuildPerAo, paxDetailQBalance, paxDetailCalendarMonth, paxDetailSource } = require('../assets/js/pax-detail.js');
+const { paxDetailRhythmMonth, paxDetailBuildPerAo, paxDetailQBalance, paxDetailCalendarMonth, paxDetailSource } = require('../assets/js/pax-detail.js');
 
 let passed = 0;
 let failed = 0;
@@ -215,6 +215,24 @@ test('matches lbMonthlyPostCredit on data/raw.json for every PAX and month', () 
     });
   });
   assert.ok(checked > 1000, `only ${checked} PAX-months checked`);
+});
+
+console.log('\nEarly January');
+
+test('the Q balance still counts posts and Qs from late last year', () => {
+  const b = paxDetailQBalance([
+    row('2026-12-01', 'Jockey', 'Half Dome'), row('2026-12-15', 'Jockey', 'Half Dome', 'Q'),
+    row('2027-01-04', 'Jockey', 'Half Dome'),
+  ], 'Jockey', new Date('2027-01-05T12:00:00'));
+  assert.deepStrictEqual([b.lastQ, b.posts, b.qs], ['2026-12-15', 3, 1]);
+});
+
+test('the week holding Jan 1 is always in the January rhythm group', () => {
+  const m = (iso, year) => paxDetailRhythmMonth(new Date(iso + 'T00:00:00'), year);
+  assert.strictEqual(m('2026-12-28', 2027), 0);  // its Thursday is Dec 31, 2026
+  assert.strictEqual(m('2025-12-29', 2026), 0);  // its Thursday is Jan 1, 2026
+  assert.strictEqual(m('2027-02-01', 2027), 1);
+  assert.strictEqual(m('2027-12-27', 2027), 11);
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);
