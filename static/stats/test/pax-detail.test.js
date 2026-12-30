@@ -202,17 +202,18 @@ test('matches lbMonthlyPostCredit on data/raw.json for every PAX and month', () 
   const path = require('path');
   const file = path.join(__dirname, '../data/raw.json');
   if (!fs.existsSync(file)) return;
-  const rows = f3RawRowsFromJson(JSON.parse(fs.readFileSync(file, 'utf8')), { year: '2026' });
+  const rows = f3RawRowsFromJson(JSON.parse(fs.readFileSync(file, 'utf8')));
+  const years = [...new Set(rows.map(r => r['Date'].slice(0, 4)))].filter(y => y >= '2026');
   const lb = lbMonthlyPostCredit(rows);
   let checked = 0;
   Object.entries(lb).forEach(([name, agg]) => {
-    MONTHS.forEach((m, i) => {
-      const cal = paxDetailCalendarMonth(rows, name, '2026', i);
+    years.forEach(year => lbMonths(year).forEach((m, i) => {
+      const cal = paxDetailCalendarMonth(rows, name, year, i);
       assert.strictEqual(cal.posts, agg.posts[m] || 0, `${name} ${m} posts`);
       assert.strictEqual(cal.qs, agg.qs[m] || 0, `${name} ${m} qs`);
       cal.days.forEach(d => assert.strictEqual(d.rows.filter(r => r.counted).length, d.credit, `${name} ${d.date}`));
       checked++;
-    });
+    }));
   });
   assert.ok(checked > 1000, `only ${checked} PAX-months checked`);
 });

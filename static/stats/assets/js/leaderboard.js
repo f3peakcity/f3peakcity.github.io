@@ -2,8 +2,10 @@
 // Source: Raw tab — computed in JS from attendance records
 //   Columns used: Date (YYYY-MM-DD), Name (PAX), Site, Role ("Q" or "P")
 
-const MONTHS = ['JAN 2026','FEB 2026','MAR 2026','APR 2026','MAY 2026','JUNE 2026',
-                 'JULY 2026','AUG 2026','SEP 2026','OCT 2026','NOV 2026','DEC 2026'];
+const LB_MONTH_NAMES = ['JAN','FEB','MAR','APR','MAY','JUNE','JULY','AUG','SEP','OCT','NOV','DEC'];
+// A year's twelve month labels ('JAN 2027' … 'DEC 2027').
+const lbMonths = year => LB_MONTH_NAMES.map(m => `${m} ${year}`);
+const lbShortMonth = label => label.split(' ')[0];
 const POST_GOAL = 12;
 
 // AOs that may be counted as an extra post on top of a Saturday workout.
@@ -23,10 +25,12 @@ const LB_SATURDAY = 6;
 // loses a #112 month they had already finished under the old counting.
 const LB_DAY_CREDIT_FROM = '2026-08';
 
-// The MONTHS label a raw Date belongs to, or null when it falls outside 2026.
+// The month label a raw Date belongs to ('AUG 2026'), or null when it isn't a
+// YYYY-MM-DD date. Any year: callers pick the year by the rows they pass in.
 function lbMonthLabel(dateStr) {
-  if (!dateStr || !dateStr.startsWith('2026-')) return null;
-  return MONTHS[parseInt(dateStr.slice(5, 7)) - 1] ?? null;
+  if (!/^[0-9]{4}-/.test(dateStr || '')) return null;
+  const name = LB_MONTH_NAMES[parseInt(dateStr.slice(5, 7)) - 1];
+  return name ? `${name} ${dateStr.slice(0, 4)}` : null;
 }
 
 // Posts earned by one PAX on one calendar day, given that day's Site values.
@@ -81,51 +85,55 @@ function lbMonthlyPostCredit(rows) {
   return agg;
 }
 
+// This year's months through now's, and the ones streaks are counted over: the
+// previous month stands until the 14th, so a new month doesn't open with
+// everyone at zero. Streaks start fresh in January, so January has no previous
+// month to stand on.
+function lbActiveMonths(now) {
+  const active = lbMonths(now.getFullYear()).slice(0, now.getMonth() + 1);
+  return { active, streak: now.getDate() < 14 && active.length > 1 ? active.slice(0, -1) : active };
+}
+
+// Pure: every year's rows -> one leaderboard row per PAX who posted in now's
+// year. Only that year is scored; PC Regular status reads every year, because
+// its 26-week window reaches back past January.
+function lbBuildRows(everyRow, now) {
+  const year = now.getFullYear();
+  const pcRegMap = f3PcRegularMap(everyRow, now);
+  const { streak: streakMonths } = lbActiveMonths(now);
+  return Object.entries(lbMonthlyPostCredit(f3YearRows(everyRow, year))).map(([name, agg]) => {
+    const row = { 'PAX': name, 'PC Reg.': pcRegMap[name] ? 'TRUE' : 'FALSE' };
+    lbMonths(year).forEach(m => { row[m] = agg.posts[m] ? String(agg.posts[m]) : ''; });
+    row['_qs'] = agg.qs;
+
+    const completedMonths = streakMonths.map(m =>
+      (parseInt(row[m]) || 0) >= POST_GOAL && (agg.qs[m] || 0) >= 1
+    );
+    let streak = 0;
+    for (let i = completedMonths.length - 1; i >= 0; i--) {
+      if (completedMonths[i]) streak++;
+      else break;
+    }
+    row['Streakers'] = `${streak}/${completedMonths.filter(Boolean).length}`;
+    return row;
+  }).sort((a, b) => a['PAX'].localeCompare(b['PAX']));
+}
+
 async function lbInit() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const MONTHS = lbMonths(year);
+  const { active: activeMonths, streak: streakMonths } = lbActiveMonths(now);
+  const currentMonth = activeMonths[activeMonths.length - 1];
   let allRows = [];
   let filteredRows = [];
   let showRegularsOnly = true;
   let barChart = null;
-  let activeMonths = [];
-  let streakMonths = [];
-  let currentMonth = '';
+
+  document.getElementById('lb-season').textContent = `${year} season`;
 
   try {
-    const allRawRows = await f3LoadRawRows();
-
-    const now = new Date();
-    const pcRegMap = f3PcRegularMap(allRawRows, now);
-
-    // Determine active months
-    const todayMonthIdx = new Date().getMonth(); // 0=Jan … 11=Dec
-    const todayDate = now.getDate();
-    currentMonth = MONTHS[todayMonthIdx] ?? MONTHS[0];
-    activeMonths = MONTHS.filter((_, i) => i <= todayMonthIdx);
-    // For streak counting: use previous month until the 14th to avoid showing
-    // everyone as "0 streak" during the first two weeks of a new month.
-    streakMonths = (todayDate < 14 && activeMonths.length > 1)
-      ? activeMonths.slice(0, -1)
-      : activeMonths;
-
-    // Aggregate 2026 records into per-PAX post+Q counts
-    const paxAgg = lbMonthlyPostCredit(allRawRows);
-
-    allRows = Object.entries(paxAgg).map(([name, agg]) => {
-      const row = { 'PAX': name, 'PC Reg.': pcRegMap[name] ? 'TRUE' : 'FALSE' };
-      MONTHS.forEach(m => { row[m] = agg.posts[m] ? String(agg.posts[m]) : ''; });
-      row['_qs'] = agg.qs;
-
-      const completedMonths = streakMonths.map(m =>
-        (parseInt(row[m]) || 0) >= POST_GOAL && (agg.qs[m] || 0) >= 1
-      );
-      let streak = 0;
-      for (let i = completedMonths.length - 1; i >= 0; i--) {
-        if (completedMonths[i]) streak++;
-        else break;
-      }
-      row['Streakers'] = `${streak}/${completedMonths.filter(Boolean).length}`;
-      return row;
-    }).sort((a, b) => a['PAX'].localeCompare(b['PAX']));
+    allRows = lbBuildRows(await f3LoadRawRows(), now);
   } catch (e) {
     ['leaderboard-heatmap', 'chart-monthly-completions', 'leaderboard-table'].forEach(id => f3ShowError(id));
     return;
@@ -133,7 +141,7 @@ async function lbInit() {
 
   if (!allRows.length) {
     ['leaderboard-heatmap', 'chart-monthly-completions', 'leaderboard-table']
-      .forEach(id => f3ShowEmpty(id, 'No 2026 posts logged yet'));
+      .forEach(id => f3ShowEmpty(id, `No ${year} posts logged yet`));
     return;
   }
 
@@ -181,7 +189,7 @@ async function lbInit() {
     const currentCount = monthlyTotals[currentMonth] || 0;
     document.getElementById('stat-current-month').textContent = currentCount;
     document.getElementById('stat-current-month-name').textContent =
-      `${currentMonth.replace(' 2026', '')}, so far`;
+      `${lbShortMonth(currentMonth)}, so far`;
 
     const pct = filteredRows.length > 0 ? Math.round((currentCount / filteredRows.length) * 100) : 0;
     const barEl = document.getElementById('stat-month-bar');
@@ -198,7 +206,7 @@ async function lbInit() {
     const streakersLabel = document.getElementById('stat-streakers-label');
     if (streakersLabel) {
       if (streakMonths.length < activeMonths.length && streakMonths.length > 0) {
-        const prevMonthShort = streakMonths[streakMonths.length - 1].replace(' 2026', '');
+        const prevMonthShort = lbShortMonth(streakMonths[streakMonths.length - 1]);
         streakersLabel.textContent = `Active streakers · thru ${prevMonthShort}`;
       } else {
         streakersLabel.textContent = 'Active streakers';
@@ -209,7 +217,7 @@ async function lbInit() {
   // All 12 months: the current one is the green column, future months stay empty.
   function renderBarChart(monthlyTotals) {
     const data = MONTHS.map(m => (activeMonths.includes(m) ? monthlyTotals[m] || 0 : null));
-    const options = f3ColumnOptions(MONTHS.map(m => m.replace(' 2026', '').slice(0, 3)), 'Completions', data,
+    const options = f3ColumnOptions(MONTHS.map(m => lbShortMonth(m).slice(0, 3)), 'Completions', data,
       { highlight: MONTHS.indexOf(currentMonth), fmt: v => (v === null ? '' : v) });
     if (barChart) {
       barChart.updateOptions(options);
@@ -252,8 +260,8 @@ async function lbInit() {
         if (isCurrent) cls += ' is-current';
         const qCount = r['_qs']?.[m] || 0;
         const label = hasData
-          ? `${m.replace(' 2026','')}: ${val} post${val !== 1 ? 's' : ''} · ${qCount} Q${qCount !== 1 ? 's' : ''}`
-          : `${m.replace(' 2026','')}: —`;
+          ? `${lbShortMonth(m)}: ${val} post${val !== 1 ? 's' : ''} · ${qCount} Q${qCount !== 1 ? 's' : ''}`
+          : `${lbShortMonth(m)}: —`;
         return `<span class="${cls}" title="${label}"></span>`;
       }).join('');
 
@@ -288,7 +296,7 @@ async function lbInit() {
           <div class="lb-mini-bar-fill" style="width:${pct}%"></div>
         </div>
         <div class="lb-progress-line">
-          <span>${f3Esc(currentMonth.replace(' 2026',''))} &mdash; <span class="lb-progress-count${countCls}">${currentPosts}/${POST_GOAL}</span></span>
+          <span>${f3Esc(lbShortMonth(currentMonth))} &mdash; <span class="lb-progress-count${countCls}">${currentPosts}/${POST_GOAL}</span></span>
           <span class="lb-status-tag ${statusCls}">${statusText}</span>
         </div>
         ${streakBadge}
@@ -315,7 +323,7 @@ async function lbInit() {
 
     const header = `<div class="heat-row heat-head">
       <span class="label">PAX</span>
-      ${MONTHS.map(m => `<span class="label">${f3Esc(m.replace(' 2026', '').slice(0, 3))}</span>`).join('')}
+      ${MONTHS.map(m => `<span class="label">${f3Esc(lbShortMonth(m).slice(0, 3))}</span>`).join('')}
       <span class="label">Streak ${f3InfoDot('Current streak / total months completed')}</span>
     </div>`;
 
@@ -324,7 +332,7 @@ async function lbInit() {
         if (!activeMonths.includes(m)) return '<span class="cell cell--future"></span>';
         const val = (r[m] || '').trim();
         const qCount = r['_qs']?.[m] || 0;
-        const tip = `${m.replace(' 2026', '')}: ${val || 0} posts · ${qCount} Q${qCount === 1 ? '' : 's'}`;
+        const tip = `${lbShortMonth(m)}: ${val || 0} posts · ${qCount} Q${qCount === 1 ? '' : 's'}`;
         return `<span class="${cellClass(val, qCount)}" title="${tip}">${f3Esc(val)}</span>`;
       }).join('');
       return `<div class="heat-row">
@@ -348,7 +356,7 @@ if (typeof document !== 'undefined' && document.getElementById('leaderboard-tabl
 // Export for Node.js tests
 if (typeof module !== 'undefined') {
   module.exports = {
-    MONTHS, POST_GOAL, LB_SECOND_POST_SITES, LB_SECOND_POST_SITES_LC, LB_SATURDAY, LB_DAY_CREDIT_FROM,
-    lbMonthLabel, lbDayPostCredit, lbMonthlyPostCredit,
+    lbMonths, POST_GOAL, LB_SECOND_POST_SITES, LB_SECOND_POST_SITES_LC, LB_SATURDAY, LB_DAY_CREDIT_FROM,
+    lbMonthLabel, lbDayPostCredit, lbMonthlyPostCredit, lbActiveMonths, lbBuildRows,
   };
 }
