@@ -6,14 +6,14 @@ const assert = require('assert');
 // ao.js render helpers use the shared globals data.js installs in the browser.
 const dataUtils = require('../assets/js/data.js');
 global.f3Esc = dataUtils.f3Esc;
-global.f3IsRealAo = dataUtils.f3IsRealAo;
+Object.assign(global, dataUtils, { F3_MS_PER_WEEK: 604800000 });
 const {
   AO_PALETTE, aoBuildColorMap, aoIsRealSite, aoDayOfWeek, aoBucketByDate,
   aoWeekMonday, aoWeeklySeriesBySite, aoTrendPct, aoSparkPoints, aoIsoDate,
   aoDailyCutoff, AO_ALL_DAYS_WEEKS, AO_ONE_DAY_WEEKS,
   aoSparkBars, aoSparkSvg, aoTrendChip, aoDailySummary,
   aoTrendTone, aoBenchTone, aoEmpty, AO_BENCH_MIN_PAX,
-  aoCorePax, AO_CORE_THRESHOLD,
+  aoCorePax, AO_CORE_THRESHOLD, aoBuildRows,
 } = require('../assets/js/ao.js');
 
 let passed = 0;
@@ -498,6 +498,31 @@ test('the bar is every other week, not near-perfect attendance', () => {
   assert.ok(AO_CORE_THRESHOLD <= 0.5, `threshold is ${AO_CORE_THRESHOLD}`);
   const missesOneAMonth = aoCorePax({ Steady: 17 }, 25);  // 68%
   assert.deepStrictEqual(missesOneAMonth, ['Steady']);
+});
+
+console.log('\nEarly January — trailing windows reach back into last year');
+
+const JAN = new Date('2027-01-05T12:00:00');
+const janRows = [
+  ...['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28'].flatMap(d => [
+    { Date: d, Name: 'Jockey', Site: 'Half Dome', Role: 'Q' },
+    { Date: d, Name: 'Rooney', Site: 'Half Dome', Role: 'P' }]),
+  { Date: '2027-01-04', Name: 'Jockey', Site: 'Half Dome', Role: 'P' },
+  { Date: '2026-12-07', Name: 'Jockey', Site: 'Das Boot', Role: 'P' },
+];
+
+test('aoBuildRows totals this year, but Core PAX covers 26 weeks', () => {
+  const out = aoBuildRows(janRows, JAN);
+  assert.deepStrictEqual(out.map(r => r['Site']), ['Half Dome'], 'an AO with no workout this year is not listed');
+  assert.strictEqual(out[0]['Total Attendees'], 1);
+  assert.strictEqual(out[0]['Unique Qs'], 0);
+  assert.deepStrictEqual(out[0]['_corePax'], ['Jockey', 'Rooney']);
+});
+
+test('weekly trend and Q load count late last year', () => {
+  const { weeks } = aoWeeklySeriesBySite(janRows, { cutoffStr: '2026-07-07', todayStr: '2027-01-05' });
+  assert.deepStrictEqual(weeks, ['2026-12-07', '2026-12-14', '2026-12-21', '2026-12-28', '2027-01-04']);
+  assert.strictEqual(dataUtils.f3QLoadByAo(janRows, JAN)['Half Dome'].qLed, 4);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

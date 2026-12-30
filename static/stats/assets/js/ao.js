@@ -267,6 +267,74 @@ function aoDailySummary(dates, byDate, aoName) {
   };
 }
 
+// Pure: every year's rows -> one summary row per AO that has met in `now`'s year.
+// Totals cover that year; Core PAX covers the trailing 26 weeks, so it reaches
+// back past New Year. `showEvents` keeps special events in.
+function aoBuildRows(everyRow, now, showEvents = false) {
+  const cutoff26w = new Date(now - 26 * F3_MS_PER_WEEK);
+  const aoMap = {};
+  f3YearRows(everyRow, now.getFullYear()).forEach(r => {
+    const site = r['Site'].trim();
+    if (!aoIsRealSite(site, showEvents)) return;
+    if (!aoMap[site]) aoMap[site] = {
+      dates: new Set(),
+      weeks: new Set(),
+      names: new Set(),
+      qNames: new Set(),
+      qCounts: {},
+      fngCount: 0,
+      totalPosts: 0,
+      w26dates: new Set(),
+      w26byName: {},
+    };
+    const ao = aoMap[site];
+    ao.dates.add(r['Date']);
+    ao.weeks.add(aoWeekMonday(r['Date']));
+    ao.names.add(r['Name'].trim());
+    ao.totalPosts++;
+    if (r['Role'] === 'Q' && !f3IsVisitingQ(r)) {  // takeover Qs aren't our bench
+      const n = r['Name'].trim();
+      ao.qNames.add(n);
+      ao.qCounts[n] = (ao.qCounts[n] || 0) + 1;
+    }
+    if (f3IsFng(r)) ao.fngCount++;
+  });
+
+  everyRow.forEach(r => {
+    const ao = aoMap[r['Site'].trim()];
+    if (!ao || new Date(r['Date'] + 'T00:00:00') < cutoff26w) return;
+    ao.w26dates.add(r['Date']);
+    const n = r['Name'].trim();
+    ao.w26byName[n] = (ao.w26byName[n] || 0) + 1;
+  });
+
+  return Object.entries(aoMap).map(([site, ao]) => {
+    const distinctSessions = ao.dates.size;
+    const avgPerMeeting = distinctSessions > 0 ? ao.totalPosts / distinctSessions : 0;
+    const benchStrength = ao.names.size > 0 ? ao.qNames.size / ao.names.size * 100 : 0;
+
+    const entries = Object.entries(ao.qCounts);
+    const mostFreqQ = entries.length
+      ? entries.reduce((a, b) => b[1] > a[1] ? b : a)[0]
+      : '—';
+
+    const corePax = aoCorePax(ao.w26byName, ao.w26dates.size);
+
+    return {
+      'Site': site,
+      'Total Attendees': ao.totalPosts,
+      'Weeks in Range': ao.weeks.size,
+      'Avg/Meeting': avgPerMeeting,
+      'FNGs': ao.fngCount,
+      'Unique Qs': ao.qNames.size,
+      'Bench Strength': benchStrength,
+      'Most Frequent Q': mostFreqQ,
+      '_uniquePax': ao.names.size,
+      '_corePax': corePax,
+    };
+  });
+}
+
 async function aoInit() {
 
   // Tooltip copy for the two colored metrics. Kept together so the tone rule is
@@ -282,19 +350,20 @@ async function aoInit() {
   const CORE_TIP = 'PAX who post at least every other week — at least 50% of ' +
     "this AO's sessions over the last 26 weeks";
 
+  const NONE_YET = 'No workouts logged yet this year';
+
   const DAY_PLURALS = {
     Mon: 'Mondays', Tue: 'Tuesdays', Wed: 'Wednesdays', Thu: 'Thursdays',
     Fri: 'Fridays', Sat: 'Saturdays', Sun: 'Sundays',
   };
-  const MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
   const now = new Date();
-  const cutoff26w = new Date(now - 26 * MS_PER_WEEK);
+  const cutoff26w = new Date(now - 26 * F3_MS_PER_WEEK);
   const todayStr = aoIsoDate(now);
   const rangeCutoffStr = aoIsoDate(cutoff26w);
 
   let allRows = [];
   let filteredRows = [];
-  let allRawRows = [];
+  let everyRow = [];        // all years; aoBuildRows narrows totals to this one
   let attendanceChart = null;
   let fngsByAoChart = null;
   let weeklyChart = null;
@@ -309,103 +378,31 @@ async function aoInit() {
   let qLoadBySite = {};     // AO -> { qLed, uniqueQs, top2Share } over 90 days
 
   try {
-    allRawRows = await f3LoadRawRows({ year: '2026' });
-    allRows = buildAoRows();
+    everyRow = await f3LoadRawRows();
+    allRows = aoBuildRows(everyRow, now, showEvents);
   } catch (e) {
     ['ao-table-container', 'ao-cards-grid', 'chart-daily-attendance', 'chart-weekly-attendance',
       'chart-ao-attendance', 'chart-ao-fngs'].forEach(id => f3ShowError(id));
     return;
   }
 
-  if (!allRows.length) {
-    ['ao-table-container', 'ao-cards-grid', 'chart-daily-attendance', 'chart-weekly-attendance',
-      'chart-ao-attendance', 'chart-ao-fngs'].forEach(id => f3ShowEmpty(id, 'No 2026 workouts logged yet'));
-    return;
-  }
-
   // One AO ranking drives stack order AND color in every chart on this page, so
   // an AO reads the same whether or not the view it appears in is filtered.
   // Ranked with special events in, so toggling them never recolors an AO.
-  const rangeTotals = aoBucketByDate(allRawRows,
+  const rangeTotals = aoBucketByDate(everyRow,
     { cutoffStr: rangeCutoffStr, todayStr, includeSpecialEvents: true }).aoTotals;
   rankedAos = Object.keys(rangeTotals)
     .sort((a, b) => rangeTotals[b] - rangeTotals[a] || a.localeCompare(b));
   aoColorMap = aoBuildColorMap(rankedAos);
-  weeklyBySite = aoWeeklySeriesBySite(allRawRows,
+  weeklyBySite = aoWeeklySeriesBySite(everyRow,
     { cutoffStr: rangeCutoffStr, todayStr, includeSpecialEvents: true }).bySite;
 
   // Busiest-per-workout first, so the table opens on the AOs that matter most.
-  // ponytail: the page loads this year's rows only, so in Jan–Mar the 90-day
-  // window is short. Load the prior year too if early-year cards look thin.
-  qLoadBySite = f3QLoadByAo(allRawRows, now);
+  qLoadBySite = f3QLoadByAo(everyRow, now);
   filteredRows = [...allRows].sort((a, b) => b['Avg/Meeting'] - a['Avg/Meeting']);
   renderAll();
   setupDayFilter();
   setupEventsFilter();
-
-  // One summary row per AO in allRawRows, honoring the special-events toggle.
-  function buildAoRows() {
-    const aoMap = {};
-    allRawRows.forEach(r => {
-      const site = r['Site'].trim();
-      if (!aoIsRealSite(site, showEvents)) return;
-      if (!aoMap[site]) aoMap[site] = {
-        dates: new Set(),
-        weeks: new Set(),
-        names: new Set(),
-        qNames: new Set(),
-        qCounts: {},
-        fngCount: 0,
-        totalPosts: 0,
-        w26dates: new Set(),
-        w26byName: {},
-      };
-      const ao = aoMap[site];
-      ao.dates.add(r['Date']);
-      ao.weeks.add(aoWeekMonday(r['Date']));
-      ao.names.add(r['Name'].trim());
-      ao.totalPosts++;
-      if (r['Role'] === 'Q' && !f3IsVisitingQ(r)) {  // takeover Qs aren't our bench
-        const n = r['Name'].trim();
-        ao.qNames.add(n);
-        ao.qCounts[n] = (ao.qCounts[n] || 0) + 1;
-      }
-      if (f3IsFng(r)) ao.fngCount++;
-
-      const d = new Date(r['Date'] + 'T00:00:00');
-      if (d >= cutoff26w) {
-        ao.w26dates.add(r['Date']);
-        const n = r['Name'].trim();
-        ao.w26byName[n] = (ao.w26byName[n] || 0) + 1;
-      }
-    });
-
-    return Object.entries(aoMap).map(([site, ao]) => {
-      const distinctSessions = ao.dates.size;
-      const avgPerMeeting = distinctSessions > 0 ? ao.totalPosts / distinctSessions : 0;
-      const benchStrength = ao.names.size > 0 ? ao.qNames.size / ao.names.size * 100 : 0;
-
-      const entries = Object.entries(ao.qCounts);
-      const mostFreqQ = entries.length
-        ? entries.reduce((a, b) => b[1] > a[1] ? b : a)[0]
-        : '—';
-
-      const corePax = aoCorePax(ao.w26byName, ao.w26dates.size);
-
-      return {
-        'Site': site,
-        'Total Attendees': ao.totalPosts,
-        'Weeks in Range': ao.weeks.size,
-        'Avg/Meeting': avgPerMeeting,
-        'FNGs': ao.fngCount,
-        'Unique Qs': ao.qNames.size,
-        'Bench Strength': benchStrength,
-        'Most Frequent Q': mostFreqQ,
-        '_uniquePax': ao.names.size,
-        '_corePax': corePax,
-      };
-    });
-  }
 
   // Set up sortable — must call AFTER table is first rendered
   // Uses getter so it always sorts the current filteredRows
@@ -415,7 +412,7 @@ async function aoInit() {
 
   function renderAll() {
     renderStatCards(filteredRows);
-    renderWeeklyAttendance(allRawRows);
+    renderWeeklyAttendance(everyRow);
     renderDailyAttendance();
     renderAttendanceChart(filteredRows);
     renderFngsByAoChart(filteredRows);
@@ -501,7 +498,7 @@ async function aoInit() {
     if (!container) return;
     const rangeEl = document.getElementById('daily-attendance-range');
 
-    const { dates, byDate } = aoBucketByDate(allRawRows, {
+    const { dates, byDate } = aoBucketByDate(everyRow, {
       cutoffStr: aoDailyCutoff(dailyDay, now),
       todayStr,
       dayOfWeek: dailyDay || undefined,
@@ -615,7 +612,7 @@ async function aoInit() {
       if (!dailyIsolatedAo || a === dailyIsolatedAo) ctx.showSeries(a);
       else ctx.hideSeries(a);
     });
-    const { dates, byDate } = aoBucketByDate(allRawRows, {
+    const { dates, byDate } = aoBucketByDate(everyRow, {
       cutoffStr: aoDailyCutoff(dailyDay, now),
       todayStr,
       dayOfWeek: dailyDay || undefined,
@@ -650,7 +647,7 @@ async function aoInit() {
       showEvents = show;
       dailyIsolatedAo = null;
       f3SetPressed(btn);
-      allRows = buildAoRows();
+      allRows = aoBuildRows(everyRow, now, showEvents);
       filteredRows = [...allRows].sort((a, b) => b['Avg/Meeting'] - a['Avg/Meeting']);
       renderAll();
     });
@@ -676,6 +673,11 @@ async function aoInit() {
     const sorted = [...rows]
       .filter(r => parseFloat(r['Avg/Meeting']) > 0)
       .sort((a, b) => parseFloat(b['Avg/Meeting']) - parseFloat(a['Avg/Meeting']));
+    if (!sorted.length) {
+      if (attendanceChart) { attendanceChart.destroy(); attendanceChart = null; }
+      f3ShowEmpty('chart-ao-attendance', NONE_YET);
+      return;
+    }
     const options = f3RankedBarOptions(sorted.map(r => r['Site']),
       'Avg attendance', sorted.map(r => parseFloat(r['Avg/Meeting']).toFixed(1)));
     if (attendanceChart) { attendanceChart.updateOptions(options); }
@@ -695,7 +697,7 @@ async function aoInit() {
 
   function renderAOCards(rows) {
     const grid = document.getElementById('ao-cards-grid');
-    if (!rows.length) { f3ShowEmpty('ao-cards-grid', 'No AO data available'); return; }
+    if (!rows.length) { f3ShowEmpty('ao-cards-grid', NONE_YET); return; }
     const stat = (label, value, tip) =>
       `<div><dt class="label">${label}${tip ? ` ${f3InfoDot(tip)}` : ''}</dt><dd>${value}</dd></div>`;
     grid.innerHTML = rows.map(r => {
@@ -737,7 +739,7 @@ async function aoInit() {
             ${stat('Avg attendance', avg.toFixed(1), 'Average PAX count per session (total posts ÷ distinct sessions)')}
             ${stat('Total posts', r['Total Attendees'] || 0)}
             ${stat('Bench strength', benchHtml, BENCH_TIP)}
-            ${stat('Top Q', topQ, 'PAX who most frequently led workouts at this AO in 2026')}
+            ${stat('Top Q', topQ, 'PAX who most frequently led workouts at this AO this year')}
             ${stat('Qs, last 90 days', load ? load.uniqueQs : aoEmpty('None'), 'Different men who led here in the last 90 days')}
             ${stat('Top 2 share', loadHtml, 'Share of the last 90 days\' Q-led workouts led by the two busiest Qs. Rust at 50%+, gold at 40%+: if those two step back, who leads?')}
           </dl>
@@ -750,6 +752,7 @@ async function aoInit() {
 
   function renderTable(rows) {
     const container = document.getElementById('ao-table-container');
+    if (!rows.length) { f3ShowEmpty('ao-table-container', NONE_YET); return; }
     const th = (key, label, tip, num) =>
       `<th data-sort="${key}"${num ? ' class="num"' : ''}>${f3ThLabel(label, tip)}</th>`;
     container.innerHTML = `
@@ -757,11 +760,11 @@ async function aoInit() {
           <thead>
             <tr>
               ${th('Site', 'AO', 'AO name')}
-              ${th('Total Attendees', 'Posts', 'Total individual posts at this AO in 2026', true)}
-              ${th('Weeks in Range', 'Weeks', 'Number of distinct weeks this AO has run in 2026', true)}
+              ${th('Total Attendees', 'Posts', 'Total individual posts at this AO this year', true)}
+              ${th('Weeks in Range', 'Weeks', 'Number of distinct weeks this AO has run this year', true)}
               ${th('Avg/Meeting', 'Avg', 'Average PAX count per session (Total Posts ÷ Distinct Sessions)', true)}
-              ${th('FNGs', 'FNGs', 'Number of first-time attendees at this AO in 2026', true)}
-              ${th('Unique Qs', 'Unique Qs', 'Number of distinct PAX who have led a workout (Q) at this AO in 2026', true)}
+              ${th('FNGs', 'FNGs', 'Number of first-time attendees at this AO this year', true)}
+              ${th('Unique Qs', 'Unique Qs', 'Number of distinct PAX who have led a workout (Q) at this AO this year', true)}
               ${th('Bench Strength', 'Bench', BENCH_TIP, true)}
               <th>${f3ThLabel('Core PAX', CORE_TIP)}</th>
             </tr>
@@ -811,6 +814,6 @@ if (typeof module !== 'undefined') {
     aoDailyCutoff, AO_ALL_DAYS_WEEKS, AO_ONE_DAY_WEEKS,
     aoSparkBars, aoSparkSvg, aoTrendChip, aoDailySummary,
     aoTrendTone, aoBenchTone, aoEmpty, AO_BENCH_MIN_PAX,
-    aoCorePax, AO_CORE_THRESHOLD,
+    aoCorePax, AO_CORE_THRESHOLD, aoBuildRows,
   };
 }

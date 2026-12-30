@@ -84,7 +84,19 @@ function paxDetailQBalance(rows, paxName, now) {
 // #112 calendar (Slack_Data_Collector#97): one cell per day of a month, built
 // on leaderboard.js's own credit rules so it explains the leaderboard's number
 // and can never disagree with it. Needs leaderboard.js loaded first.
+// The calendar's year only; the rest of the page follows today's date. It stays
+// in step with leaderboard.js's MONTHS and rolls over with it
+// (f3peakcity/Slack_Data_Collector#156).
 const PAX_DETAIL_YEAR = '2026';
+
+// The month (0-based) a rhythm-grid week belongs to, given its Monday: the month
+// of its Thursday (ISO convention), except that the week holding Jan 1 is always
+// January, never a stray December group.
+function paxDetailRhythmMonth(monday, year) {
+  const thu = new Date(monday);
+  thu.setDate(thu.getDate() + 3);
+  return thu.getFullYear() < year ? 0 : thu.getMonth();
+}
 
 // Short source label for a raw SourceFile value.
 function paxDetailSource(sourceFile) {
@@ -164,22 +176,32 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
   document.title = `${paxName} — F3 Peak City Stats`;
   document.getElementById('detail-pax-name').textContent = paxName;
 
-  let allRawRows = [];
+  const year = new Date().getFullYear();
+  let everyRow = [];
   try {
-    allRawRows = await f3LoadRawRows({ year: PAX_DETAIL_YEAR });
+    everyRow = await f3LoadRawRows();
   } catch (e) {
     f3ShowError('pax-ao-grid');
     return;
   }
 
-  // This PAX's rows (exact, trimmed handle match) — only used to short-circuit
-  // the "no activity" state; the aggregation itself re-derives this internally.
+  // Shown even before his first post of the year: both reach back past January.
+  const known = everyRow.some(r => r['Name'].trim() === paxName);
+  if (known) {
+    renderQBalance(paxDetailQBalance(everyRow, paxName, new Date()));
+    renderCalendar();
+  }
+
+  // This year's rows drive everything below. paxRows (exact, trimmed handle
+  // match) only short-circuits the "no activity" state; the aggregation itself
+  // re-derives it internally.
+  const allRawRows = f3YearRows(everyRow, year);
   const paxRows = allRawRows.filter(r => r['Name'].trim() === paxName);
 
   if (!paxRows.length) {
-    document.getElementById('detail-pax-sub').textContent = `No 2026 activity for ${paxName}.`;
-    grid.innerHTML = `<div class="status label empty-state">No 2026 posts found for ` +
-      `${f3Esc(paxName)}. Check the name on the <a href="pax.html">PAX Stats</a> page</div>`;
+    document.getElementById('detail-pax-sub').textContent = `No ${year} activity for ${paxName} yet.`;
+    grid.innerHTML = `<div class="status label empty-state">No ${year} posts found for ${f3Esc(paxName)}` +
+      (known ? ' yet</div>' : '. Check the name on the <a href="pax.html">PAX Stats</a> page</div>');
     return;
   }
 
@@ -195,10 +217,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
   document.getElementById('stat-ratio').textContent =
     totalPosts > 0 ? `${(totalQs / totalPosts * 100).toFixed(1)}%` : '—';
   document.getElementById('detail-pax-sub').textContent =
-    `${totalPosts.toLocaleString()} posts · ${totalQs.toLocaleString()} Qs · ${aosVisited} AOs in 2026`;
-
-  renderQBalance(paxDetailQBalance(allRawRows, paxName, new Date()));
-  renderCalendar();
+    `${totalPosts.toLocaleString()} posts · ${totalQs.toLocaleString()} Qs · ${aosVisited} AOs in ${year}`;
 
   // Timeline visuals (real-AO posts only, so counts match the summary above).
   const realRows = paxRows.filter(r => paxDetailIsRealAo((r['Site'] || '').trim()));
@@ -224,7 +243,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
   function renderQBalance(b) {
     const noQ = b.weeksSinceQ === null;
     document.getElementById('stat-lastq').textContent = noQ ? 'Never' : `${b.weeksSinceQ} wk`;
-    document.getElementById('stat-lastq-date').textContent = noQ ? 'No Q on record in 2026' : fmtDate(b.lastQ);
+    document.getElementById('stat-lastq-date').textContent = noQ ? 'No Q on record' : fmtDate(b.lastQ);
     const el = document.getElementById('stat-balance');
     const verdict = document.getElementById('stat-balance-read');
     const win = `${PAX_DETAIL_BALANCE_WEEKS} wks`;
@@ -257,7 +276,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     card.hidden = false;
 
     function draw() {
-      const cal = paxDetailCalendarMonth(allRawRows, paxName, PAX_DETAIL_YEAR, monthIdx);
+      const cal = paxDetailCalendarMonth(everyRow, paxName, PAX_DETAIL_YEAR, monthIdx);
       prev.disabled = monthIdx === 0;
       next.disabled = monthIdx === lastMonth;
       document.getElementById('cal-title').textContent =
@@ -329,7 +348,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     return d.toISOString().slice(0, 10);
   }
 
-  // Posting Rhythm — one square per week of 2026, grouped by month.
+  // Posting Rhythm — one square per week of this year, grouped by month.
   // Darker = more posts that week; gold ring = Q'd that week.
   function renderRhythm(rows) {
     const weekAgg = {}; // mondayISO -> { posts, qs }
@@ -341,7 +360,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     });
 
     // All weeks from the first Monday on/before Jan 1 through the current week.
-    const start = new Date(weekMonday('2026-01-01') + 'T00:00:00');
+    const start = new Date(weekMonday(`${year}-01-01`) + 'T00:00:00');
     const end = new Date();
     const byMonth = {}; // monthIdx -> [ {label, cls, q} ]
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 7)) {
@@ -350,10 +369,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
       const cls = agg.posts >= 3 ? 'p3' : agg.posts === 2 ? 'p2' : agg.posts === 1 ? 'p1' : '';
       const label = `Week of ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ` +
         `${agg.posts} post${agg.posts !== 1 ? 's' : ''} · ${agg.qs} Q${agg.qs !== 1 ? 's' : ''}`;
-      // Group by the week's Thursday (ISO convention) so the New Year week that
-      // starts Mon Dec 29 lands in January rather than a stray December group.
-      const thu = new Date(d); thu.setDate(thu.getDate() + 3);
-      const m = thu.getMonth();
+      const m = paxDetailRhythmMonth(d, year);
       (byMonth[m] = byMonth[m] || []).push({ cls, q: agg.qs > 0, label });
     }
 
@@ -412,7 +428,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
 })();
 
 if (typeof module !== 'undefined') {
-  module.exports = { paxDetailBuildPerAo, paxDetailQBalance, PAX_DETAIL_POSTS_PER_Q,
+  module.exports = { paxDetailRhythmMonth, paxDetailBuildPerAo, paxDetailQBalance, PAX_DETAIL_POSTS_PER_Q,
     paxDetailCalendarMonth, paxDetailSource };
 }
 

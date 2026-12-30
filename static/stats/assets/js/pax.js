@@ -4,7 +4,10 @@
 
 const PAX_MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
 
-// Pure aggregation: allRawRows -> one row per PAX (PC Regular status, totals, trajectory).
+// Pure aggregation: every year's rows -> one row per PAX. Totals, averages and
+// favorites cover `now`'s year; PC Regular status, last 3 weeks, trajectory and
+// last seen look back across New Year. Lists everyone who has posted this year,
+// plus PC Regulars who haven't yet (0 posts), so January doesn't empty the page.
 function paxBuildRows(allRawRows, now) {
   const cutoff3w  = new Date(now - 3  * PAX_MS_PER_WEEK);
 
@@ -24,28 +27,27 @@ function paxBuildRows(allRawRows, now) {
     last26wPostsByName[name] = (last26wPostsByName[name] || 0) + 1;
   });
 
-  const paxMap = {};
+  const recordsByName = {};
   allRawRows.forEach(r => {
     const name = r['Name'].trim();
-    if (!paxMap[name]) paxMap[name] = { records: [] };
-    paxMap[name].records.push(r);
+    (recordsByName[name] = recordsByName[name] || []).push(r);
   });
 
-  return Object.entries(paxMap).map(([name, agg]) => {
-    const paxRecords = agg.records;
+  return Object.entries(recordsByName).map(([name, everyRecord]) => {
+    const paxRecords = f3YearRows(everyRecord, now.getFullYear());
+    if (!paxRecords.length && !pcRegMap[name]) return null;
     const totalPost = paxRecords.length;
     const totalQ = paxRecords.filter(r => r['Role'] === 'Q').length;
 
-    const dates = paxRecords.map(r => r['Date']).sort();
-    const minDate = dates[0];
-    const maxDate = dates[dates.length - 1];
+    const minDate = paxRecords.map(r => r['Date']).sort()[0];
+    const maxDate = everyRecord.map(r => r['Date']).sort().pop();
 
     const lastSeenDate = f3ParseLocalDate(maxDate);
     const lastSeenDays = lastSeenDate
       ? Math.floor((now - lastSeenDate) / 86400000)
       : null;
 
-    const last3wkCount = paxRecords.filter(r => {
+    const last3wkCount = everyRecord.filter(r => {
       const d = f3ParseLocalDate(r['Date']);
       return d && d >= cutoff3w;
     }).length;
@@ -99,7 +101,7 @@ function paxBuildRows(allRawRows, now) {
       // renderPopularAoChart.
       '_siteCounts': siteCounts,
     };
-  }).sort((a, b) => a['Site'].localeCompare(b['Site']));
+  }).filter(Boolean).sort((a, b) => a['Site'].localeCompare(b['Site']));
 }
 
 // ── Potential Cotters ──
@@ -203,13 +205,12 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
   let regularTrend = [];
 
   try {
-    // Every year for Potential Cotters (its window reaches back ~9 months);
-    // this year only for everything else on the page, as before.
+    // Every year: trailing windows reach back past January. paxBuildRows
+    // narrows the totals to this year.
     everyRow = await f3LoadRawRows();
-    const allRawRows = everyRow.filter(r => r['Date'].startsWith('2026-'));
     regularTrend = paxRegularTrend(everyRow, now.getFullYear(), now);
 
-    allRows = paxBuildRows(allRawRows, now);
+    allRows = paxBuildRows(everyRow, now);
 
   } catch (e) {
     CHART_IDS.forEach(id => f3ShowError(id));
@@ -220,7 +221,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
   renderCotters(paxCotters(everyRow, now, F3_COTTER_EXCLUDED_LC));
 
   if (!allRows.length) {
-    CHART_IDS.forEach(id => f3ShowEmpty(id, 'No 2026 posts logged yet'));
+    CHART_IDS.forEach(id => f3ShowEmpty(id, 'No posts logged yet this year'));
     return;
   }
 
@@ -266,6 +267,12 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
       charts[id] = new ApexCharts(document.getElementById(id), options);
       charts[id].render();
     });
+  }
+
+  // Swaps a chart for an empty-state message; drawChart can bring it back.
+  function emptyChart(id, msg) {
+    if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    f3ShowEmpty(id, msg);
   }
 
   // Potential Cotters: count in the collapsed heading, rows inside. Not tied to
@@ -319,15 +326,16 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
   }
 
   function renderBarChart(rows) {
-    const top15 = [...rows]
-      .sort((a, b) => (parseInt(b['Total Post']) || 0) - (parseInt(a['Total Post']) || 0))
+    const top15 = rows.filter(r => r['Total Post'] > 0)
+      .sort((a, b) => b['Total Post'] - a['Total Post'])
       .slice(0, 15);
+    if (!top15.length) { emptyChart('chart-top-pax', 'No posts logged yet this year'); return; }
     drawChart('chart-top-pax', f3RankedBarOptions(top15.map(r => r['Site']), 'Total posts',
       top15.map(r => parseInt(r['Total Post']) || 0)));
   }
 
   // How many PAX post at each weekly rate (avg posts/week since their first
-  // 2026 post, rounded).
+  // post this year, rounded).
   function renderDonutChart(rows) {
     const buckets = { '1x': 0, '2x': 0, '3x': 0, '4x': 0, '5x': 0, '6x+': 0 };
     rows.forEach(r => {
@@ -377,7 +385,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
       .filter(r => (parseInt(r['Total Post']) || 0) >= 4)
       .sort((a, b) => parseFloat(b['Q/P Ratio']) - parseFloat(a['Q/P Ratio']))
       .slice(0, 8);
-    if (!top.length) { f3ShowEmpty('chart-qp-ratio', 'No PAX with 4+ posts yet'); return; }
+    if (!top.length) { emptyChart('chart-qp-ratio', 'No PAX with 4+ posts yet'); return; }
     drawChart('chart-qp-ratio', f3RankedBarOptions(top.map(r => r['Site']), 'Q/P',
       top.map(r => Math.round(parseFloat(r['Q/P Ratio']) * 100)), v => `${v}%`));
   }
@@ -395,7 +403,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
       });
     });
     const top = Object.entries(aoCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    if (!top.length) { f3ShowEmpty('chart-popular-ao', 'No AO data'); return; }
+    if (!top.length) { emptyChart('chart-popular-ao', 'No posts logged yet this year'); return; }
     drawChart('chart-popular-ao', f3RankedBarOptions(top.map(e => e[0]), 'PAX', top.map(e => e[1])));
   }
 
@@ -409,14 +417,14 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
           <thead>
             <tr>
               ${th('Site', 'PAX', 'PAX F3 handle')}
-              ${th('Total Post', 'Posts', 'Total posts in 2026', true)}
-              ${th('Total Q', 'Qs', 'Total workouts led (Q) in 2026', true)}
+              ${th('Total Post', 'Posts', 'Total posts this year', true)}
+              ${th('Total Q', 'Qs', 'Total workouts led (Q) this year', true)}
               ${th('Q/P Ratio', 'Q/P', 'Fraction of posts where this PAX led the workout (Q ÷ Total Posts)', true)}
-              ${th('Avg/Week', 'Avg/wk', 'Average posts per week since first 2026 post', true)}
+              ${th('Avg/Week', 'Avg/wk', 'Average posts per week since first post this year', true)}
               ${th('Avg/Last 3 Weeks', 'Avg/3wk', 'Average posts per week over the last 3 weeks', true)}
               ${th('Last 3 wk', 'Last 3 wks', 'Number of posts in the last 3 weeks', true)}
               ${th('Trajectory', 'Trajectory', 'Compares avg posts per week in the last 3 weeks vs the last 26 weeks')}
-              ${th('Favorite AO', 'Home AO', 'Most frequently attended AO in 2026 (excludes #downrange and Shield Lock)')}
+              ${th('Favorite AO', 'Home AO', 'Most frequently attended AO this year (excludes #downrange and Shield Lock)')}
               ${th('Last Seen', 'Last seen', 'Days since last post; lower means more recently active', true)}
             </tr>
           </thead>

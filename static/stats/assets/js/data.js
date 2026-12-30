@@ -86,6 +86,7 @@ function f3ShowError(containerId, msg = 'Data unavailable — try refreshing the
 }
 
 function f3ShowEmpty(containerId, msg = 'No data yet') {
+  delete _f3LazyPending[containerId];  // a chart still waiting to scroll in must not draw over this
   const el = document.getElementById(containerId);
   if (el) el.innerHTML = `<div class="status label empty-state">${f3Esc(msg)}</div>`;
 }
@@ -246,7 +247,7 @@ function f3LazyChart(containerId, renderFn) {
     o.disconnect();
     el.removeAttribute('data-f3-lazy');
     const fn = _f3LazyPending[containerId];
-    if (fn) { delete _f3LazyPending[containerId]; fn(); }
+    if (fn) { delete _f3LazyPending[containerId]; el.innerHTML = ''; fn(); }
   }, { rootMargin: '300px 0px' });
   obs.observe(el);
 }
@@ -530,6 +531,13 @@ function f3CleanRawRows(header, rows, { year } = {}) {
     .filter(r => !year || r['Date'].startsWith(year + '-'));
 }
 
+// One year's rows, for year totals. Anything measured over a trailing window (PC
+// Regulars, follow-ups, trends) must use every year's rows instead: in January
+// the window reaches back into the previous year.
+function f3YearRows(rows, year) {
+  return rows.filter(r => r['Date'].startsWith(year + '-'));
+}
+
 // The Raw tab as published CSV. No page loads CSV any more; kept for tests and
 // for Slack_Data_Collector's leaderboard112.py parity check (tests/parity).
 function f3RawRowsFromCsv(text, opts) {
@@ -582,7 +590,7 @@ async function f3LoadRawRows(opts) {
 if (typeof module !== 'undefined') {
   module.exports = {
     f3ParseCSVLine, f3ParseCSV, f3ParseLocalDate, f3FilterByDateRange, f3Esc, f3FormatRefreshed,
-    f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
+    f3YearRows, f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
     f3Merge, f3ApexOptions, f3MaxIndex, f3RawRowsFromCsv, f3RawRowsFromJson, f3QLoadByAo, f3QLoadTone, f3IsVisitingQ, f3IsFng, f3DeriveFng, f3PaxLink, f3CompareValues, F3_COTTER_EXCLUDED_LC,
   };
 }
