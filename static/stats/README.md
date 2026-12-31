@@ -60,6 +60,13 @@ Q records are counted **per record**, not per day. #112 only asks whether a PAX
 led at least one workout in the month, so day-grouping them would change
 nothing but the habit-card tooltip.
 
+### One year at a time
+
+The leaderboard scores the current year, by today's date (`lbBuildRows`), so it
+rolls over on January 1 with no edit. Streaks start fresh in January. PC Regular
+status still reads every year. Slack_Data_Collector's `leaderboard112.py` ports
+these rules and its parity test runs this file, so change both together.
+
 ### The rule is forward-looking
 
 `LB_DAY_CREDIT_FROM = '2026-08'`. Months before it keep the original
@@ -207,8 +214,7 @@ The calendar for troubleshooting "why am I at 11 posts?" (Slack_Data_Collector#9
   only runs where `#leaderboard-table` exists). Change credit rules there,
   never in pax-detail.js. `test/pax-detail.test.js` checks every PAX × month in
   `data/raw.json` against `lbMonthlyPostCredit`.
-- Year-scoped by `PAX_DETAIL_YEAR`, in step with the leaderboard's `MONTHS`; see
-  Slack_Data_Collector#156 for the 2027 rollover.
+- Shows the current year, by today's date, like the leaderboard.
 
 ## Leadership (`leadership.html`)
 
@@ -336,7 +342,7 @@ new name here when one first appears.
   `asOf`); the current month runs through today. The year is
   `now.getFullYear()`, so it rolls into 2027 untouched. The page loads every
   year of rows for it, so a January window reaches back into the prior year
-  (the 2026-only filter does not truncate it). A month is starred `*` and
+  (the this-year filter does not truncate it). A month is starred `*` and
   footnoted as **partial** when its 26-week window starts before the first
   record in the sheet (records begin Jan 2025, so none in 2026 today). Not tied
   to the PC Regulars toggle. Logic: `paxRegularTrend` in `pax.js`.

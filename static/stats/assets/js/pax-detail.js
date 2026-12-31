@@ -84,10 +84,6 @@ function paxDetailQBalance(rows, paxName, now) {
 // #112 calendar (Slack_Data_Collector#97): one cell per day of a month, built
 // on leaderboard.js's own credit rules so it explains the leaderboard's number
 // and can never disagree with it. Needs leaderboard.js loaded first.
-// The calendar's year only; the rest of the page follows today's date. It stays
-// in step with leaderboard.js's MONTHS and rolls over with it
-// (f3peakcity/Slack_Data_Collector#156).
-const PAX_DETAIL_YEAR = '2026';
 
 // The month (0-based) a rhythm-grid week belongs to, given its Monday: the month
 // of its Thursday (ISO convention), except that the week holding Jan 1 is always
@@ -154,7 +150,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     qs += annotated.filter(r => r.role === 'Q').length;
     days.push({ date, rows: annotated, credit, q });
   }
-  return { label: MONTHS[monthIdx], days, posts, qs, complete: posts >= POST_GOAL && qs >= 1 };
+  return { label: lbMonths(year)[monthIdx], days, posts, qs, complete: posts >= POST_GOAL && qs >= 1 };
 }
 
 (async function () {
@@ -259,12 +255,12 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     document.getElementById('balance-card').hidden = false;
   }
 
-  // #112 calendar: the current month (or December once the year is over),
-  // with arrows back to January. All rows count here, #downrange included,
-  // exactly as on the leaderboard.
+  // #112 calendar: the current month, with arrows back to January. All rows
+  // count here, #downrange included, exactly as on the leaderboard.
   function renderCalendar() {
     const now = new Date();
-    const lastMonth = String(now.getFullYear()) === PAX_DETAIL_YEAR ? now.getMonth() : 11;
+    const calYear = now.getFullYear();
+    const lastMonth = now.getMonth();
     const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     let monthIdx = lastMonth;
     const card = document.getElementById('calendar-card');
@@ -276,11 +272,11 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     card.hidden = false;
 
     function draw() {
-      const cal = paxDetailCalendarMonth(everyRow, paxName, PAX_DETAIL_YEAR, monthIdx);
+      const cal = paxDetailCalendarMonth(everyRow, paxName, calYear, monthIdx);
       prev.disabled = monthIdx === 0;
       next.disabled = monthIdx === lastMonth;
       document.getElementById('cal-title').textContent =
-        new Date(Number(PAX_DETAIL_YEAR), monthIdx, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        new Date(calYear, monthIdx, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
       const toGo = Math.max(0, POST_GOAL - cal.posts);
       const tally = document.getElementById('cal-tally');

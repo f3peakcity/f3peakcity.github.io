@@ -6,11 +6,11 @@ const fs = require('fs');
 const path = require('path');
 
 const dataUtils = require('../assets/js/data.js');
-global.f3ParseLocalDate = dataUtils.f3ParseLocalDate;
+Object.assign(global, dataUtils);
 
 const {
   LB_SECOND_POST_SITES, LB_DAY_CREDIT_FROM,
-  lbDayPostCredit, lbMonthlyPostCredit, lbMonthLabel,
+  lbDayPostCredit, lbMonthlyPostCredit, lbMonthLabel, lbActiveMonths, lbBuildRows,
 } = require('../assets/js/leaderboard.js');
 
 let passed = 0;
@@ -297,6 +297,44 @@ test('the 2026-08-30 Sunday pair collapses to a single post', () => {
 test('September records do not leak into the August total', () => {
   const out = lbMonthlyPostCredit(fixture);
   assert.strictEqual(out['Jockey'].posts['SEP 2026'], 3);
+});
+
+console.log('\nyear rollover — the leaderboard scores the current year only');
+
+// 12 days in a row, Q on the first: a completed month.
+const fullMonth = (name, ym, from = 1) => Array.from({ length: 12 }, (_, i) =>
+  ({ Date: `${ym}-${String(i + from).padStart(2, '0')}`, Name: name, Site: 'Half Dome', Role: i ? 'P' : 'Q' }));
+
+test('month labels follow the row date, whatever the year', () => {
+  assert.deepStrictEqual(['2026-12-31', '2027-01-01', '2028-06-05', '2027-13-01', 'n/a', '', undefined].map(lbMonthLabel),
+    ['DEC 2026', 'JAN 2027', 'JUNE 2028', null, null, null, null]);
+});
+
+test('January 2027 scores 2027 rows, ignores 2026, and keeps PC Regulars', () => {
+  const rows = [
+    ...fullMonth('Jockey', '2026-12', 15), { Date: '2027-01-04', Name: 'Jockey', Site: 'Half Dome', Role: 'P' },
+    ...fullMonth('Rooney', '2026-12'),                                               // no 2027 post yet
+    { Date: '2027-01-04', Name: 'Newbie', Site: 'Half Dome', Role: 'FNG' },
+  ];
+  const out = lbBuildRows(rows, new Date('2027-01-05T12:00:00'));
+  assert.deepStrictEqual(out.map(r => [r['PAX'], r['JAN 2027'], r['PC Reg.'], r['Streakers']]),
+    [['Jockey', '1', 'TRUE', '0/0'], ['Newbie', '1', 'FALSE', '0/0']]);
+  assert.ok(!('DEC 2026' in out[0]));
+});
+
+test('December 31, 2026 still scores 2026', () => {
+  const [r] = lbBuildRows([...fullMonth('Jockey', '2026-11'), ...fullMonth('Jockey', '2026-12')],
+    new Date('2026-12-31T23:00:00'));
+  assert.deepStrictEqual([r['DEC 2026'], r['Streakers']], ['12', '2/2']);
+});
+
+test('streaks start fresh in January; from February the 14th rule applies', () => {
+  const streak = iso => lbActiveMonths(new Date(`${iso}T12:00:00`)).streak;
+  assert.deepStrictEqual(streak('2027-01-01'), ['JAN 2027']);
+  assert.deepStrictEqual(streak('2027-02-13'), ['JAN 2027']);
+  assert.deepStrictEqual(streak('2027-02-14'), ['JAN 2027', 'FEB 2027']);
+  const [r] = lbBuildRows([...fullMonth('Jockey', '2026-12'), ...fullMonth('Jockey', '2027-01')], new Date('2027-01-20T12:00:00'));
+  assert.strictEqual(r['Streakers'], '1/1');
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);
