@@ -18552,9 +18552,13 @@
 {"Date": "2026-12-31", "Name": "I-Beam", "Site": "Half Dome", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "Imp", "Site": "Half Dome", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "9-Lives", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-31", "Name": "Caravan", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:54:32", "SourceFile": "Attendance!C"},
+{"Date": "2026-12-31", "Name": "Charmin", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:54:32", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-31", "Name": "Cheap Trick", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-31", "Name": "Double Play", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:54:32", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-31", "Name": "Headgear", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "Hobbit", "Site": "Hot for Teacher", "Role": "Q", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-31", "Name": "Klondike", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:54:32", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-31", "Name": "QWERTY", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "The Chicken Little", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "Yahoo", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"}
