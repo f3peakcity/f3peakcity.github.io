@@ -51,6 +51,7 @@ More seriously, Site Qs can use it to find the next Q, and all of us can use it 
 | [#112 Leaderboard](/stats/leaderboard.html) | Who's hitting 12 posts and 1 Peak City Q each month |
 | [Who to Q](/stats/who2q.html) | For each AO: Site Qs, upcoming Qs, and who to ask next |
 | [Leadership](/stats/leadership.html) | Who's leading, who's ready to lead, and which AOs lean on one or two men |
+| [2026 Year in Review](/stats/year-in-review.html) | The year in numbers: who went 12 for 12, most posts and Qs, biggest mornings, busiest AOs, and the class of 2026 |
 
 **Which page answers my question?**
 
