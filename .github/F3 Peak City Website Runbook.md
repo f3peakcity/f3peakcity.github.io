@@ -1,224 +1,87 @@
-# F3 Peak City Website Development Runbook
+# F3 Peak City Website Runbook
 
-## Prerequisites
-- Hugo v0.130.0 installed (`brew install hugo`)
-- Git configured with GitHub credentials
-- Local clone of `f3peakcity.github.io` repository
+For deploying, fixing and updating the site. To set up a local copy, make a change or open a pull request, see the [README](../README.md).
 
-## Daily Development Workflow
+## Deployment
 
-### 1. Start Your Local Development Server
+Merging a pull request into `main` starts the [Deploy f3peakcity.com](https://github.com/f3peakcity/f3peakcity.github.io/actions/workflows/hugo.yml) workflow, which builds the site with Hugo and publishes it to GitHub Pages. It usually takes about a minute.
 
-```bash
-cd /path/to/f3peakcity.github.io
-hugo server -D
-```
+`main` is protected, so every change goes through a pull request with one approval. The exception is the Slack_Data_Collector pipeline, which commits the files in `static/stats/data/` straight to `main` each day. Each of those commits also deploys the site.
 
-**What this does:**
-- Builds the site locally
-- Serves it at `http://localhost:1313`
-- Watches for file changes and auto-refreshes your browser
-- The `-D` flag includes draft content
+If a newer deploy starts while one is running, GitHub cancels the older one. The newer one includes both changes, so a cancelled run is fine when a later one succeeded.
 
-**Pro tip:** Keep this terminal window open while you work. The site will automatically rebuild as you save changes.
+**After merging:** check that the workflow succeeded, then open the page you changed on <https://f3peakcity.com>.
 
----
-
-### 2. Make Your Changes
-
-Depending on what you're updating:
-
-#### **Updating Existing Content**
-1. Search the repo for the content you want to change
-2. Edit the markdown (`.md`) files in the `/content` directory
-3. Save your changes
-4. Check `http://localhost:1313` in your browser – changes appear instantly
-
-#### **Adding a New Backblast**
-1. Create a new file in `/content/backblasts/`
-2. Use this naming convention: `YYYY-MM-DD-ao-name.md`
-3. Include proper front matter (copy from an existing backblast)
-4. Write your backblast content
-5. Preview at `http://localhost:1313/backblasts/`
-
-#### **Updating AO Information**
-Update these locations:
-- Schedule page content
-- Q Sheet links
-- Consider submitting an F3 Nation Map Change Request (if location details changed)
-
-#### **Styling/CSS Changes**
-If modifying the Beautiful Hugo theme:
-- Edit files in the `_vendor` directory (after running `hugo mod vendor`)
-- Or work in a local clone of the forked theme repo and update `config.toml` with a replace directive
-
----
-
-### 3. Test Your Changes Locally
-
-Before pushing anything:
-
-✅ **Visual Check:** Browse the affected pages at `http://localhost:1313`
-
-✅ **Link Check:** Click through navigation and any links you modified
-
-✅ **Mobile Check:** Resize your browser or use dev tools to check responsive design
-
-✅ **Build Check:** Stop the server (`Ctrl+C`) and run a full build:
-```bash
-hugo
-```
-This ensures there are no build errors that might break the production site.
-
----
-
-### 4. Commit Your Changes
+**To redeploy without a change:** open the workflow in the Actions tab and choose **Run workflow**, or:
 
 ```bash
-# Check what you've changed
-git status
-
-# Review your specific changes
-git diff
-
-# Stage your changes
-git add .
-# Or stage specific files:
-# git add content/backblasts/2024-12-10-example.md
-
-# Commit with a descriptive message
-git commit -m "Add backblast for 2024-12-10 beatdown at The Mothership"
+gh workflow run hugo.yml -R f3peakcity/f3peakcity.github.io
 ```
 
-**Commit Message Best Practices:**
-- Start with a verb: "Add", "Update", "Fix", "Remove"
-- Be specific: "Update Q Sheet with new AO location" not "changes"
-- Reference issues if applicable: "Fix broken link (closes #42)"
-
----
-
-### 5. Push to GitHub
-
-```bash
-# Push to the main branch
-git push origin main
-```
-
-**What happens next:**
-- GitHub Pages automatically rebuilds the site
-- Changes appear at `https://f3peakcity.com` within a few minutes
-- Check the "Actions" tab in GitHub to monitor the deployment
-
----
-
-### 6. Verify Production Deployment
-
-After pushing:
-
-1. Wait 2-5 minutes for GitHub Pages to rebuild
-2. Visit `https://f3peakcity.com` and verify your changes
-3. Clear your browser cache if you don't see updates (`Cmd+Shift+R` on Mac)
-
----
-
-## Common Workflows
-
-### Quick Content Update
-```bash
-hugo server -D          # Start dev server
-# Make your edits in VS Code/text editor
-# Save and preview at localhost:1313
-git add .
-git commit -m "Update [description]"
-git push origin main
-```
-
-### Adding Multiple Backblasts
-```bash
-hugo server -D
-# Create multiple .md files in /content/backblasts/
-# Preview each at localhost:1313
-git add content/backblasts/
-git commit -m "Add backblasts for week of Dec 10-16"
-git push origin main
-```
-
-### Updating the Theme
-```bash
-# In the forked beautifulhugo repo
-git commit -m "Update theme styles"
-git tag v0.0.2
-git push --tags
-
-# Back in f3peakcity.github.io
-hugo mod get github.com/f3peakcity/beautifulhugo@v0.0.2
-hugo mod tidy
-git add go.mod go.sum
-git commit -m "Update theme to v0.0.2"
-git push origin main
-```
-
----
+**To undo a change:** open its pull request on GitHub, choose **Revert**, and merge the new pull request.
 
 ## Troubleshooting
 
-### Port 1313 Already in Use
+### A change isn't on the live site
+
+1. Check that the pull request was merged.
+2. Check the workflow run for build errors.
+3. Hard-refresh the page (`Cmd+Shift+R` on Mac, `Ctrl+F5` on Windows).
+4. For a stats page, check that the `?v=` on its CSS and JS links was changed ([scripts/README-stats.md](../scripts/README-stats.md)).
+
+### The build fails
+
+Run a full build locally with the same Hugo version as the deploy (`HUGO_VERSION` in `.github/workflows/hugo.yml`):
+
 ```bash
-# Kill existing Hugo process
-pkill hugo
-# Or use a different port
+hugo version
+hugo
+```
+
+### Port 1313 is already in use
+
+```bash
 hugo server -D -p 1314
 ```
 
-### Changes Not Appearing Locally
+### Changes don't show up locally
+
+Stop the server (`Ctrl+C`) and restart it:
+
 ```bash
-# Stop server (Ctrl+C) and restart
 hugo server -D --disableFastRender
 ```
 
-### Changes Not Appearing on Production
-- Check GitHub Actions for build errors
-- Clear browser cache
-- Verify your push succeeded: `git log --oneline -5`
+### The theme module won't download
 
-### Module Issues
+Check that Go is installed (`go version`), then clear the module cache and build again:
+
 ```bash
 hugo mod clean
-hugo mod get
-hugo mod tidy
+hugo
 ```
 
----
+## Theme
 
-## Quick Reference
+The site uses a [fork of Beautiful Hugo](https://github.com/f3peakcity/beautifulhugo) as a [Hugo module](https://gohugo.io/hugo-modules/). `go.mod` sets its version.
 
-**Start developing:** `hugo server -D`
+### Test theme changes locally
 
-**Stop server:** `Ctrl+C`
+Use either one:
 
-**Full build:** `hugo`
+- Add a [replace section](https://gohugo.io/hugo-modules/use-modules/#make-and-test-changes-in-a-module) to `config.toml` that points to your local clone of the fork. Don't commit it.
+- Run `hugo mod vendor` to copy the theme into `_vendor/` (ignored by git) and edit it there. Delete `_vendor/` when you're done, because Hugo uses it instead of the version in `go.mod`.
 
-**Clean build:** `hugo --cleanDestinationDir`
+### Update the theme
 
-**View site:** `http://localhost:1313`
+1. Make the change in the [fork](https://github.com/f3peakcity/beautifulhugo) and [create a release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository), named like `v0.0.13`.
+2. In this repo, on a new branch, point to that release:
+   ```bash
+   hugo mod get github.com/f3peakcity/beautifulhugo@v0.0.13
+   hugo mod tidy
+   ```
+3. Build and check the site, then commit `go.mod` and `go.sum` and open a pull request.
 
-**Git workflow:** `git status` → `git add .` → `git commit -m "message"` → `git push origin main`
+## Need help?
 
----
-
-## Tips for Success
-
-- **Always test locally first** – don't push untested changes to production
-- **Use meaningful commit messages** – your future self will thank you
-- **Keep your local repo updated** – run `git pull origin main` before starting work
-- **Create branches for major changes** – use `git checkout -b feature-name` for experimental work
-- **Ask for help** – ping Wahoo or Clockwork on Slack if you're stuck
-
----
-
-## Need Help?
-
-- **Hugo docs:** https://gohugo.io/documentation/
-- **Beautiful Hugo theme:** https://github.com/f3peakcity/beautifulhugo
-- **F3 Peak City admins:** Wahoo, Clockwork on Slack
-- **Open an issue:** https://github.com/f3peakcity/f3peakcity.github.io/issues
+Ask Wahoo or Clockwork on Slack, or [open an issue](https://github.com/f3peakcity/f3peakcity.github.io/issues).

@@ -1,6 +1,6 @@
-# f3peakcity.com website ![Deploy Huge site to Pages](https://github.com/f3peakcity/f3peakcity.github.io/actions/workflows/hugo.yml/badge.svg?branch=main)
+# f3peakcity.com website ![Deploy Hugo site to Pages](https://github.com/f3peakcity/f3peakcity.github.io/actions/workflows/hugo.yml/badge.svg?branch=main)
 
-The F3 Peak City website site is built using Hugo and a fork of the [Beautiful Hugo theme](https://github.com/f3peakcity/beautifulhugo).
+The F3 Peak City website is built using Hugo and a fork of the [Beautiful Hugo theme](https://github.com/f3peakcity/beautifulhugo).
 
 The site is published using GitHub pages, available at the following URLs:
 
@@ -21,34 +21,43 @@ Depending on what you want to do, you have a few options to contribute.
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Update content on a page                    | Search this repo for what you want to update and open a pull request.                                                                                     |
 | Add a new AO to the Q sheet                 | Contact Wahoo on Slack or open an issue.                                                                                                                  |
-| Write a backblast                           | Right now, you can create a new file in the `/backblasts` folder and open a pull request. In the future, we hope to automate this from the Slack Paxmate. |
+| Write a backblast                           | Right now, you can create a new file in `content/backblasts/`, named `YYYY-MM-DD-title.md`, and open a pull request. Copy the front matter from an existing one. In the future, we hope to automate this from the Slack Paxmate. |
 | Change the way the website looks or behaves | Open a pull request. You also probably want to build locally to test your changes (see the following **Quick start**).                                    |
 
 ## Quick start
 
-1. Clone the repo.
-2. [Install Hugo](https://gohugo.io/installation/) version 0.130.0.
-3. Navigate into the repo and run build the site locally.
+1. Install the tools:
+   - [Hugo](https://gohugo.io/installation/) **extended** version 0.130.0, the version the deploy uses. `brew install hugo` gives you the latest instead; download 0.130.0 from its [release page](https://github.com/gohugoio/hugo/releases/tag/v0.130.0).
+   - [Go](https://go.dev/doc/install), which Hugo uses to download the theme.
+2. Clone the repo and create a branch.
+   ```
+   git clone https://github.com/f3peakcity/f3peakcity.github.io.git
+   cd f3peakcity.github.io
+   git switch -c my-change
+   ```
+3. Build the site locally.
    ```
    hugo server -D
    ```
-4. Open [https://localhost:1313](https://localhost:1313) in your browser. The site will automatically refresh as you save changes to the locally cloned files.
+4. Open [http://localhost:1313](http://localhost:1313) in your browser. The site refreshes as you save changes.
+5. If you changed the stats pages or `scripts/`, run the tests (Node.js and Python 3):
+   ```
+   for f in static/stats/test/*.test.js; do node "$f" || break; done
+   python3 -m unittest discover -s scripts/tests
+   ```
+6. Commit, push your branch, and open a pull request.
+   ```
+   git add path/to/your-file
+   git commit -m "Describe your change"
+   git push -u origin my-change
+   ```
 
-## Local changes to the theme
+`main` is protected: a pull request needs one approval to merge. Merging publishes the site, usually within a few minutes.
 
-If you want to make styling changes such as CSS to the beautifulhugo forked theme, you have a couple options to test local changes:
+## Operating the site
 
-- In the `config.toml` file, [add a replace section](https://gohugo.io/hugo-modules/use-modules/#make-and-test-changes-in-a-module) to point to your local clone of the forked repo. Then make your changes in that repo and refresh your Hugo server.
-- Use `hugo mod vendor` to download a [local `_vendor` directory](https://gohugo.io/hugo-modules/use-modules/#vendor-your-modules) in this `f3peakcity.github.io` project. Then make your changes in that `_vendor` directory and refresh your Hugo server.
-
-## Updating the theme
-
-The [forked Beautiful Hugo theme](https://github.com/f3peakcity/beautifulhugo) is added as a [Hugo module](https://gohugo.io/hugo-modules/). The general process to update the theme is as follows.
-
-1. Make your theme changes in the [forked repo](https://github.com/f3peakcity/beautifulhugo).
-2. [Create a new release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) for the theme changes. Naming convention is like `v0.0.1`.
-3. Navigate to your clone of this repo and run `hugo mod get github.com/f3peakcity/beautifulhugo`.
-4. Commit and push your changes.
+- **Deploys, troubleshooting and theme updates:** [website runbook](./.github/F3%20Peak%20City%20Website%20Runbook.md)
+- **Every January:** the [Year-end rollover](https://github.com/f3peakcity/Slack_Data_Collector/blob/main/RUNBOOK.md#year-end-rollover-102) checklist in Slack_Data_Collector (a private repo; ask an admin for access)
 
 ## Differences from standard Hugo and this site
 

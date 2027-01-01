@@ -6,70 +6,70 @@ tags: ["paxmate","site-q", "newsletter", "guide"]
 bigimg: [{ src: "/img/articles/paxmate-banner.png" }]
 ---
 
-Paxmate is inching ever-closer to the Singularity, and your intrepid correspondent wants to make sure that you have the training you need to stay one step ahead of Skynet. Please review the following user guides for the two tools that make up Paxmate: the Slack bot and dashboard.
+Paxmate is inching ever-closer to the Singularity, and your intrepid correspondent wants to make sure that you have the training you need to stay one step ahead of Skynet. Please review the following user guides for its two halves: posting a backblast in Slack, and the stats pages.
 
-| Paxmate tool | Where it is | Purpose |
-| --- | --- | --- |
-| [Slack bot](#slack-bot) | Type `/backblast` in a Slack channel | A tool to input data after an event, including a summary of the event and attendees. |
-| [Dashboard](#dashboard) | The [website](/paxmate-dashboard) | A filterable dashboard to view stats such as how many times you post a week or how many guys on average your favorite AO gets. |
+| What you want to do | Where it is |
+| --- | --- |
+| [Post a backblast](#slack-bot) | Type `/f3-calendar` in Slack |
+| [Look up stats](#dashboard) | [Peak City Stats](/stats/) on this website |
 
-## Slack bot
+## Post a backblast {#slack-bot}
 
-Before you begin using the Paxmate Slack bot, you need a [Slack account](/slack).
+You need a [Slack account](/slack) first. For the same steps with screenshots, and how to sign up to Q, see [How to Backblast](/stats/q-howto.html).
 
-1. Go to the channel where you want to record an event. Common channels include:
-   * `#1stf` for all workouts, both at AOs or on-your-own.
-   * `#2ndf` for social activities.
-   * `#3rdf` for service activities.
-2. Type `/backblast` in the message, and then click the **Send** button.
-3. Fill out the Paxmate form. The form has several fields that are prepopulated to help you.
-   * Select the date and Q of the event.
-   * Select the AO by channel. `#1stf` events have channels for each AO in the format `#ao-day-name`, like `#ao-tue-dtp`. You do **NOT** need to duplicate a post in a different region like **Carpex** or **Green Level** in the Peak City slack, if you were already tagged in a backblast in that region's slack.
-   * Select the Pax who posted. You can search them by name. They must be in Slack to appear in this list.
-   * Provide a summary of the event.
-   * Add any FNGs. For multiple FNGs, separate the names with a comma (`,`).
-   * Add any additional Pax, such as ones who are not signed up in Slack. For multiple Pax, separate the names with a comma (`,`).
-   * For Visiting Pax, you can enter a number. If you already entered them all in the additional Pax, skip this field.
-4. Click **Submit**. You only have to do this once, even if it seems like it didn't work. Sometimes it takes a minute to process.
+1. Type `/f3-calendar` in any Slack message box, tap the suggestion that pops up, and send it.
+2. Find the workout you led, tap **More**, and then tap **Edit Backblast**. If the list is long, turn on **Show only my events**.
+3. Fill out the form.
+   * **The Q** is already filled in with you. Add any Co-Qs.
+   * **The PAX**: tag everyone who posted.
+   * **PAX not in this Slack space**: search for men visiting from other regions.
+   * **List untaggable PAX**: type the names of anyone you can't tag, separated by commas. Don't put FNGs here.
+   * **List FNGs**: type each FNG's first name and age, like `Rodney (50)`, separated by commas.
+   * **Total PAX Count**: leave it blank. It counts for you.
+   * **The Moleskine**: write up the warmup, the Thang, Mary, and announcements.
+4. Tap **Submit**.
 
-{{< figure src="/img/articles/paxmate-slack-bot-form.png" title="Example paxmate form" height="100" >}}
+If you were already tagged in a backblast in another region's Slack, such as **Carpex** or **Green Level**, you do **NOT** need to post it again in the Peak City Slack.
 
-> Got ideas? To suggest changes or see what future enhancements we have in mind, see the [`f3_bot` issues](https://github.com/f3peakcity/f3_bot/issues).
+## Stats pages {#dashboard}
 
-## Dashboard
-
-The [Paxmate dashboard](/paxmate-dashboard) can be found on this website.
+[Peak City Stats](/stats/) is updated every day from our backblasts.
 
 **Why do I care?**
 
 Because it's flashy and has numbers, duh! Who doesn't like to see his name on a chart or trend line?
 
-More seriously, Site Qs might find this info useful. For example, you can find your AO and see which Pax attend the most and who hasn't Q'd in a while. These people might be good ones to ask to fill in a Q or even step up to Site Q when your term is done.
+More seriously, Site Qs can use it to find the next Q, and all of us can use it to notice who's been missing.
 
-Another thing you can do is see who hasn't posted in awhile. Maybe you can reach out and see what's up!
+**What each page is for**
 
-**Info you can find**
+| Page | What it shows |
+| --- | --- |
+| [AO Stats](/stats/ao.html) | Attendance, Qs, and FNGs at each AO |
+| [PAX Stats](/stats/pax.html) | Posts, Qs, home AO, and last-seen date for every Pax. Click a name for his own page. |
+| [FNG Stats](/stats/fng.html) | Every FNG, from first post to regular |
+| [#112 Leaderboard](/stats/leaderboard.html) | Who's hitting 12 posts and 1 Peak City Q each month |
+| [Who to Q](/stats/who2q.html) | For each AO: Site Qs, upcoming Qs, and who to ask next |
+| [Leadership](/stats/leadership.html) | Who's leading, who's ready to lead, and which AOs lean on one or two men |
 
-There are 5 sections: Summary, Map, Weekly Trend, AO Rank, Pax Detail. They are ordered vertically so you can scroll on your phone easily.
+**Which page answers my question?**
 
-**Filtering by date**
-
-You can filter the dashboard by the Date Range or by Day.
-To filter by Date Range, click the date box at the very top. A pop-out opens up, and you can either use the slider to change the date, or simply click and select the date by using the calendar.
-To filter by Day, click one of the colored day tiles. To clear the filter, click the tile again.
-
-**Using the charts**
-
-On the AO Bar Chart Section, click the Bar to see a pop-up of the top 20 Pax for the AO. It also has a value for "Days Since last Q," which is for any Q, not specifically that site. To make the pop-up go away, click anywhere outside it.
-
-On the Pax Detail table, you can interact in two ways:
-* Click on a number in a Pax row and it will pull up their AO details and trend lines for posting
-* Click on a column label and a pop-up will allow you to sort the table by that column, useful to find pax who haven't posted
+| Question | Where to look |
+| --- | --- |
+| Who hasn't Q'd lately? | [Who to Q](/stats/who2q.html): pick your AO, then see **Regulars here** and **Overdue for a Q** |
+| Who has never Q'd? | [Leadership](/stats/leadership.html): **Ready to Q** |
+| Who could step up to Site Q when my term is done? | [Who to Q](/stats/who2q.html): **Site Q candidates** |
+| Who haven't we seen in a while? | [PAX Stats](/stats/pax.html): **Potential Cotters** |
+| Which FNGs need a follow-up? | [FNG Stats](/stats/fng.html): **Needs a follow-up** |
+| How many guys does my AO get? | [AO Stats](/stats/ao.html) |
+| How am I doing? | [PAX Stats](/stats/pax.html): click your name |
+| Why is my #112 count what it is? | Your own page: **#112 by day**, then tap a day |
 
 **Tips and tricks**
 
-* Avoid scrolling on the map itself; it will move and be weird.
-* Similarly, scrolling in the details tables is a little janky, as both the dashboard and table itself scroll.
+* Tap an ⓘ to see what a number means.
+* Click a column header to sort a table.
+* Some pages start with PC Regulars only. Switch to **All PAX** (or **All Crew** on the leaderboard) to see everyone.
 
 ## Thank-you's
 
