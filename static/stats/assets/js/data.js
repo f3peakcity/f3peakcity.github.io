@@ -537,6 +537,15 @@ function f3YearRows(rows, year) {
   return rows.filter(r => r['Date'].startsWith(year + '-'));
 }
 
+// ── Region FNG count ──
+// The FNG rows every page's headline counts: a first post at any Peak City
+// workout, convergences and special events included. #downrange and Shield Lock
+// firsts are another region's new men. Lists by AO can add up to less, because
+// a convergence isn't an AO.
+function f3RegionFngs(rows) {
+  return rows.filter(r => f3IsFng(r) && f3CountsTowardAttendance(r['Site']));
+}
+
 // ── Last 12 months ──
 // The window for every total on the landing, AO, PAX, FNG and PAX detail pages:
 // this calendar month and the 11 before it. Whole months, so totals add up to
@@ -622,7 +631,7 @@ async function f3LoadRawRows(opts) {
 if (typeof module !== 'undefined') {
   module.exports = {
     f3ParseCSVLine, f3ParseCSV, f3ParseLocalDate, f3FilterByDateRange, f3Esc, f3FormatRefreshed,
-    f3YearRows, f3Last12Months, f3Last12Start, f3Last12Rows, f3MonthAbbr, f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
+    f3YearRows, f3RegionFngs, f3Last12Months, f3Last12Start, f3Last12Rows, f3MonthAbbr, f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
     f3Merge, f3ApexOptions, f3MaxIndex, f3RawRowsFromCsv, f3RawRowsFromJson, f3QLoadByAo, f3QLoadTone, f3IsVisitingQ, f3IsFng, f3DeriveFng, f3PaxLink, f3CompareValues, F3_COTTER_EXCLUDED_LC,
   };
 }

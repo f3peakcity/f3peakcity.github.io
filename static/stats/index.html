@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/stats.css?v=20270101a">
+  <link rel="stylesheet" href="assets/css/stats.css?v=20270101b">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/icons/favicon-16x16.png">
   <link rel="icon" href="/img/icons/favicon.ico" sizes="any">
@@ -58,13 +58,18 @@
       </div>
       <div class="kpi">
         <div class="kpi-num" id="stat-active-aos">—</div>
-        <div class="label">Active <span class="tail">AOs&nbsp;<button type="button" class="info-dot" data-tip="Distinct AO sites with at least one workout in the last 12 months (excludes #downrange and Shield Lock)" aria-label="Distinct AO sites with at least one workout in the last 12 months (excludes #downrange and Shield Lock)">&#9432;</button></span></div>
+        <div class="label">Active <span class="tail">AOs&nbsp;<button type="button" class="info-dot" data-tip="Distinct AO sites with at least one workout in the last 12 months (excludes #downrange, Shield Lock, special events and convergences)" aria-label="Distinct AO sites with at least one workout in the last 12 months (excludes #downrange, Shield Lock, special events and convergences)">&#9432;</button></span></div>
       </div>
       <div class="kpi kpi--accent">
         <div class="kpi-num"><span id="stat-fng-pct">—</span><small id="stat-fng-ratio"></small></div>
         <div class="label">FNG → <span class="tail">Regular&nbsp;<button type="button" class="info-dot" data-tip="Of FNGs whose first post was in the last 12 months, how many reached 10+ posts (Regular status)" aria-label="Of FNGs whose first post was in the last 12 months, how many reached 10+ posts (Regular status)">&#9432;</button></span></div>
       </div>
     </section>
+
+    <a class="yr-banner" href="year-in-review.html">
+      <span class="yr-banner-title">2026 Year in Review</span>
+      <span class="label">Top posters, Qs and the 12 for 12 crew →</span>
+    </a>
 
     <div class="flag"><span>Dashboards</span></div>
 
@@ -109,11 +114,9 @@
     </div>
   </footer>
 
-<script src="assets/js/data.js?v=20270101a"></script>
+<script src="assets/js/data.js?v=20270101b"></script>
 <script>
 (async function() {
-  const EXCLUDED_SITES = ['#downrange', 'Shield Lock'];
-
   function setEl(id, val) {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
@@ -127,15 +130,13 @@
 
     const paxSet = new Set(rows.map(r => r['Name'].trim()));
     const totalPax = paxSet.size;
-    const activeAOs = new Set(
-      rows.filter(r => !EXCLUDED_SITES.includes((r['Site'] || '').trim())).map(r => r['Site'].trim())
-    ).size;
-    const totalFngs = rows.filter(f3IsFng).length;
+    // Same rule as the AO page: no one-off events, convergences or stray names.
+    const activeAOs = new Set(rows.filter(r => f3IsRealAo(r['Site'])).map(r => r['Site'].trim())).size;
 
-    // FNG → Regular: FNGs with 10+ posts in the last 12 months
-    const fngNames = new Set(rows.filter(f3IsFng).map(r => r['Name'].trim()));
+    // FNG → Regular: the FNG page's count and its 10+ posts rule.
+    const fngNames = new Set(f3RegionFngs(rows).map(r => r['Name'].trim()));
     const postsByName = {};
-    rows.forEach(r => {
+    rows.filter(r => f3CountsTowardAttendance(r['Site'])).forEach(r => {
       const n = r['Name'].trim();
       postsByName[n] = (postsByName[n] || 0) + 1;
     });
@@ -149,7 +150,7 @@
     setEl('stat-fng-ratio', `${regularCount} of ${fngCount}`);
     setEl('meta-aos', `${activeAOs} AOs`);
     setEl('meta-pax', `${totalPax} PAX`);
-    setEl('meta-fngs', `${totalFngs} FNGs`);
+    setEl('meta-fngs', `${fngCount} FNGs`);
   } catch (e) {
     document.getElementById('load-error').hidden = false;
   }
