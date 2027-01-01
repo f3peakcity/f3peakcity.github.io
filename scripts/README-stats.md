@@ -318,15 +318,13 @@ import used to add that row even when the same workout was already logged under
 its AO, so one workout became two posts. It now skips those copies
 ([Slack_Data_Collector#48][issue], closed October 2026).
 
-Copies dated before 2026-08-01 were left in place, because removing old rows could
-cost someone a #112 month. As of 2026-12-31, 49 person-days in 2026 have a
-`#downrange` row and a row at another AO: 43 before August and 6 since. A man can
-also really post twice in a day, so not every one is a duplicate. `pax.html` and
-`pax-detail.html` count both rows; the #112 leaderboard counts one post a day from
+If the copy arrives first, a cleanup after each import removes it, and the 2026
+leftovers were removed on 2027-01-01 ([Slack_Data_Collector#162][162]). 24
+person-days in 2026 still have a `#downrange` row and a row at another AO: 20 before
+August and 4 since. A man can really post twice in a day, and copies that couldn't
+be proven were left alone. `pax.html`, `pax-detail.html` and the Year in Review
+count both rows; the #112 leaderboard counts one post a day from
 August 2026 on.
-
-[Slack_Data_Collector#162][162] tracks removing the 21 proven copies. The Year in
-Review also counts both rows.
 
 [issue]: https://github.com/f3peakcity/Slack_Data_Collector/issues/48
 [162]: https://github.com/f3peakcity/Slack_Data_Collector/issues/162
