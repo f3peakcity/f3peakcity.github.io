@@ -310,18 +310,18 @@ Add a line for each future takeover.
 
 ## Known upstream data issue
 
-Out-of-region BigQuery events discard the real AO name and are stored as
-`#downrange`, while the Slack backblast for the same workout resolves to its
-real AO name. Because the import dedup key includes Site, both rows land — one
-workout, two posts. **51 person-days are affected in 2026.**
+Another region sometimes logs a Peak City workout under its own name. That copy
+is stored as `#downrange` next to the real AO: one workout, two posts.
 
-Tracked as [f3peakcity/Slack_Data_Collector#48][issue]. Not yet fixed.
+The import has skipped most copies since October 2026
+([Slack_Data_Collector#48][48]). Some 2026 copies remain, mostly from before
+August; [Slack_Data_Collector#162][162] tracks removing them.
 
-Day-grouping masks this on the #112 leaderboard from August on, but `pax.html`
-still double-counts those days because it counts raw records. When the import is
-fixed, the raw count converges and both pages agree.
+Day-grouping masks this on the #112 leaderboard from August on. `pax.html` and
+the Year in Review count raw records, so they count a remaining copy twice.
 
-[issue]: https://github.com/f3peakcity/Slack_Data_Collector/issues/48
+[48]: https://github.com/f3peakcity/Slack_Data_Collector/issues/48
+[162]: https://github.com/f3peakcity/Slack_Data_Collector/issues/162
 
 ## Site-name migrations
 
