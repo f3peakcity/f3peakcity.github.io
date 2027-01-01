@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="crew">
+  {{- range .Data.Terms.ByCount }}
+  <a class="row" href="{{ .Page.RelPermalink }}"><span class="row-name">{{ .Page.Title }}</span><span class="row-val">{{ .Count }}</span></a>
+  {{- end }}
+</div>
+{{ end }}

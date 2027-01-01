@@ -1,0 +1,30 @@
+{{- /* Page head: eyebrow strip, big title, optional subtitle, optional photo(s). */ -}}
+{{- $title := .Title }}
+{{- $subtitle := .Params.subtitle }}
+{{- $photos := .Params.bigimg }}
+{{- if .IsHome }}
+  {{- $title = .Site.Params.homeTitle | default .Site.Title }}
+  {{- $subtitle = .Site.Params.subtitle }}
+  {{- $photos = .Site.Params.bigimg }}
+{{- end }}
+<div class="page-head">
+  <div class="eyebrow label">
+    {{- if and .IsPage .CurrentSection (not .CurrentSection.IsHome) }}
+    <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+    {{ partial "post_meta.html" . }}
+    {{- else if eq .Kind "term" }}
+    <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+    <span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span>
+    {{- else }}
+    <span>{{ if .IsHome }}Free men's workouts{{ else }}{{ .Site.Title }}{{ end }}</span>
+    <span>Apex, NC</span>
+    {{- end }}
+  </div>
+  <h1 class="page-title{{ if gt (len $title) 16 }} page-title--long{{ end }}">{{ $title }}</h1>
+  {{- with $subtitle }}
+  <p class="page-sub">{{ . }}</p>
+  {{- end }}
+</div>
+{{- with $photos }}
+{{ partial "photos.html" . }}
+{{- end }}

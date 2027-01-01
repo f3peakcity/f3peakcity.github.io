@@ -11,12 +11,9 @@ The workouts are for men of all fitness levels and goals, and include running; c
 
 {{< column >}}
 
-</br>
-
 {{< figure src="/img/workout-hill.jpeg" title="Example workout running up a hill" >}}
 
 {{< button relref="/schedule" >}}Find workouts{{< /button >}}
-</br>
 {{< button relref="/new-to-f3" >}}New to F3?{{< /button >}}
 
 {{< endcolumns >}}
@@ -39,7 +36,6 @@ Check out 2nd F (fellowship) and 3rd F (service) opportunities on the F3 Peak Ci
 
 <!-- {{< endcolumns >}} -->
 
-</br>
 
 ---
 
@@ -55,12 +51,9 @@ In person at an AO or virtually on Slack are the best places to connect with the
 {{< figure src="/img/adopt-a-hwy.jpeg" title="F3 Adopt-a-Highway at Jenks and 55" >}}
 
 {{< button relref="/q" >}}Sign up to Q{{< /button >}}
-</br>
 {{< button relref="/slack" >}}Find a Slack channel{{< /button >}}
 {{< endcolumns >}}
 
-</br>
-</br>
 
 ## What is F3?
 

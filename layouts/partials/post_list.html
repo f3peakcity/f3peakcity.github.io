@@ -1,0 +1,15 @@
+{{- with .Content }}
+<div class="prose">{{ . }}</div>
+{{- end }}
+<ul class="dash-list">
+  {{- range .Paginator.Pages }}
+  {{ partial "post_preview.html" . }}
+  {{- end }}
+</ul>
+{{- with .Paginator }}{{ if gt .TotalPages 1 }}
+<nav class="pager-row label" aria-label="Pages">
+  <span>{{ with .Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}</span>
+  <span>Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+  <span>{{ with .Next }}<a href="{{ .URL }}">Older →</a>{{ end }}</span>
+</nav>
+{{- end }}{{ end }}

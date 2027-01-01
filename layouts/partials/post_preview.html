@@ -1,0 +1,7 @@
+<li><a class="dash post-row" href="{{ .RelPermalink }}">
+  <div class="label">{{ partial "post_meta.html" . }}</div>
+  <h2 class="dash-title">{{ .Title }}</h2>
+  {{- with .Description | default (.Summary | plainify) }}
+  <p class="dash-desc">{{ . | htmlUnescape | truncate 180 }}</p>
+  {{- end }}
+</a></li>

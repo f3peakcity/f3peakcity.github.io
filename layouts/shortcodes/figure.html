@@ -1,0 +1,8 @@
+{{- /* Replaces the theme's figure, which needs its gallery CSS and lightbox scripts. */ -}}
+{{- $src := .Get "src" }}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}{{ with .Get "width" }} style="max-width:{{ . }}"{{ end }}>
+  <a href="{{ .Get "link" | default $src }}"><img src="{{ $src }}" alt="{{ .Get "alt" | default (.Get "caption") | default (.Get "title") }}" loading="lazy"></a>
+  {{- with .Get "title" | default (.Get "caption") }}
+  <figcaption class="label">{{ . }}</figcaption>
+  {{- end }}
+</figure>

@@ -75,7 +75,7 @@ As waves of the 100 Bag Challenge continue, we're tracking our community impact:
 
 ---
 
-<div style="background-color: #6a7337; padding: 1.2em; border-left: 4px solid #333; margin: 2em 0;">
+<div class="callout">
 
 ### 🎒 Spread the Word
 

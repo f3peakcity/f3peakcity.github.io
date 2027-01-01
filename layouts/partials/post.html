@@ -1,0 +1,39 @@
+<article class="prose">
+  {{ .Content }}
+</article>
+
+{{- $page := . }}
+{{- range slice (dict "label" "AO" "path" "aos" "terms" .Params.AOs) (dict "label" "PAX" "path" "pax" "terms" .Params.pax) (dict "label" "Tags" "path" "tags" "terms" .Params.tags) }}
+{{- if .terms }}
+<div class="terms">
+  <span class="label">{{ .label }}</span>
+  {{- $path := .path }}
+  {{- range .terms }}
+  <a class="chip" href="{{ printf "%s/%s/" $path (. | urlize) | relLangURL }}">{{ . }}</a>
+  {{- end }}
+</div>
+{{- end }}
+{{- end }}
+
+{{- if $.Param "socialShare" }}
+{{ partial "share-links.html" . }}
+{{- end }}
+
+{{- if and .Site.Params.showRelatedPosts .Params.tags }}
+{{- $related := where (where .Site.RegularPages ".Params.tags" "intersect" .Params.tags) "Permalink" "!=" .Permalink }}
+{{- with $related }}
+<section class="section">
+  <div class="section-head"><h2>{{ i18n "seeAlso" }}</h2></div>
+  {{- range first ($page.Site.Params.related_content_limit | default 5) . }}
+  <a class="row" href="{{ .RelPermalink }}"><span class="row-name">{{ .Title }}</span></a>
+  {{- end }}
+</section>
+{{- end }}
+{{- end }}
+
+{{- if ne .Type "page" }}{{ if or .PrevInSection .NextInSection }}
+<nav class="pager-row label" aria-label="More posts">
+  <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+  <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+</nav>
+{{- end }}{{ end }}
