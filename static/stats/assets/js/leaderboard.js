@@ -7,6 +7,8 @@ const LB_MONTH_NAMES = ['JAN','FEB','MAR','APR','MAY','JUNE','JULY','AUG','SEP',
 const lbMonths = year => LB_MONTH_NAMES.map(m => `${m} ${year}`);
 const lbShortMonth = label => label.split(' ')[0];
 const POST_GOAL = 12;
+// The first season the page offers. 2025 attendance is too thin before August to score.
+const LB_FIRST_SEASON = 2026;
 
 // AOs that may be counted as an extra post on top of a Saturday workout.
 // Peak City allows double-downs on Saturdays only, and only when the second
@@ -119,36 +121,96 @@ function lbBuildRows(everyRow, now) {
   }).sort((a, b) => a['PAX'].localeCompare(b['PAX']));
 }
 
+// Seasons to offer, newest first, and the one to open on: this year's, or last
+// year's final standings until someone has posted this year.
+function lbSeasons(everyRow, now) {
+  const year = now.getFullYear();
+  const seasons = [];
+  for (let y = year; y >= LB_FIRST_SEASON; y--) seasons.push(y);
+  const open = f3YearRows(everyRow, year).length || seasons.length < 2 ? year : year - 1;
+  return { seasons, open };
+}
+
+// The moment a season is scored at: now, or the last second of a finished year.
+function lbSeasonAsOf(year, now) {
+  return year < now.getFullYear() ? new Date(year, 11, 31, 23, 59, 59) : now;
+}
+
+// Months a PAX completed in a season, from his 'Streakers' value ('2/7').
+const lbMonthsDone = row => parseInt(String(row['Streakers'] || '0/0').split('/')[1]) || 0;
+
 async function lbInit() {
   const now = new Date();
-  const year = now.getFullYear();
-  const MONTHS = lbMonths(year);
-  const { active: activeMonths, streak: streakMonths } = lbActiveMonths(now);
-  const currentMonth = activeMonths[activeMonths.length - 1];
+  // Set by openSeason().
+  let year, isFinal, MONTHS, activeMonths, streakMonths, currentMonth;
+  let everyRow = [];
   let allRows = [];
   let filteredRows = [];
   let showRegularsOnly = true;
   let barChart = null;
-
-  document.getElementById('lb-season').textContent = `${year} season`;
+  let barOptions = null;
 
   try {
-    allRows = lbBuildRows(await f3LoadRawRows(), now);
+    everyRow = await f3LoadRawRows();
   } catch (e) {
     ['leaderboard-heatmap', 'chart-monthly-completions', 'leaderboard-table'].forEach(id => f3ShowError(id));
     return;
   }
 
-  if (!allRows.length) {
-    ['leaderboard-heatmap', 'chart-monthly-completions', 'leaderboard-table']
-      .forEach(id => f3ShowEmpty(id, `No ${year} posts logged yet`));
-    return;
+  const { seasons, open } = lbSeasons(everyRow, now);
+  const seasonGroup = document.getElementById('lb-seasons');
+  seasonGroup.innerHTML = seasons.map(y =>
+    `<button type="button" data-season="${y}" aria-pressed="${y === open}">${y}</button>`).join('');
+  seasonGroup.hidden = seasons.length < 2;
+  seasonGroup.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn || Number(btn.dataset.season) === year) return;
+    f3SetPressed(btn);
+    openSeason(Number(btn.dataset.season));
+  });
+  openSeason(open);
+
+  function scopeRows() {
+    filteredRows = showRegularsOnly
+      ? allRows.filter(r => (r['PC Reg.'] || '').trim().toUpperCase() === 'TRUE')
+      : [...allRows];
+    // A finished season reads as standings: most months completed first.
+    if (isFinal) filteredRows.sort((a, b) => lbMonthsDone(b) - lbMonthsDone(a) || a['PAX'].localeCompare(b['PAX']));
   }
 
-  // Default: PC Regulars only
-  filteredRows = allRows.filter(r => (r['PC Reg.'] || '').trim().toUpperCase() === 'TRUE');
+  function openSeason(y) {
+    year = y;
+    isFinal = y < now.getFullYear();
+    const asOf = lbSeasonAsOf(y, now);
+    MONTHS = lbMonths(y);
+    ({ active: activeMonths, streak: streakMonths } = lbActiveMonths(asOf));
+    currentMonth = activeMonths[activeMonths.length - 1];
+    allRows = lbBuildRows(everyRow, asOf);
+    scopeRows();
 
-  renderAll();
+    document.getElementById('lb-season').textContent = isFinal ? `${y} season · final` : `${y} season`;
+    document.getElementById('lb-crew-year').textContent = isFinal ? `In the crew in ${y}` : 'In the crew this year';
+    document.getElementById('lb-grid-title').textContent = isFinal ? 'Final standings' : 'Year at a glance';
+    // Progress cards are about the month under way, so a finished season has none.
+    document.getElementById('lb-crew-section').hidden = isFinal;
+    document.getElementById('stat-month-bar').parentElement.style.display = isFinal ? 'none' : '';
+    setTip('lb-crew-tip', isFinal
+      ? `PAX in the current view with at least one post in ${y}. PC Regulars are as of Dec 31, ${y}.`
+      : 'PAX in the current view (PC Regulars or All Crew) with at least one post this year');
+    setTip('lb-month-tip', isFinal
+      ? `Months of #112 completed in ${y} by everyone in this view: 12+ posts and at least one Peak City Q in the month`
+      : 'Crew who have completed #112 this month: 12+ posts and at least one Peak City Q');
+    setTip('lb-streak-tip', isFinal
+      ? `Crew who completed December ${y}, finishing the year on a run of one month or more`
+      : 'Crew on an active run of consecutive months completing #112 (12 posts + 1 Q). Early in a new month this counts through the prior month.');
+    renderAll();
+  }
+
+  function setTip(id, tip) {
+    const el = document.getElementById(id);
+    el.dataset.tip = tip;
+    el.setAttribute('aria-label', tip);
+  }
 
   ['btn-pc-reg', 'btn-all-crew'].forEach(id => {
     const btn = document.getElementById(id);
@@ -156,9 +218,7 @@ async function lbInit() {
       const regulars = id === 'btn-pc-reg';
       if (regulars === showRegularsOnly) return;
       showRegularsOnly = regulars;
-      filteredRows = regulars
-        ? allRows.filter(r => (r['PC Reg.'] || '').trim().toUpperCase() === 'TRUE')
-        : [...allRows];
+      scopeRows();
       f3SetPressed(btn);
       renderAll();
     });
@@ -175,6 +235,18 @@ async function lbInit() {
   }
 
   function renderAll() {
+    if (!allRows.length) {
+      ['stat-total-crew', 'stat-current-month', 'stat-streakers'].forEach(id => { document.getElementById(id).textContent = '0'; });
+      document.getElementById('stat-current-month-name').textContent = '';
+      document.getElementById('stat-month-bar').style.width = '0%';
+      document.getElementById('stat-month-label').textContent = 'Month completions';
+      document.getElementById('stat-streakers-label').textContent = 'Active streakers';
+      if (barChart) { barChart.destroy(); barChart = null; }
+      barOptions = null;
+      ['leaderboard-heatmap', 'chart-monthly-completions', 'leaderboard-table']
+        .forEach(id => f3ShowEmpty(id, `No ${year} posts logged yet`));
+      return;
+    }
     const filteredTotals = computeFilteredTotals(filteredRows);
     const allTotals      = computeFilteredTotals(allRows);
     renderStatCards(filteredTotals);
@@ -185,6 +257,17 @@ async function lbInit() {
 
   function renderStatCards(monthlyTotals) {
     document.getElementById('stat-total-crew').textContent = filteredRows.length;
+
+    if (isFinal) {
+      const done = filteredRows.reduce((s, r) => s + lbMonthsDone(r), 0);
+      const onStreak = filteredRows.filter(r => parseInt(r['Streakers']) > 0).length;
+      document.getElementById('stat-current-month').textContent = done;
+      document.getElementById('stat-current-month-name').textContent = '';
+      document.getElementById('stat-month-label').textContent = 'Months completed';
+      document.getElementById('stat-streakers').textContent = onStreak;
+      document.getElementById('stat-streakers-label').textContent = 'Finished on a streak';
+      return;
+    }
 
     const currentCount = monthlyTotals[currentMonth] || 0;
     document.getElementById('stat-current-month').textContent = currentCount;
@@ -214,16 +297,19 @@ async function lbInit() {
     }
   }
 
-  // All 12 months: the current one is the green column, future months stay empty.
+  // All 12 months: the current one is the green column (the best month in
+  // a finished season), future months stay empty.
   function renderBarChart(monthlyTotals) {
     const data = MONTHS.map(m => (activeMonths.includes(m) ? monthlyTotals[m] || 0 : null));
-    const options = f3ColumnOptions(MONTHS.map(m => lbShortMonth(m).slice(0, 3)), 'Completions', data,
-      { highlight: MONTHS.indexOf(currentMonth), fmt: v => (v === null ? '' : v) });
+    barOptions = f3ColumnOptions(MONTHS.map(m => lbShortMonth(m).slice(0, 3)), 'Completions', data,
+      { highlight: isFinal ? undefined : MONTHS.indexOf(currentMonth), fmt: v => (v === null ? '' : v) });
     if (barChart) {
-      barChart.updateOptions(options);
+      barChart.updateOptions(barOptions);
     } else {
+      // The season may change before the chart scrolls into view: draw the latest.
       f3LazyChart('chart-monthly-completions', () => {
-        barChart = new ApexCharts(document.getElementById('chart-monthly-completions'), options);
+        if (!barOptions) { f3ShowEmpty('chart-monthly-completions', `No ${year} posts logged yet`); return; }
+        barChart = new ApexCharts(document.getElementById('chart-monthly-completions'), barOptions);
         barChart.render();
       });
     }
@@ -358,5 +444,6 @@ if (typeof module !== 'undefined') {
   module.exports = {
     lbMonths, POST_GOAL, LB_SECOND_POST_SITES, LB_SECOND_POST_SITES_LC, LB_SATURDAY, LB_DAY_CREDIT_FROM,
     lbMonthLabel, lbDayPostCredit, lbMonthlyPostCredit, lbActiveMonths, lbBuildRows,
+    LB_FIRST_SEASON, lbSeasons, lbSeasonAsOf, lbMonthsDone,
   };
 }

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Lora:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/stats.css?v=20261230b">
+  <link rel="stylesheet" href="assets/css/stats.css?v=20270101a">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/icons/favicon-16x16.png">
   <link rel="icon" href="/img/icons/favicon.ico" sizes="any">
@@ -43,25 +43,26 @@
     <section class="hero" aria-label="Region total">
       <div class="hero-num" id="stat-total-posts">—</div>
       <div class="hero-side">
-        <div class="hero-kicker">Posts &amp; counting <span class="tail">↑&nbsp;<button type="button" class="info-dot" data-tip="Total workout posts recorded this year" aria-label="Total workout posts recorded this year">&#9432;</button></span></div>
+        <div class="hero-kicker">Posts &amp; counting <span class="tail">↑&nbsp;<button type="button" class="info-dot" data-tip="Every post logged since records start in January 2025. Attendance before August 2025 is incomplete." aria-label="Every post logged since records start in January 2025. Attendance before August 2025 is incomplete.">&#9432;</button></span></div>
         <p class="hero-lede">Every post in the gloom, logged. Pick a dashboard below to see where the region stands.</p>
       </div>
     </section>
 
     <p class="status status--error label" id="load-error" role="alert" hidden>Stats unavailable — try refreshing the page</p>
 
+    <div class="eyebrow eyebrow--kpis label"><span class="f3-window">Last 12 months</span></div>
     <section class="kpis" aria-label="Region stats">
       <div class="kpi">
         <div class="kpi-num" id="stat-total-pax">—</div>
-        <div class="label">Total <span class="tail">PAX&nbsp;<button type="button" class="info-dot" data-tip="Distinct PAX who have posted at least once this year" aria-label="Distinct PAX who have posted at least once this year">&#9432;</button></span></div>
+        <div class="label">Total <span class="tail">PAX&nbsp;<button type="button" class="info-dot" data-tip="Distinct PAX who have posted at least once in the last 12 months" aria-label="Distinct PAX who have posted at least once in the last 12 months">&#9432;</button></span></div>
       </div>
       <div class="kpi">
         <div class="kpi-num" id="stat-active-aos">—</div>
-        <div class="label">Active <span class="tail">AOs&nbsp;<button type="button" class="info-dot" data-tip="Distinct AO sites with at least one workout this year (excludes #downrange and Shield Lock)" aria-label="Distinct AO sites with at least one workout this year (excludes #downrange and Shield Lock)">&#9432;</button></span></div>
+        <div class="label">Active <span class="tail">AOs&nbsp;<button type="button" class="info-dot" data-tip="Distinct AO sites with at least one workout in the last 12 months (excludes #downrange and Shield Lock)" aria-label="Distinct AO sites with at least one workout in the last 12 months (excludes #downrange and Shield Lock)">&#9432;</button></span></div>
       </div>
       <div class="kpi kpi--accent">
         <div class="kpi-num"><span id="stat-fng-pct">—</span><small id="stat-fng-ratio"></small></div>
-        <div class="label">FNG → <span class="tail">Regular&nbsp;<button type="button" class="info-dot" data-tip="Of this year's FNGs, how many reached 10+ posts (Regular status)" aria-label="Of this year's FNGs, how many reached 10+ posts (Regular status)">&#9432;</button></span></div>
+        <div class="label">FNG → <span class="tail">Regular&nbsp;<button type="button" class="info-dot" data-tip="Of FNGs whose first post was in the last 12 months, how many reached 10+ posts (Regular status)" aria-label="Of FNGs whose first post was in the last 12 months, how many reached 10+ posts (Regular status)">&#9432;</button></span></div>
       </div>
     </section>
 
@@ -86,7 +87,7 @@
       <li><a class="dash" href="leaderboard.html">
         <span class="dash-idx">04</span>
         <div><div class="dash-title">#112 Leaderboard</div><p class="dash-desc">12 posts a month. Who's leading the charge? Updated live.</p></div>
-        <div class="dash-meta"><span class="label" id="meta-lb">—</span><span class="arrow" aria-hidden="true">→</span></div>
+        <div class="dash-meta"><span class="label">By season</span><span class="arrow" aria-hidden="true">→</span></div>
       </a></li>
       <li><a class="dash" href="who2q.html">
         <span class="dash-idx">05</span>
@@ -108,7 +109,7 @@
     </div>
   </footer>
 
-<script src="assets/js/data.js?v=20261230b"></script>
+<script src="assets/js/data.js?v=20270101a"></script>
 <script>
 (async function() {
   const EXCLUDED_SITES = ['#downrange', 'Shield Lock'];
@@ -119,20 +120,22 @@
   }
 
   try {
-    const allRawRows = await f3LoadRawRows({ year: new Date().getFullYear() });
+    const allRawRows = await f3LoadRawRows();
+    // The headline is everything on record; the rest covers the last 12 months.
+    setEl('stat-total-posts', allRawRows.length.toLocaleString());
+    const rows = f3Last12Rows(allRawRows, new Date());
 
-    const totalPosts = allRawRows.length;
-    const paxSet = new Set(allRawRows.map(r => r['Name'].trim()));
+    const paxSet = new Set(rows.map(r => r['Name'].trim()));
     const totalPax = paxSet.size;
     const activeAOs = new Set(
-      allRawRows.filter(r => !EXCLUDED_SITES.includes((r['Site'] || '').trim())).map(r => r['Site'].trim())
+      rows.filter(r => !EXCLUDED_SITES.includes((r['Site'] || '').trim())).map(r => r['Site'].trim())
     ).size;
-    const totalFngs = allRawRows.filter(f3IsFng).length;
+    const totalFngs = rows.filter(f3IsFng).length;
 
-    // FNG → Regular: FNGs with 10+ posts this year
-    const fngNames = new Set(allRawRows.filter(f3IsFng).map(r => r['Name'].trim()));
+    // FNG → Regular: FNGs with 10+ posts in the last 12 months
+    const fngNames = new Set(rows.filter(f3IsFng).map(r => r['Name'].trim()));
     const postsByName = {};
-    allRawRows.forEach(r => {
+    rows.forEach(r => {
       const n = r['Name'].trim();
       postsByName[n] = (postsByName[n] || 0) + 1;
     });
@@ -140,15 +143,13 @@
     const fngCount = fngNames.size;
     const retentionPct = fngCount > 0 ? Math.round((regularCount / fngCount) * 100) : 0;
 
-    setEl('stat-total-posts', totalPosts.toLocaleString());
     setEl('stat-total-pax', totalPax);
     setEl('stat-active-aos', activeAOs);
     setEl('stat-fng-pct', `${retentionPct}%`);
     setEl('stat-fng-ratio', `${regularCount} of ${fngCount}`);
     setEl('meta-aos', `${activeAOs} AOs`);
     setEl('meta-pax', `${totalPax} PAX`);
-    setEl('meta-fngs', `${totalFngs} FNGs this year`);
-    setEl('meta-lb', `${totalPax} PAX`);
+    setEl('meta-fngs', `${totalFngs} FNGs`);
   } catch (e) {
     document.getElementById('load-error').hidden = false;
   }

@@ -341,6 +341,9 @@ main{flex:1;padding-top:56px;padding-bottom:72px}
 .info-dot:hover,.info-dot:focus-visible{color:var(--green)}
 .tip-pop{position:absolute;z-index:100;max-width:min(280px,calc(100vw - 16px));padding:8px 10px;background:var(--ink);color:var(--paper);font:400 13px/1.4 var(--ui);letter-spacing:.01em;text-transform:none;text-align:left;pointer-events:none}
 .tip-toggle{display:inline-flex;align-items:center;gap:6px}
+.toggle-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.toggle[hidden]{display:none}
+.eyebrow--kpis{padding-top:14px}
 
 /* Stacked-card tables: under 800px the wide AO/PAX/FNG tables become one card
    per row (name on top, fields as label/value pairs) instead of scrolling.

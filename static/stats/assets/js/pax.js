@@ -5,9 +5,9 @@
 const PAX_MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
 
 // Pure aggregation: every year's rows -> one row per PAX. Totals, averages and
-// favorites cover `now`'s year; PC Regular status, last 3 weeks, trajectory and
-// last seen look back across New Year. Lists everyone who has posted this year,
-// plus PC Regulars who haven't yet (0 posts), so January doesn't empty the page.
+// favorites cover the last 12 months (f3Last12Rows); PC Regular status, last 3
+// weeks and trajectory have their own trailing windows. Lists everyone who has
+// posted in the last 12 months.
 function paxBuildRows(allRawRows, now) {
   const cutoff3w  = new Date(now - 3  * PAX_MS_PER_WEEK);
 
@@ -34,8 +34,8 @@ function paxBuildRows(allRawRows, now) {
   });
 
   return Object.entries(recordsByName).map(([name, everyRecord]) => {
-    const paxRecords = f3YearRows(everyRecord, now.getFullYear());
-    if (!paxRecords.length && !pcRegMap[name]) return null;
+    const paxRecords = f3Last12Rows(everyRecord, now);
+    if (!paxRecords.length) return null;
     const totalPost = paxRecords.length;
     const totalQ = paxRecords.filter(r => r['Role'] === 'Q').length;
 
@@ -159,22 +159,23 @@ function paxCotters(rows, now, excluded = {}) {
 }
 
 // ── PC Regulars over time ──
-// Month-end PC Regular count for `year`, evaluated AS OF each month end with the
-// shared rule (f3PcRegularMap). `rows` must be every year: a January window
-// reaches back into the prior year. A month still in progress is evaluated as
+// Month-end PC Regular count for the last 12 months, evaluated AS OF each month end with the
+// shared rule (f3PcRegularMap). `rows` must be every year: each
+// month looks back 26 weeks. A month still in progress is evaluated as
 // of `now`. `partial` = the 26-week window starts before the first record in
 // the data, so early months undercount. Rate = share of the previous month's
-// regulars who are still regular (December of the prior year seeds January).
-function paxRegularTrend(rows, year, now) {
+// regulars who are still regular (the month before the window seeds the first).
+function paxRegularTrend(rows, now) {
   const counted = rows.filter(r => f3CountsTowardAttendance((r['Site'] || '').trim()));
   const first = counted.map(r => f3ParseLocalDate(r['Date'])).filter(Boolean)
     .reduce((m, d) => (!m || d < m ? d : m), null);
   const regularsAt = asOf => new Set(Object.entries(f3PcRegularMap(counted, asOf))
     .filter(([, v]) => v).map(([n]) => n));
-  const monthEnd = m => new Date(year, m + 1, 0, 23, 59, 59);
-  let prev = regularsAt(monthEnd(-1));
+  const monthEnd = ym => new Date(+ym.slice(0, 4), +ym.slice(5), 0, 23, 59, 59);
+  const months = f3Last12Months(now);
+  let prev = regularsAt(new Date(+months[0].slice(0, 4), +months[0].slice(5) - 1, 0, 23, 59, 59));
   const out = [];
-  for (let m = 0; m < 12 && new Date(year, m, 1) <= now; m++) {
+  months.forEach(m => {
     const asOf = monthEnd(m) < now ? monthEnd(m) : now;
     const cur = regularsAt(asOf);
     const kept = [...prev].filter(n => cur.has(n)).length;
@@ -188,7 +189,7 @@ function paxRegularTrend(rows, year, now) {
       inProgress: asOf === now,
     });
     prev = cur;
-  }
+  });
   return out;
 }
 
@@ -206,9 +207,9 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
 
   try {
     // Every year: trailing windows reach back past January. paxBuildRows
-    // narrows the totals to this year.
+    // narrows the totals to the last 12 months.
     everyRow = await f3LoadRawRows();
-    regularTrend = paxRegularTrend(everyRow, now.getFullYear(), now);
+    regularTrend = paxRegularTrend(everyRow, now);
 
     allRows = paxBuildRows(everyRow, now);
 
@@ -221,7 +222,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
   renderCotters(paxCotters(everyRow, now, F3_COTTER_EXCLUDED_LC));
 
   if (!allRows.length) {
-    CHART_IDS.forEach(id => f3ShowEmpty(id, 'No posts logged yet this year'));
+    CHART_IDS.forEach(id => f3ShowEmpty(id, 'No posts in the last 12 months'));
     return;
   }
 
@@ -293,8 +294,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
   // Not tied to the PC Regulars toggle: it is always about regulars.
   function renderRegularTrend(trend) {
     if (!trend.length) { f3ShowEmpty('chart-regular-count', 'No data yet'); f3ShowEmpty('chart-regular-rate', 'No data yet'); return; }
-    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const labels = trend.map(t => MON[t.month] + (t.partial ? '*' : ''));
+    const labels = trend.map(t => f3MonthAbbr(t.month) + (t.partial ? '*' : ''));
     const last = trend.length - 1;
     const counts = trend.map(t => t.count);
     drawChart('chart-regular-count', f3ApexOptions({
@@ -311,7 +311,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
     drawChart('chart-regular-rate', f3ColumnOptions(labels, 'Still regular', rates, { highlight: last, fmt: v => `${v}%` }));
     document.getElementById('regular-trend-note').hidden = !trend.some(t => t.partial);
     document.getElementById('regular-trend-moves').textContent = trend[last].rate === null ? '' :
-      `${MON[trend[last].month]}: ${trend[last].added} new, ${trend[last].lost} lost vs. last month`;
+      `${f3MonthAbbr(trend[last].month)}: ${trend[last].added} new, ${trend[last].lost} lost vs. last month`;
   }
 
   function renderStatCards(rows) {
@@ -329,13 +329,13 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
     const top15 = rows.filter(r => r['Total Post'] > 0)
       .sort((a, b) => b['Total Post'] - a['Total Post'])
       .slice(0, 15);
-    if (!top15.length) { emptyChart('chart-top-pax', 'No posts logged yet this year'); return; }
+    if (!top15.length) { emptyChart('chart-top-pax', 'No posts in the last 12 months'); return; }
     drawChart('chart-top-pax', f3RankedBarOptions(top15.map(r => r['Site']), 'Total posts',
       top15.map(r => parseInt(r['Total Post']) || 0)));
   }
 
   // How many PAX post at each weekly rate (avg posts/week since their first
-  // post this year, rounded).
+  // post in the last 12 months, rounded).
   function renderDonutChart(rows) {
     const buckets = { '1x': 0, '2x': 0, '3x': 0, '4x': 0, '5x': 0, '6x+': 0 };
     rows.forEach(r => {
@@ -403,7 +403,7 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
       });
     });
     const top = Object.entries(aoCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    if (!top.length) { emptyChart('chart-popular-ao', 'No posts logged yet this year'); return; }
+    if (!top.length) { emptyChart('chart-popular-ao', 'No posts in the last 12 months'); return; }
     drawChart('chart-popular-ao', f3RankedBarOptions(top.map(e => e[0]), 'PAX', top.map(e => e[1])));
   }
 
@@ -417,14 +417,14 @@ const PAX_TRAJECTORIES = ['🔥 Heating Up', '➡️ Holding Steady', '❄️ Co
           <thead>
             <tr>
               ${th('Site', 'PAX', 'PAX F3 handle')}
-              ${th('Total Post', 'Posts', 'Total posts this year', true)}
-              ${th('Total Q', 'Qs', 'Total workouts led (Q) this year', true)}
+              ${th('Total Post', 'Posts', 'Total posts in the last 12 months', true)}
+              ${th('Total Q', 'Qs', 'Total workouts led (Q) in the last 12 months', true)}
               ${th('Q/P Ratio', 'Q/P', 'Fraction of posts where this PAX led the workout (Q ÷ Total Posts)', true)}
-              ${th('Avg/Week', 'Avg/wk', 'Average posts per week since first post this year', true)}
+              ${th('Avg/Week', 'Avg/wk', 'Average posts per week since first post in the last 12 months', true)}
               ${th('Avg/Last 3 Weeks', 'Avg/3wk', 'Average posts per week over the last 3 weeks', true)}
               ${th('Last 3 wk', 'Last 3 wks', 'Number of posts in the last 3 weeks', true)}
               ${th('Trajectory', 'Trajectory', 'Compares avg posts per week in the last 3 weeks vs the last 26 weeks')}
-              ${th('Favorite AO', 'Home AO', 'Most frequently attended AO this year (excludes #downrange and Shield Lock)')}
+              ${th('Favorite AO', 'Home AO', 'Most frequently attended AO in the last 12 months (excludes #downrange and Shield Lock)')}
               ${th('Last Seen', 'Last seen', 'Days since last post; lower means more recently active', true)}
             </tr>
           </thead>

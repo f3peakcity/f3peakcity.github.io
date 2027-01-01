@@ -228,12 +228,11 @@ test('the Q balance still counts posts and Qs from late last year', () => {
   assert.deepStrictEqual([b.lastQ, b.posts, b.qs], ['2026-12-15', 3, 1]);
 });
 
-test('the week holding Jan 1 is always in the January rhythm group', () => {
-  const m = (iso, year) => paxDetailRhythmMonth(new Date(iso + 'T00:00:00'), year);
-  assert.strictEqual(m('2026-12-28', 2027), 0);  // its Thursday is Dec 31, 2026
-  assert.strictEqual(m('2025-12-29', 2026), 0);  // its Thursday is Jan 1, 2026
-  assert.strictEqual(m('2027-02-01', 2027), 1);
-  assert.strictEqual(m('2027-12-27', 2027), 11);
+test("rhythm weeks go to their Thursday's month, and the first week to the window's first month", () => {
+  const m = iso => paxDetailRhythmMonth(new Date(iso + 'T00:00:00'), '2026-02');
+  assert.strictEqual(m('2026-01-26'), '2026-02');  // its Thursday is Jan 29; it holds Feb 1
+  assert.strictEqual(m('2026-12-28'), '2026-12');  // its Thursday is Dec 31
+  assert.strictEqual(m('2027-01-04'), '2027-01');
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);

@@ -155,7 +155,6 @@ function ldBench(rows, history, now, scope = 'regulars') {
 
   // Declared before render() runs: consts used inside it would otherwise
   // throw in the temporal dead zone and blank the page.
-  const year = String(now.getFullYear());
   const allHistory = ldQHistory(rows);
   const pct = (n, of) => (of ? Math.round(n / of * 100) : 0);
   const shortDate = iso => f3ParseLocalDate(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -181,7 +180,7 @@ function ldBench(rows, history, now, scope = 'regulars') {
     const base = ldBase(rows, allHistory, now, scope);
     const history = ldScopedHistory(allHistory, base, scope);
     const conc = ldConcentration(history, now);
-    const firstTimers = ldFirstTimeQs(history, `${year}-01-01`);
+    const firstTimers = ldFirstTimeQs(history, f3Last12Start(now));
     const repeat = ldRepeatRate(firstTimers, now);
     const { noun, base: baseLabel } = LD_SCOPES[scope];
 
@@ -220,7 +219,7 @@ function ldBench(rows, history, now, scope = 'regulars') {
         <span class="label">${shortDate(f.first)} · ${f3Esc(f.site)}</span>
         <span class="row-val${again && f.daysToSecond <= LD_REPEAT_DAYS ? ' is-good' : ''}" aria-label="${f3Esc(tip)}">${again ? `${f.daysToSecond}d` : '—'}</span>
       </div>`;
-    }).join('') : `<div class="status label empty-state">No first-time Qs among ${noun} yet this year</div>`;
+    }).join('') : `<div class="status label empty-state">No first-time Qs among ${noun} in the last 12 months</div>`;
 
     // Bench
     const bench = ldBench(rows, allHistory, now, scope);

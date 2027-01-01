@@ -192,7 +192,7 @@ function fngCohorts(rows, now) {
 }
 
 // Three follow-up lists a Site Q or FNG shepherd can act on. `rows` must be every
-// FNG, not just this year's: December's new guys still need a call in January.
+// FNG on record, not just the page's 12 months.
 function fngFollowUps(rows, now) {
   const since = iso => Math.floor((now - f3ParseLocalDate(iso)) / FNG_DAY_MS);
   const byNewest = (a, b) => b['_firstIso'].localeCompare(a['_firstIso']);
@@ -222,11 +222,11 @@ const FNG_STATUSES = [
   const IDS = ['fng-journey', 'chart-fng-status', 'chart-days-to-return', 'chart-fng-monthly',
     'chart-fng-return-month', 'fng-cohorts', 'fng-firstq', 'fng-return-ao', 'fng-noreturn', 'fng-faded', 'fng-readytoq', 'fng-table-container'];
   let everyFng = [];  // all years, for the follow-up lists
-  let allRows = [];   // this year's FNGs, for everything else
+  let allRows = [];   // first post in the last 12 months, for everything else
 
   try {
     everyFng = fngBuildRows(await f3LoadRawRows(), now);
-    allRows = everyFng.filter(r => r['_firstIso'].startsWith(now.getFullYear() + '-'));
+    allRows = everyFng.filter(r => r['_firstIso'] >= f3Last12Start(now));
   } catch (e) {
     IDS.forEach(id => f3ShowError(id));
     return;
@@ -246,7 +246,7 @@ const FNG_STATUSES = [
   renderStatCards(filteredRows);
   if (!allRows.length) {
     IDS.filter(id => !['fng-noreturn', 'fng-faded', 'fng-readytoq'].includes(id))
-      .forEach(id => f3ShowEmpty(id, 'No FNGs yet this year'));
+      .forEach(id => f3ShowEmpty(id, 'No FNGs in the last 12 months'));
     return;
   }
   renderJourney(filteredRows);
