@@ -664,8 +664,8 @@ async function aoInit() {
     const totalQs = rows.reduce((sum, r) => sum + (parseInt(r['Unique Qs']) || 0), 0);
     document.getElementById('stat-total-qs').textContent = totalQs;
 
-    const totalFngs = rows.reduce((sum, r) => sum + (parseInt(r['FNGs']) || 0), 0);
-    document.getElementById('stat-total-fngs').textContent = totalFngs;
+    // The region's count, as on the FNG page: not the sum of the AOs listed here.
+    document.getElementById('stat-total-fngs').textContent = f3RegionFngs(f3Last12Rows(everyRow, now)).length;
   }
 
   function renderAttendanceChart(rows) {

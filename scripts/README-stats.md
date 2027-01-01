@@ -200,6 +200,24 @@ Only posts **after** the FNG-tagged post count as coming back.
   These lists cover every FNG on record; the rest of the page is FNGs whose
   first post was in the last 12 months.
 
+### One FNG count
+
+The headline FNG number on the landing, AO and FNG pages and the Year in Review is
+the same: first posts at any Peak City workout, convergences and special events
+included, `#downrange` and Shield Lock left out (`f3RegionFngs` in `data.js`).
+FNG numbers **by AO** can add up to less, because a convergence isn't an AO.
+
+## Year in Review (`year-in-review.html`)
+
+One finished year (`<main data-year>`), computed by `yrBuild` from `raw.json`, so
+late corrections to that year show up. Counts follow the other pages: posts and
+PAX as on the PAX page, Qs as on Leadership, FNGs as on FNG Stats, #112 as on the
+leaderboard's final standings. *Biggest mornings* counts each man once per day,
+because a convergence can be logged under two AOs (Jan 8, 2026 was).
+
+For the next year: change `data-year` and the year in the page's text and meta
+tags, and the banner on `index.html`.
+
 ## PAX detail: give and take (`pax-detail.html`)
 
 "Contribute as much as you take." Two reads per man, region-wide:
@@ -305,7 +323,11 @@ also really post twice in a day, so not every one is a duplicate. `pax.html` and
 `pax-detail.html` count both rows; the #112 leaderboard counts one post a day from
 August 2026 on.
 
+[Slack_Data_Collector#162][162] tracks removing the 21 proven copies. The Year in
+Review also counts both rows.
+
 [issue]: https://github.com/f3peakcity/Slack_Data_Collector/issues/48
+[162]: https://github.com/f3peakcity/Slack_Data_Collector/issues/162
 
 ## Site-name migrations
 
