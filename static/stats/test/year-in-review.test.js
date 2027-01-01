@@ -4,7 +4,7 @@
 const assert = require('assert');
 Object.assign(global, require('../assets/js/data.js'));
 Object.assign(global, require('../assets/js/leaderboard.js'));
-const { yrBuild, yrBigDays, yrTop } = require('../assets/js/year-in-review.js');
+const { yrBuild, yrBigDays, yrDayLabel, yrTop } = require('../assets/js/year-in-review.js');
 
 let passed = 0, failed = 0;
 function test(name, fn) {
@@ -32,6 +32,12 @@ test('a convergence logged under two AOs counts each man once', () => {
   const both = ['A', 'B'].flatMap(n => [row('2026-01-08', n, 'Bounty Hunters'), row('2026-01-08', n, 'Off The Rails')]);
   assert.deepStrictEqual(yrBigDays([...both, row('2026-01-08', 'C', 'Half Dome')]),
     [{ date: '2026-01-08', men: 3, biggest: ['Bounty Hunters', 'Off The Rails'], sites: 3 }]);
+});
+
+test('the Floppy Crust convergence is named, other days show their biggest AO', () => {
+  assert.strictEqual(yrDayLabel({ date: '2026-01-08', sites: 2, biggest: ['Convergence'] }),
+    'Convergence ruck for our brother Floppy Crust');
+  assert.strictEqual(yrDayLabel({ date: '2026-07-10', sites: 3, biggest: ["Dante's Peak"] }), "Biggest: Dante's Peak");
 });
 
 test('takeover and #downrange Qs are not Peak City Qs', () => {
