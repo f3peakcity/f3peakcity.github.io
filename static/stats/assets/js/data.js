@@ -531,11 +531,42 @@ function f3CleanRawRows(header, rows, { year } = {}) {
     .filter(r => !year || r['Date'].startsWith(year + '-'));
 }
 
-// One year's rows, for year totals. Anything measured over a trailing window (PC
-// Regulars, follow-ups, trends) must use every year's rows instead: in January
-// the window reaches back into the previous year.
+// One calendar year's rows, for the #112 leaderboard's seasons. Page totals use
+// f3Last12Rows instead, so they don't go empty on January 1.
 function f3YearRows(rows, year) {
   return rows.filter(r => r['Date'].startsWith(year + '-'));
+}
+
+// ── Last 12 months ──
+// The window for every total on the landing, AO, PAX, FNG and PAX detail pages:
+// this calendar month and the 11 before it. Whole months, so totals add up to
+// the month-by-month charts and no chart opens on a part month.
+// ['2026-02', …, '2027-01'] for any date in January 2027.
+function f3Last12Months(now) {
+  return Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
+}
+
+// First day of the window, as YYYY-MM-DD.
+const f3Last12Start = now => `${f3Last12Months(now)[0]}-01`;
+
+function f3Last12Rows(rows, now) {
+  const start = f3Last12Start(now);
+  return rows.filter(r => /^[0-9]{4}-/.test(r['Date']) && r['Date'] >= start);
+}
+
+// 'Jan' for '2027-01'.
+function f3MonthAbbr(ym) {
+  return new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleDateString('en-US', { month: 'short' });
+}
+
+// Page heading: every .f3-window element gets the window's start date.
+function f3SetWindowLabel(now) {
+  const since = f3ParseLocalDate(f3Last12Start(now))
+    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  document.querySelectorAll('.f3-window').forEach(el => { el.textContent = `Last 12 months · since ${since}`; });
 }
 
 // The Raw tab as published CSV. No page loads CSV any more; kept for tests and
@@ -573,6 +604,7 @@ function f3SetAsOf(text) {
 // page shows its error state: there is no live-sheet fallback, because the
 // sheet holds only the current year (#77) and would silently drop history.
 async function f3LoadRawRows(opts) {
+  f3SetWindowLabel(new Date());
   const res = await fetch('data/raw.json');
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching raw.json`);
   const rows = f3RawRowsFromJson(await res.json(), opts);
@@ -590,7 +622,7 @@ async function f3LoadRawRows(opts) {
 if (typeof module !== 'undefined') {
   module.exports = {
     f3ParseCSVLine, f3ParseCSV, f3ParseLocalDate, f3FilterByDateRange, f3Esc, f3FormatRefreshed,
-    f3YearRows, f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
+    f3YearRows, f3Last12Months, f3Last12Start, f3Last12Rows, f3MonthAbbr, f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite,
     f3Merge, f3ApexOptions, f3MaxIndex, f3RawRowsFromCsv, f3RawRowsFromJson, f3QLoadByAo, f3QLoadTone, f3IsVisitingQ, f3IsFng, f3DeriveFng, f3PaxLink, f3CompareValues, F3_COTTER_EXCLUDED_LC,
   };
 }

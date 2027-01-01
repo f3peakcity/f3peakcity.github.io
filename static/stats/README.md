@@ -24,16 +24,25 @@ looks wrong" reports, so check here first.**
 | `fng.html` | One record per **raw record** | First-post tracking |
 | `who2q.html` | One record per event, **1st F events only** (#204) | Who is available to Q at a workout; 2nd/3rd F events (Dante's Peak QSource) don't count. NeighborUp is kept |
 
-### This year vs trailing windows
+### The last 12 months
 
-Totals, averages and favorites on the landing, AO, PAX, FNG and PAX detail pages
-cover the **current calendar year**, taken from today's date, so they need no
-yearly edit. Anything measured over a **trailing window** (PC Regulars, last 3
-weeks, trajectory, Core PAX, weekly trend, Q load, FNG follow-ups, Q per posts)
-uses every year's rows and reaches back past January 1. Load every year with
-`f3LoadRawRows()` and narrow totals with `f3YearRows(rows, year)`; never pass
-year-filtered rows to a trailing-window function. In January the PAX page also
-lists PC Regulars who haven't posted yet this year, with 0 posts.
+Totals, averages and favorites on the landing, AO, PAX, FNG and PAX detail pages,
+and first-time Qs on Leadership, cover the **last 12 months: this calendar month
+and the 11 before it** (`f3Last12Months` in `data.js`). In January 2027 that is
+February 1, 2026 on. Whole months keep totals equal to the month-by-month charts.
+Each month the oldest month drops off, so totals step down a little on the 1st.
+The page heading shows the start date.
+
+Two exceptions:
+
+- The landing page's **headline number** is every post on record (since January
+  2025; attendance before August 2025 is incomplete).
+- The **#112 leaderboard** runs by calendar year. See *One year at a time*.
+
+Shorter trailing windows (PC Regulars, last 3 weeks, trajectory, Core PAX, weekly
+trend, Q load, FNG follow-ups, Q per posts) set their own range. Load every year
+with `f3LoadRawRows()`, pass all rows to those functions, and narrow totals with
+`f3Last12Rows(rows, now)`.
 
 ### The #112 rule
 
@@ -62,9 +71,14 @@ nothing but the habit-card tooltip.
 
 ### One year at a time
 
-The leaderboard scores the current year, by today's date (`lbBuildRows`), so it
+The leaderboard scores one season (calendar year) at a time (`lbBuildRows`), so it
 rolls over on January 1 with no edit. Streaks start fresh in January. PC Regular
-status still reads every year. Slack_Data_Collector's `leaderboard112.py` ports
+status still reads every year.
+
+A 2027 / 2026 switch picks the season, back to `LB_FIRST_SEASON` (2026). The page
+opens on this year, or on last year's final standings until someone has posted
+this year (`lbSeasons`). A finished season is scored as of December 31, PC
+Regulars included, and ranked by months completed. Slack_Data_Collector's `leaderboard112.py` ports
 these rules and its parity test runs this file, so change both together.
 
 ### The rule is forward-looking
@@ -170,10 +184,10 @@ Only posts **after** the FNG-tagged post count as coming back.
   led): days from the FNG post to his first Q, and how many counted posts
   (the first included) came before it. Takeover Qs (`f3IsVisitingQ`) and
   #downrange / Shield Lock records don't count. The summary under the journey
-  shows the share of the page's FNGs (this year's cohort) who have Q'd, and the
+  shows the share of the page's FNGs (the last 12 months) who have Q'd, and the
   median days and posts to first Q among those who have.
 - **Retention by cohort** (`fngCohorts`): one row per month of first post
-  (this year's months). Checkpoints: *back within
+  (the last 12 months). Checkpoints: *back within
   30 days* (same rule as above), *reached 10+ posts* (the Regular rule), and
   *active in the last 30 days* (latest post, #downrange / Shield Lock excluded).
   Each checkpoint counts only FNGs 30+ days past their first post; a cohort
@@ -182,8 +196,8 @@ Only posts **after** the FNG-tagged post count as coming back.
 - **Follow-ups**: *no second post* (first post 7–60 days ago), *came back,
   then faded* (2–3 posts, none in 21 days, first post within 120 days),
   *ready to Q* (10+ posts, no Q on record, first post in the last 365 days).
-  These lists cover every FNG, so they reach back past New Year; the rest of
-  the page is this year's FNGs.
+  These lists cover every FNG on record; the rest of the page is FNGs whose
+  first post was in the last 12 months.
 
 ## PAX detail: give and take (`pax-detail.html`)
 
@@ -214,7 +228,7 @@ The calendar for troubleshooting "why am I at 11 posts?" (Slack_Data_Collector#9
   only runs where `#leaderboard-table` exists). Change credit rules there,
   never in pax-detail.js. `test/pax-detail.test.js` checks every PAX × month in
   `data/raw.json` against `lbMonthlyPostCredit`.
-- Shows the current year, by today's date, like the leaderboard.
+- Opens on the current month, with arrows back to the leaderboard's first season.
 
 ## Leadership (`leadership.html`)
 
@@ -223,7 +237,7 @@ Records start Jan 2025, so a "first Q" is the first **on record**.
 
 - **Unique Qs / concentration**: last 90 days; concentration is the share of
   Q-led workouts led by the busiest 20% of Qs.
-- **Q'd again in 60 days**: of this year's first-time Qs who are 60+ days
+- **Q'd again in 60 days**: of first-time Qs from the last 12 months who are 60+ days
   past that first Q, the share who led again within 60 days.
 - **Pipeline**: PC Regulars → have Q'd → Q'd in 90 days → regular Q (3+ in 90).
 - **Ready to Q**: PC Regulars with no Q on record.

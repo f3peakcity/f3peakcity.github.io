@@ -7,7 +7,8 @@ const dataUtils = require('../assets/js/data.js');
 global.f3ParseLocalDate = dataUtils.f3ParseLocalDate;
 global.f3CountsTowardAttendance = dataUtils.f3CountsTowardAttendance;
 global.f3IsRealAo = dataUtils.f3IsRealAo;
-global.f3YearRows = dataUtils.f3YearRows;
+global.f3Last12Months = dataUtils.f3Last12Months;
+global.f3Last12Rows = dataUtils.f3Last12Rows;
 global.F3_PC_REGULAR_WEEKS = 26;
 global.F3_MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
 global.f3PcRegularMap = dataUtils.f3PcRegularMap;
@@ -171,30 +172,30 @@ const ys = (name, n, from, site) => Array.from({ length: n }, (_, i) =>
 const base = row('2025-01-01', 'Filler', 'Half Dome');
 test('evaluates as of the month end and ignores later posts', () => {
   const rows = [base, ...ys('A', 3, '2026-02-10'), ...ys('B', 3, '2026-04-10')];
-  const t = paxRegularTrend(rows, 2026, new Date('2026-06-15T12:00:00'));
-  assert.deepStrictEqual(t.map(x => x.count), [0, 1, 0, 1, 0, 0]); // 3-in-3-weeks lapses after 3 weeks
+  const t = paxRegularTrend(rows, new Date('2026-06-15T12:00:00'));
+  assert.deepStrictEqual(t.slice(-6).map(x => x.count), [0, 1, 0, 1, 0, 0]); // 3-in-3-weeks lapses after 3 weeks
 });
-test('rate, added and lost compare with the previous month; January seeds from December', () => {
+test('rate, added and lost compare with the previous month, across New Year', () => {
   const rows = [base, ...ys('A', 3, '2025-12-20'), ...ys('B', 3, '2026-01-20')];
-  const t = paxRegularTrend(rows, 2026, new Date('2026-03-15T12:00:00'));
+  const t = paxRegularTrend(rows, new Date('2026-03-15T12:00:00')).slice(-3);
   assert.deepStrictEqual([t[0].count, t[0].rate, t[0].added, t[0].lost], [1, 0, 1, 1]);
   assert.deepStrictEqual([t[1].count, t[1].rate, t[1].lost], [0, 0, 1]);
 });
 test('flags months whose 26-week window starts before the first record', () => {
   const rows = [row('2026-01-05', 'A'), ...ys('A', 3, '2026-06-01')];
-  const t = paxRegularTrend(rows, 2026, new Date('2026-08-15T12:00:00'));
-  assert.deepStrictEqual(t.map(x => x.partial), [true, true, true, true, true, true, false, false]);
+  const t = paxRegularTrend(rows, new Date('2026-08-15T12:00:00'));
+  assert.deepStrictEqual(t.slice(-8).map(x => x.partial), [true, true, true, true, true, true, false, false]);
 });
-test('current month runs through now; future months are omitted', () => {
-  const t = paxRegularTrend([base], 2026, new Date('2026-03-15T12:00:00'));
-  assert.strictEqual(t.length, 3);
-  assert.deepStrictEqual(t.map(x => x.inProgress), [false, false, true]);
+test('always 12 months, ending with the current one through now', () => {
+  const t = paxRegularTrend([base], new Date('2026-03-15T12:00:00'));
+  assert.deepStrictEqual([t.length, t[0].month, t[11].month], [12, '2025-04', '2026-03']);
+  assert.deepStrictEqual(t.map(x => x.inProgress), [...Array(11).fill(false), true]);
 });
-test('a different year works with no code change (Jan 2027 reaches into 2026)', () => {
+test('January keeps the eleven months before it', () => {
   const rows = [base, ...ys('A', 26, '2026-08-10')];
-  const t = paxRegularTrend(rows, 2027, new Date('2027-01-20T12:00:00'));
-  assert.strictEqual(t[0].count, 1);
-  assert.strictEqual(t[0].partial, false);
+  const t = paxRegularTrend(rows, new Date('2027-01-20T12:00:00'));
+  assert.deepStrictEqual([t[11].month, t[11].count, t[11].partial], ['2027-01', 1, false]);
+  assert.deepStrictEqual([t[7].month, t[7].count], ['2026-09', 1], '22 posts by Aug 31, 26 by Sep 4');
 });
 
 console.log('\npaxBuildRows — early January looks back into last year');
@@ -204,26 +205,20 @@ const JAN = new Date('2027-01-05T12:00:00');
 const decemberPosts = name => Array.from({ length: 26 }, (_, i) =>
   row(`2026-12-${String(i + 1).padStart(2, '0')}`, name, 'Half Dome'));
 
-test('a regular stays a PC Regular, and his totals count this year only', () => {
+test("January totals still count last year's posts", () => {
   const j = byName(paxBuildRows([...decemberPosts('Jockey'), row('2027-01-04', 'Jockey', 'Das Boot', 'Q')], JAN), 'Jockey');
   assert.strictEqual(j['PC Regular?'], 'TRUE');
-  assert.strictEqual(j['Total Post'], 1);
+  assert.strictEqual(j['Total Post'], 27);
   assert.strictEqual(j['Total Q'], 1);
-  assert.strictEqual(j['Favorite AO'], 'Das Boot');
+  assert.strictEqual(j['Favorite AO'], 'Half Dome');
   assert.strictEqual(j['Last 3 wk'], 12, 'Dec 16-26 plus Jan 4');
   assert.strictEqual(j['Trajectory'], '🔥 Heating Up');
 });
 
-test('a regular with no post yet this year is listed with 0 posts and his real last-seen', () => {
-  const j = byName(paxBuildRows(decemberPosts('Jockey'), JAN), 'Jockey');
-  assert.strictEqual(j['PC Regular?'], 'TRUE');
-  assert.strictEqual(j['Total Post'], 0);
-  assert.strictEqual(j['Avg/Week'], 0);
-  assert.strictEqual(j['Last Seen'], 10);
-});
-
-test("a non-regular who only posted last year isn't listed", () => {
-  assert.deepStrictEqual(paxBuildRows([row('2026-12-20', 'Visitor', 'Half Dome')], JAN), []);
+test('posts from before the 12-month window are left out', () => {
+  const rows = [row('2026-01-31', 'Jockey', 'Half Dome'), row('2026-02-01', 'Jockey', 'Half Dome'), row('2026-01-31', 'Gone', 'Half Dome')];
+  const out = paxBuildRows(rows, JAN);
+  assert.deepStrictEqual(out.map(r => [r['Site'], r['Total Post']]), [['Jockey', 1]]);
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);

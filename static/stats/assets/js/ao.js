@@ -267,13 +267,12 @@ function aoDailySummary(dates, byDate, aoName) {
   };
 }
 
-// Pure: every year's rows -> one summary row per AO that has met in `now`'s year.
-// Totals cover that year; Core PAX covers the trailing 26 weeks, so it reaches
-// back past New Year. `showEvents` keeps special events in.
+// Pure: every year's rows -> one summary row per AO that has met in the last
+// 12 months (f3Last12Rows). Core PAX covers the trailing 26 weeks. `showEvents` keeps special events in.
 function aoBuildRows(everyRow, now, showEvents = false) {
   const cutoff26w = new Date(now - 26 * F3_MS_PER_WEEK);
   const aoMap = {};
-  f3YearRows(everyRow, now.getFullYear()).forEach(r => {
+  f3Last12Rows(everyRow, now).forEach(r => {
     const site = r['Site'].trim();
     if (!aoIsRealSite(site, showEvents)) return;
     if (!aoMap[site]) aoMap[site] = {
@@ -350,7 +349,7 @@ async function aoInit() {
   const CORE_TIP = 'PAX who post at least every other week — at least 50% of ' +
     "this AO's sessions over the last 26 weeks";
 
-  const NONE_YET = 'No workouts logged yet this year';
+  const NONE_YET = 'No workouts in the last 12 months';
 
   const DAY_PLURALS = {
     Mon: 'Mondays', Tue: 'Tuesdays', Wed: 'Wednesdays', Thu: 'Thursdays',
@@ -363,7 +362,7 @@ async function aoInit() {
 
   let allRows = [];
   let filteredRows = [];
-  let everyRow = [];        // all years; aoBuildRows narrows totals to this one
+  let everyRow = [];        // all years; aoBuildRows narrows totals to the last 12 months
   let attendanceChart = null;
   let fngsByAoChart = null;
   let weeklyChart = null;
@@ -688,7 +687,7 @@ async function aoInit() {
     const sorted = [...rows]
       .filter(r => parseInt(r['FNGs']) > 0)
       .sort((a, b) => (parseInt(b['FNGs']) || 0) - (parseInt(a['FNGs']) || 0));
-    if (!sorted.length) { f3ShowEmpty('chart-ao-fngs', 'No FNGs yet this year'); return; }
+    if (!sorted.length) { f3ShowEmpty('chart-ao-fngs', 'No FNGs in the last 12 months'); return; }
     const options = f3RankedBarOptions(sorted.map(r => r['Site']),
       'FNGs', sorted.map(r => parseInt(r['FNGs']) || 0));
     if (fngsByAoChart) { fngsByAoChart.updateOptions(options); }
@@ -739,7 +738,7 @@ async function aoInit() {
             ${stat('Avg attendance', avg.toFixed(1), 'Average PAX count per session (total posts ÷ distinct sessions)')}
             ${stat('Total posts', r['Total Attendees'] || 0)}
             ${stat('Bench strength', benchHtml, BENCH_TIP)}
-            ${stat('Top Q', topQ, 'PAX who most frequently led workouts at this AO this year')}
+            ${stat('Top Q', topQ, 'PAX who most frequently led workouts at this AO in the last 12 months')}
             ${stat('Qs, last 90 days', load ? load.uniqueQs : aoEmpty('None'), 'Different men who led here in the last 90 days')}
             ${stat('Top 2 share', loadHtml, 'Share of the last 90 days\' Q-led workouts led by the two busiest Qs. Rust at 50%+, gold at 40%+: if those two step back, who leads?')}
           </dl>
@@ -760,11 +759,11 @@ async function aoInit() {
           <thead>
             <tr>
               ${th('Site', 'AO', 'AO name')}
-              ${th('Total Attendees', 'Posts', 'Total individual posts at this AO this year', true)}
-              ${th('Weeks in Range', 'Weeks', 'Number of distinct weeks this AO has run this year', true)}
+              ${th('Total Attendees', 'Posts', 'Total individual posts at this AO in the last 12 months', true)}
+              ${th('Weeks in Range', 'Weeks', 'Number of distinct weeks this AO has run in the last 12 months', true)}
               ${th('Avg/Meeting', 'Avg', 'Average PAX count per session (Total Posts ÷ Distinct Sessions)', true)}
-              ${th('FNGs', 'FNGs', 'Number of first-time attendees at this AO this year', true)}
-              ${th('Unique Qs', 'Unique Qs', 'Number of distinct PAX who have led a workout (Q) at this AO this year', true)}
+              ${th('FNGs', 'FNGs', 'Number of first-time attendees at this AO in the last 12 months', true)}
+              ${th('Unique Qs', 'Unique Qs', 'Number of distinct PAX who have led a workout (Q) at this AO in the last 12 months', true)}
               ${th('Bench Strength', 'Bench', BENCH_TIP, true)}
               <th>${f3ThLabel('Core PAX', CORE_TIP)}</th>
             </tr>

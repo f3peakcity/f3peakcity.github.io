@@ -511,11 +511,12 @@ const janRows = [
   { Date: '2026-12-07', Name: 'Jockey', Site: 'Das Boot', Role: 'P' },
 ];
 
-test('aoBuildRows totals this year, but Core PAX covers 26 weeks', () => {
-  const out = aoBuildRows(janRows, JAN);
-  assert.deepStrictEqual(out.map(r => r['Site']), ['Half Dome'], 'an AO with no workout this year is not listed');
-  assert.strictEqual(out[0]['Total Attendees'], 1);
-  assert.strictEqual(out[0]['Unique Qs'], 0);
+test('aoBuildRows totals the last 12 months; Core PAX covers 26 weeks', () => {
+  const old = { Date: '2026-01-31', Name: 'Jockey', Site: 'Tortoises', Role: 'P' };
+  const out = aoBuildRows([old, ...janRows], JAN);
+  assert.deepStrictEqual(out.map(r => r['Site']), ['Half Dome', 'Das Boot'], 'an AO last seen before the window is not listed');
+  assert.strictEqual(out[0]['Total Attendees'], 9);
+  assert.strictEqual(out[0]['Unique Qs'], 1);
   assert.deepStrictEqual(out[0]['_corePax'], ['Jockey', 'Rooney']);
 });
 

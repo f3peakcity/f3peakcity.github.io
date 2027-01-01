@@ -2,6 +2,7 @@
 // Run with: node static/stats/test/data.test.js
 
 const assert = require('assert');
+const dataUtils12 = require('../assets/js/data.js');
 const { f3FormatRefreshed, f3ParseCSVLine, f3ParseCSV, f3FilterByDateRange, f3Esc, f3CountsTowardAttendance, f3IsRealAo, f3IsSpecialEvent, f3PcRegularMap, f3CanonicalSite, f3Merge, f3ApexOptions, f3MaxIndex, f3RawRowsFromCsv, f3RawRowsFromJson, f3QLoadByAo, f3QLoadTone, f3IsVisitingQ, f3CompareValues } = require('../assets/js/data.js');
 
 let passed = 0;
@@ -421,6 +422,20 @@ test('formats a UTC snapshot time in Eastern, with the zone', () => {
 test('empty for missing or bad input', () => {
   assert.strictEqual(f3FormatRefreshed(undefined), '');
   assert.strictEqual(f3FormatRefreshed('not a date'), '');
+});
+
+console.log('\nLast 12 months window');
+
+test('this month and the 11 before it, across New Year and from a 31st', () => {
+  const m = iso => dataUtils12.f3Last12Months(new Date(iso));
+  assert.deepStrictEqual([m('2027-01-01T00:30:00')[0], m('2027-01-01T00:30:00')[11]], ['2026-02', '2027-01']);
+  assert.deepStrictEqual([m('2026-12-31T23:30:00')[0], m('2026-12-31T23:30:00')[11]], ['2026-01', '2026-12']);
+  assert.strictEqual(new Set(m('2026-10-31T12:00:00')).size, 12);
+});
+
+test('rows before the window and rows without a real date are dropped', () => {
+  const rows = ['2026-01-31', '2026-02-01', '2027-01-01', 'n/a', ''].map(Date => ({ Date }));
+  assert.deepStrictEqual(dataUtils12.f3Last12Rows(rows, new Date('2027-01-01T12:00:00')).map(r => r.Date), ['2026-02-01', '2027-01-01']);
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);

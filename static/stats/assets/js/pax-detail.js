@@ -85,13 +85,14 @@ function paxDetailQBalance(rows, paxName, now) {
 // on leaderboard.js's own credit rules so it explains the leaderboard's number
 // and can never disagree with it. Needs leaderboard.js loaded first.
 
-// The month (0-based) a rhythm-grid week belongs to, given its Monday: the month
-// of its Thursday (ISO convention), except that the week holding Jan 1 is always
-// January, never a stray December group.
-function paxDetailRhythmMonth(monday, year) {
+// The month ('2027-01') a rhythm-grid week belongs to, given its Monday: the
+// month of its Thursday (ISO convention), except that the window's first week is
+// always in the window's first month, never a stray group before it.
+function paxDetailRhythmMonth(monday, firstMonth) {
   const thu = new Date(monday);
   thu.setDate(thu.getDate() + 3);
-  return thu.getFullYear() < year ? 0 : thu.getMonth();
+  const ym = `${thu.getFullYear()}-${String(thu.getMonth() + 1).padStart(2, '0')}`;
+  return ym < firstMonth ? firstMonth : ym;
 }
 
 // Short source label for a raw SourceFile value.
@@ -154,7 +155,6 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
 }
 
 (async function () {
-  const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   const grid = document.getElementById('pax-ao-grid');
 
@@ -172,7 +172,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
   document.title = `${paxName} — F3 Peak City Stats`;
   document.getElementById('detail-pax-name').textContent = paxName;
 
-  const year = new Date().getFullYear();
+  const now = new Date();
   let everyRow = [];
   try {
     everyRow = await f3LoadRawRows();
@@ -181,23 +181,23 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     return;
   }
 
-  // Shown even before his first post of the year: both reach back past January.
+  // Shown even with no posts in the last 12 months: both can reach back further.
   const known = everyRow.some(r => r['Name'].trim() === paxName);
   if (known) {
     renderQBalance(paxDetailQBalance(everyRow, paxName, new Date()));
     renderCalendar();
   }
 
-  // This year's rows drive everything below. paxRows (exact, trimmed handle
+  // The last 12 months' rows drive everything below. paxRows (exact, trimmed handle
   // match) only short-circuits the "no activity" state; the aggregation itself
   // re-derives it internally.
-  const allRawRows = f3YearRows(everyRow, year);
+  const allRawRows = f3Last12Rows(everyRow, now);
   const paxRows = allRawRows.filter(r => r['Name'].trim() === paxName);
 
   if (!paxRows.length) {
-    document.getElementById('detail-pax-sub').textContent = `No ${year} activity for ${paxName} yet.`;
-    grid.innerHTML = `<div class="status label empty-state">No ${year} posts found for ${f3Esc(paxName)}` +
-      (known ? ' yet</div>' : '. Check the name on the <a href="pax.html">PAX Stats</a> page</div>');
+    document.getElementById('detail-pax-sub').textContent = `No activity for ${paxName} in the last 12 months.`;
+    grid.innerHTML = `<div class="status label empty-state">No posts found for ${f3Esc(paxName)}` +
+      (known ? ' in the last 12 months</div>' : '. Check the name on the <a href="pax.html">PAX Stats</a> page</div>');
     return;
   }
 
@@ -213,7 +213,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
   document.getElementById('stat-ratio').textContent =
     totalPosts > 0 ? `${(totalQs / totalPosts * 100).toFixed(1)}%` : '—';
   document.getElementById('detail-pax-sub').textContent =
-    `${totalPosts.toLocaleString()} posts · ${totalQs.toLocaleString()} Qs · ${aosVisited} AOs in ${year}`;
+    `${totalPosts.toLocaleString()} posts · ${totalQs.toLocaleString()} Qs · ${aosVisited} AOs in the last 12 months`;
 
   // Timeline visuals (real-AO posts only, so counts match the summary above).
   const realRows = paxRows.filter(r => paxDetailIsRealAo((r['Site'] || '').trim()));
@@ -255,12 +255,12 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     document.getElementById('balance-card').hidden = false;
   }
 
-  // #112 calendar: the current month, with arrows back to January. All rows
+  // #112 calendar: the current month, with arrows back to the leaderboard's
+  // first season. All rows
   // count here, #downrange included, exactly as on the leaderboard.
   function renderCalendar() {
-    const now = new Date();
-    const calYear = now.getFullYear();
-    const lastMonth = now.getMonth();
+    // Months since January of the first season.
+    const lastMonth = (now.getFullYear() - LB_FIRST_SEASON) * 12 + now.getMonth();
     const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     let monthIdx = lastMonth;
     const card = document.getElementById('calendar-card');
@@ -272,11 +272,13 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     card.hidden = false;
 
     function draw() {
-      const cal = paxDetailCalendarMonth(everyRow, paxName, calYear, monthIdx);
+      const calYear = LB_FIRST_SEASON + Math.floor(monthIdx / 12);
+      const calMonth = monthIdx % 12;
+      const cal = paxDetailCalendarMonth(everyRow, paxName, calYear, calMonth);
       prev.disabled = monthIdx === 0;
       next.disabled = monthIdx === lastMonth;
       document.getElementById('cal-title').textContent =
-        new Date(calYear, monthIdx, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        new Date(calYear, calMonth, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
       const toGo = Math.max(0, POST_GOAL - cal.posts);
       const tally = document.getElementById('cal-tally');
@@ -344,7 +346,7 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
     return d.toISOString().slice(0, 10);
   }
 
-  // Posting Rhythm — one square per week of this year, grouped by month.
+  // Posting Rhythm — one square per week of the last 12 months, grouped by month.
   // Darker = more posts that week; gold ring = Q'd that week.
   function renderRhythm(rows) {
     const weekAgg = {}; // mondayISO -> { posts, qs }
@@ -355,27 +357,27 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
       if (r['Role'] === 'Q') weekAgg[wk].qs++;
     });
 
-    // All weeks from the first Monday on/before Jan 1 through the current week.
-    const start = new Date(weekMonday(`${year}-01-01`) + 'T00:00:00');
+    // All weeks from the one holding the window's first day through the current week.
+    const start = new Date(weekMonday(f3Last12Start(now)) + 'T00:00:00');
     const end = new Date();
-    const byMonth = {}; // monthIdx -> [ {label, cls, q} ]
+    const byMonth = {}; // 'YYYY-MM' -> [ {label, cls, q} ]
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 7)) {
       const iso = d.toISOString().slice(0, 10);
       const agg = weekAgg[iso] || { posts: 0, qs: 0 };
       const cls = agg.posts >= 3 ? 'p3' : agg.posts === 2 ? 'p2' : agg.posts === 1 ? 'p1' : '';
       const label = `Week of ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ` +
         `${agg.posts} post${agg.posts !== 1 ? 's' : ''} · ${agg.qs} Q${agg.qs !== 1 ? 's' : ''}`;
-      const m = paxDetailRhythmMonth(d, year);
+      const m = paxDetailRhythmMonth(d, f3Last12Months(now)[0]);
       (byMonth[m] = byMonth[m] || []).push({ cls, q: agg.qs > 0, label });
     }
 
-    const months = Object.keys(byMonth).map(Number).sort((a, b) => a - b);
+    const months = Object.keys(byMonth).sort();
     const html = months.map(m => {
       const dots = byMonth[m].map(w =>
         `<span class="rhythm-dot ${w.cls}${w.q ? ' has-q' : ''}" title="${f3Esc(w.label)}"></span>`
       ).join('');
       return `<div class="rhythm-month"><div class="rhythm-dots">${dots}</div>` +
-        `<div class="rhythm-month-label">${MONTH_ABBR[m]}</div></div>`;
+        `<div class="rhythm-month-label">${f3MonthAbbr(m)}</div></div>`;
     }).join('');
 
     const legend = `<div class="rhythm-legend label">
@@ -392,19 +394,19 @@ function paxDetailCalendarMonth(rows, paxName, year, monthIdx) {
 
   // Posts by Month — this month is the green column; Q count per month is in the tooltip.
   function renderMonthlyChart(rows) {
-    const maxMonth = new Date().getMonth(); // 0-based, current month
-    const total = new Array(maxMonth + 1).fill(0);
-    const q = new Array(maxMonth + 1).fill(0);
+    const ymList = f3Last12Months(now);
+    const total = ymList.map(() => 0);
+    const q = ymList.map(() => 0);
     rows.forEach(r => {
-      const mi = parseInt(r['Date'].slice(5, 7), 10) - 1;
-      if (mi < 0 || mi > maxMonth) return;
+      const mi = ymList.indexOf(r['Date'].slice(0, 7));
+      if (mi < 0) return;
       total[mi]++;
       if (r['Role'] === 'Q') q[mi]++;
     });
-    const categories = MONTH_ABBR.slice(0, maxMonth + 1);
+    const categories = ymList.map(f3MonthAbbr);
 
     document.getElementById('detail-charts-row').hidden = false;
-    const options = f3Merge(f3ColumnOptions(categories, 'Posts', total, { highlight: maxMonth }), {
+    const options = f3Merge(f3ColumnOptions(categories, 'Posts', total, { highlight: ymList.length - 1 }), {
       tooltip: { y: { formatter: (v, { dataPointIndex }) => `${v} posts · ${q[dataPointIndex]} Q-led` } },
     });
     new ApexCharts(document.getElementById('chart-detail-monthly'), options).render();

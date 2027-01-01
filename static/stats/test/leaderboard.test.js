@@ -11,6 +11,7 @@ Object.assign(global, dataUtils);
 const {
   LB_SECOND_POST_SITES, LB_DAY_CREDIT_FROM,
   lbDayPostCredit, lbMonthlyPostCredit, lbMonthLabel, lbActiveMonths, lbBuildRows,
+  lbSeasons, lbSeasonAsOf, lbMonthsDone,
 } = require('../assets/js/leaderboard.js');
 
 let passed = 0;
@@ -335,6 +336,26 @@ test('streaks start fresh in January; from February the 14th rule applies', () =
   assert.deepStrictEqual(streak('2027-02-14'), ['JAN 2027', 'FEB 2027']);
   const [r] = lbBuildRows([...fullMonth('Jockey', '2026-12'), ...fullMonth('Jockey', '2027-01')], new Date('2027-01-20T12:00:00'));
   assert.strictEqual(r['Streakers'], '1/1');
+});
+
+test('opens on last season until someone posts this year', () => {
+  const dec = fullMonth('Jockey', '2026-12');
+  const jan = { Date: '2027-01-02', Name: 'Jockey', Site: 'Half Dome', Role: 'P' };
+  const on = (rows, iso) => lbSeasons(rows, new Date(`${iso}T12:00:00`));
+  assert.deepStrictEqual(on(dec, '2027-01-01'), { seasons: [2027, 2026], open: 2026 });
+  assert.deepStrictEqual(on([...dec, jan], '2027-01-02'), { seasons: [2027, 2026], open: 2027 });
+  assert.deepStrictEqual(on([], '2026-01-01'), { seasons: [2026], open: 2026 }, 'never before the first season');
+});
+
+test('a finished season is scored as of Dec 31, whatever today is', () => {
+  const rows = [...fullMonth('Jockey', '2026-11'), ...fullMonth('Jockey', '2026-12', 15)];
+  const later = [...rows, ...fullMonth('Jockey', '2027-02')];
+  const asOf = lbSeasonAsOf(2026, new Date('2027-03-20T12:00:00'));
+  const [r] = lbBuildRows(later, asOf);
+  assert.deepStrictEqual(lbBuildRows(rows, new Date('2026-12-31T23:59:59')), [r]);
+  assert.deepStrictEqual([r['Streakers'], lbMonthsDone(r), r['PC Reg.']], ['2/2', 2, 'TRUE']);
+  const now = new Date('2027-03-20T12:00:00');
+  assert.strictEqual(lbSeasonAsOf(2027, now), now, 'the season under way is scored at now');
 });
 
 console.log(`\n${passed} passed, ${failed} failed\n`);

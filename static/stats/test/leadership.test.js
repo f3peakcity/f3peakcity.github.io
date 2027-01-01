@@ -62,7 +62,7 @@ const qRows = [
   r('2026-09-10', 'New', 'Tortoises', 'Q'),
 ];
 
-test('first-time Qs start this year, newest first, with days to second Q', () => {
+test('first-time Qs start at the given date, newest first, with days to second Q', () => {
   const ft = ldFirstTimeQs(ldQHistory(qRows), '2026-01-01');
   assert.deepStrictEqual(ft.map(f => f.name), ['New', 'Once', 'Late', 'Returner']);
   assert.strictEqual(ft.find(f => f.name === 'Returner').daysToSecond, 19);
