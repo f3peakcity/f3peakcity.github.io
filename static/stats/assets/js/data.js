@@ -421,7 +421,7 @@ function f3PcRegularMap(rows, now) {
 
 // Men left off the PAX page's Potential Cotters list, for any reason (moved,
 // injured, stepped away on purpose, asked not to be listed). Lowercase name ->
-// short reason. Step-by-step: static/stats/README.md, "Potential Cotters".
+// short reason. Step-by-step: scripts/README-stats.md, "Potential Cotters".
 const F3_COTTER_EXCLUDED_LC = {
   // 'example name': 'moved to Charlotte, 2026-09',
   'pet sounds': 'home region ≠ Peak City',

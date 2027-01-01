@@ -62,6 +62,10 @@ test('Saturday workout plus F3 Dads earns 2', () => {
   assert.strictEqual(lbDayPostCredit('2026-08-15', ['Das Boot', 'F3 Dads']), 2);
 });
 
+test('Saturday workout plus Peak City Dads earns 2', () => {
+  assert.strictEqual(lbDayPostCredit('2027-01-09', ['Das Boot', 'Peak City Dads']), 2);
+});
+
 test('Saturday workout plus both NeighborUp and F3 Dads earns 3', () => {
   assert.strictEqual(lbDayPostCredit('2026-08-15', ['Das Boot', 'NeighborUp', 'F3 Dads']), 3);
 });

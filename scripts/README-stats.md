@@ -1,8 +1,9 @@
 # Stats dashboard — metric definitions
 
-How the numbers on <https://f3peakcity.com/stats/> are computed. All pages read
-the same `data/raw.json` (+ `data/meta.json`, whose `generated_at` is the
-footer's "Last refreshed" time, shown in Eastern by `f3FormatRefreshed`) and
+How the numbers on <https://f3peakcity.com/stats/> are computed. The pages live in
+`static/stats/`; paths here like `assets/js/` and `data/` are inside that folder.
+Every page except Who to Q reads the same `data/raw.json` (+ `data/meta.json`,
+whose `generated_at` is the footer's "Last refreshed" time, shown in Eastern by `f3FormatRefreshed`) and
 aggregate in the browser. `stats-json.yml` in f3peakcity/Slack_Data_Collector
 builds it after every ledger export from that repo's per-year
 ledger files `data/ledger/master_YYYY.csv` (every year), after checking the
@@ -55,12 +56,10 @@ second AO earns an extra post for each distinct qualifying AO.
 Qualifying second-post AOs (`LB_SECOND_POST_SITES` in `assets/js/leaderboard.js`):
 
 - NeighborUp — WWCM was removed from this list when it merged into NeighborUp
-  (see [Site-name migrations](#site-name-migrations) below); historical `WWCM`
-  rows are rewritten before this list is ever checked, so it no longer needs a
-  separate entry.
-- F3 Dads — *no `Site` rows exist in the sheet yet; pre-listed so the rule works
-  the day that AO starts reporting. If it gets logged under a different name,
-  that constant needs the real string.*
+  (see [Site-name migrations](#site-name-migrations) below); a `WWCM` row would
+  be rewritten before this list is ever checked, so it needs no separate entry.
+- Peak City Dads — the name Dads workouts are logged under.
+- F3 Dads — *no `Site` rows use this name yet; listed in case a backblast does.*
 
 Two regular AOs on one Saturday morning is still a single post — the second
 post must be one of the AOs above.
@@ -99,9 +98,9 @@ published sheet; the totals should hold.
 ## Who to Q (`who2q.html`)
 
 The one stats page that doesn't read the Raw sheet tab. It reads
-`data/who2q.json`, built once a day from F3 Nation BigQuery by
-`scripts/who2q_export.py` (the job runs in the Slack_Data_Collector repo).
-**Full documentation: [`scripts/README-who2q.md`](../../scripts/README-who2q.md).**
+`data/who2q.json`, built daily from Slack_Data_Collector's F3 Nation BigQuery
+snapshot by `scripts/who2q_export.py` (the job runs in that repo).
+**Full documentation: [`README-who2q.md`](README-who2q.md).**
 
 For each AO it shows:
 
@@ -123,7 +122,9 @@ For each AO it shows:
 - Every list shows its top 15 rows and "Showing 15 of N" (`WHO2Q_MAX_ROWS` in
   `assets/js/who2q.js`); the export writes them in full.
 
-Every threshold, alias and exception is in `scripts/who2q_config.json`:
+The PC Regular rule is in code (`PC_REGULAR_*` in `scripts/who2q_compute.py`), as
+is the 15-row limit. Every other threshold, alias and exception is in
+`scripts/who2q_config.json`:
 `ao_aliases` and `name_aliases` for spellings, `site_q_user_ids` for two men
 with one name (Sputnik), and `visiting_q_windows` for takeovers, whose `keep`
 list counts Peak City men who Q'd that week (Santa Maria).
@@ -308,31 +309,36 @@ Qs still count. The Who to Q export keeps the same men by user id in
 
 Add a line for each future takeover.
 
-## Known upstream data issue
+## `#downrange` next to another AO on the same day
 
-Another region sometimes logs a Peak City workout under its own name. That copy
-is stored as `#downrange` next to the real AO: one workout, two posts.
+Out-of-region workouts are stored as `#downrange`, without the real AO name. The
+import used to add that row even when the same workout was already logged under
+its AO, so one workout became two posts. It now skips those copies
+([Slack_Data_Collector#48][issue], closed October 2026).
 
-The import has skipped most copies since October 2026
-([Slack_Data_Collector#48][48]). Some 2026 copies remain, mostly from before
-August; [Slack_Data_Collector#162][162] tracks removing them.
+Copies dated before 2026-08-01 were left in place, because removing old rows could
+cost someone a #112 month. As of 2026-12-31, 49 person-days in 2026 have a
+`#downrange` row and a row at another AO: 43 before August and 6 since. A man can
+also really post twice in a day, so not every one is a duplicate. `pax.html` and
+`pax-detail.html` count both rows; the #112 leaderboard counts one post a day from
+August 2026 on.
 
-Day-grouping masks this on the #112 leaderboard from August on. `pax.html` and
-the Year in Review count raw records, so they count a remaining copy twice.
+[Slack_Data_Collector#162][162] tracks removing the 21 proven copies. The Year in
+Review also counts both rows.
 
-[48]: https://github.com/f3peakcity/Slack_Data_Collector/issues/48
+[issue]: https://github.com/f3peakcity/Slack_Data_Collector/issues/48
 [162]: https://github.com/f3peakcity/Slack_Data_Collector/issues/162
 
 ## Site-name migrations
 
-When a real-world AO renames or merges, historical rows in the sheet still
+When a real-world AO renames or merges, older rows can still
 carry the old name. Rather than editing history in the sheet, `data.js`'s
 `f3CanonicalSite` rewrites known old names to their current one for every
 page, right after parsing — so a rename only needs one entry, in one place.
 
 - **WWCM → NeighborUp** — Western Wake Crisis Ministry merged into NeighborUp
-  in Aug 2026. Rows before that date still say `WWCM`; every stats page reads
-  them as `NeighborUp`.
+  in Aug 2026. The ledger's old rows now say `NeighborUp` too; the entry stays
+  so a late `WWCM` row is still read correctly.
 - **"Neighbor Up" → NeighborUp** — a hand-typed spelling with a space (one row,
   2026-10-03) that otherwise showed up as a second AO. Also folded in
   `F3_SITE_ALIASES_LC`. Fix the row in the sheet when you can; the alias just
@@ -371,12 +377,11 @@ new name here when one first appears.
   current year, with the **still-regular rate** (% of last month's regulars
   who are still regular) and new/lost counts. Each month is the same rule run
   *as of* that month end (`f3PcRegularMap(rows, asOf)` ignores posts after
-  `asOf`); the current month runs through today. The year is
-  `now.getFullYear()`, so it rolls into 2027 untouched. The page loads every
-  year of rows for it, so a January window reaches back into the prior year
-  (the this-year filter does not truncate it). A month is starred `*` and
+  `asOf`); the current month runs through today. The year comes from today's
+  date. It uses every year's rows, so a January window reaches back into the
+  prior year. A month is starred `*` and
   footnoted as **partial** when its 26-week window starts before the first
-  record in the sheet (records begin Jan 2025, so none in 2026 today). Not tied
+  record (January 2025), so no month from 2026 on is. Not tied
   to the PC Regulars toggle. Logic: `paxRegularTrend` in `pax.js`.
 - **Active Streakers** — consecutive months completing #112. During the first
   13 days of a month the count runs through the prior month, so a new month
@@ -439,10 +444,10 @@ Rules worth keeping:
   `<button class="info-dot" data-tip="…">` in HTML. One shared popover opens on
   hover, keyboard focus or tap; no Bootstrap. Dense data cells (heat cells,
   rhythm squares, Who to Q rows) keep native `title` hover text instead.
-- **Data loads through `f3LoadRawRows()`.** It reads `data/raw.json` (falling
-  back to the published CSV), fills the `.f3-as-of` footer span, checks the Raw tab's header
-  (`Date, Name, Site, Role`), applies `f3CanonicalSite`, and throws on a
-  wrong-shaped sheet so pages show an error instead of an empty page.
+- **Data loads through `f3LoadRawRows()`.** It reads `data/raw.json`, fills the
+  `.f3-as-of` footer span, checks for the `Date, Name, Site, Role` columns and
+  applies `f3CanonicalSite`. There is no fallback: a missing or wrong-shaped file
+  throws, so pages show an error instead of an empty page.
   Loading/error/empty states come from `f3ShowLoading/f3ShowError/f3ShowEmpty`.
 - **Tables fit; they don't scroll.** Headers wrap (`f3ThLabel` keeps the last
   word, ⓘ and sort arrow together), text cells wrap, `.num`/`.nowrap` cells

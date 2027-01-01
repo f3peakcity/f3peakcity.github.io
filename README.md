@@ -69,5 +69,5 @@ To add or update an AO location make sure to update the following places.
 
 The stats pages at [f3peakcity.com/stats](https://f3peakcity.com/stats/) are plain HTML and JavaScript in `static/stats/`. They read `static/stats/data/raw.json`, which the Slack_Data_Collector pipeline rebuilds daily from its per-year attendance ledger (all years, not just the current one); pages never read the Google Sheet directly. Who to Q reads `who2q.json`, built daily from that pipeline's F3 Nation BigQuery snapshot.
 
-- **What each number means, and how to change the lists** (not-an-FNG, Potential Cotters exclusions, takeovers): [static/stats/README.md](./static/stats/README.md)
+- **What each number means, and how to change the lists** (not-an-FNG, Potential Cotters exclusions, takeovers): [scripts/README-stats.md](./scripts/README-stats.md)
 - **Who to Q, the Site Q roster and the daily export:** [scripts/README-who2q.md](./scripts/README-who2q.md)
