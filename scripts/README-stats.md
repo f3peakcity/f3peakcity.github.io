@@ -58,9 +58,8 @@ Qualifying second-post AOs (`LB_SECOND_POST_SITES` in `assets/js/leaderboard.js`
 - NeighborUp — WWCM was removed from this list when it merged into NeighborUp
   (see [Site-name migrations](#site-name-migrations) below); a `WWCM` row would
   be rewritten before this list is ever checked, so it needs no separate entry.
-- F3 Dads — *no `Site` rows use this name. The Dads workouts on record (two
-  Saturdays in 2025) are logged as `Peak City Dads`, which is **not** on this
-  list, so a post there earns no second Saturday post.*
+- Peak City Dads — the name Dads workouts are logged under.
+- F3 Dads — *no `Site` rows use this name yet; listed in case a backblast does.*
 
 Two regular AOs on one Saturday morning is still a single post — the second
 post must be one of the AOs above.
