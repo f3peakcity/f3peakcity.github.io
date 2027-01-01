@@ -23,12 +23,23 @@ unsafe = true
   [[module.imports]]
     path = "github.com/f3peakcity/beautifulhugo"
 
+  # Setting any mount replaces Hugo's defaults, so static is listed again here.
+  # The second one lets layouts/partials/photos.html resize header photos.
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/img"
+    target = "assets/img"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+
 [Params]
 #  homeTitle = "Beautiful Hugo Theme" # Set a different text for the header on the home page
   subtitle = "Fitness Fellowship Faith"
   mainSections = ["post","posts"]
   logo = "img/brand/f3-black-on-white-500x500.png" # Expecting square dimensions
-  darkLogo = "img/brand/f3-white-on-black-500x500.png"
   dateFormat = "January 2, 2006"
   commit = false
   rss = false
@@ -182,7 +193,7 @@ unsafe = true
 [[menu.main]]
     parent = "pax"
     name = "Peak City Stats"
-    url = "https://f3peakcity.com/stats/"
+    url = "stats/"
     weight = 44
 
 [[menu.main]]

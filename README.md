@@ -65,6 +65,15 @@ Depending on what you want to do, you have a few options to contribute.
 
 - Added `ao` and `pax` taxonomies so that we can organize the backblasts by these (instead of using terms like categories and tags)
 
+### Look and feel
+
+The main site and the stats pages share one design. Colors, fonts, header, footer and page titles come from `static/stats/assets/css/stats.css`, so a change there shows up on both. `static/css/site.css` and `static/js/site.js` add only what the main site needs on top (menus, photo carousel, articles, schedule tables).
+
+The templates in `layouts/` replace the theme's, and its Bootstrap and jQuery are no longer loaded. Two front matter options matter:
+
+- `bigimg`: header photo(s). Use the full-size image; the build makes small WebP copies.
+- `wide: true`: a wider page, for embeds like the Q Sheet.
+
 ## Updating/Adding AOs
 
 To add or update an AO location make sure to update the following places.

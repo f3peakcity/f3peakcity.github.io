@@ -67,7 +67,7 @@ Your donation supports:
 
 **Real help. Real people. Real impact.**
 
-<div style="background-color: #6A7337; padding: 1.2em; border-left: 4px solid #333; margin: 2em 0;">
+<div class="callout">
 
 ### 🌊 The Rising Tide
 

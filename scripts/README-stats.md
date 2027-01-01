@@ -430,6 +430,10 @@ September 2026 design). No Tabler/Bootstrap. The top half is that design; the
 **EXTENSIONS** section holds features kept beyond it (tone scale, AO cards,
 habit cards, posting rhythm, sortable headers, status states).
 
+The main Hugo site loads this file too, then adds `static/css/site.css`. When
+you change the colors, fonts, header, footer, labels, page heads or `.dash`/`.row`
+lists, check a main site page as well.
+
 Rules worth keeping:
 
 - **Three fonts, fixed roles.** Barlow Condensed for numbers and headings,

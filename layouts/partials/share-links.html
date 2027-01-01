@@ -1,0 +1,8 @@
+<div class="terms">
+  <span class="label">Share</span>
+  {{- $url := .Permalink | urlquery }}{{ $title := .Title | urlquery }}
+  <a class="chip" href="https://www.facebook.com/sharer/sharer.php?u={{ $url | safeURL }}" target="_blank" rel="noopener">Facebook</a>
+  <a class="chip" href="https://twitter.com/share?url={{ $url | safeURL }}&amp;text={{ $title | safeURL }}&amp;via={{ .Site.Params.twitter | default "f3peakcity" }}" target="_blank" rel="noopener">Twitter</a>
+  <a class="chip" href="https://www.linkedin.com/shareArticle?url={{ $url | safeURL }}&amp;title={{ $title | safeURL }}" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="chip" href="https://reddit.com/submit?url={{ $url | safeURL }}&amp;title={{ $title | safeURL }}" target="_blank" rel="noopener">Reddit</a>
+</div>

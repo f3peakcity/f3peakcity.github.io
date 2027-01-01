@@ -1,0 +1,36 @@
+{{- /* Header photos. One photo = a plain banner; several = a carousel (js/site.js).
+       Photos are resized to WebP at build time, so sources can stay full size. */ -}}
+{{- $many := gt (len .) 1 }}
+<div class="photos"{{ if $many }} data-carousel role="group" aria-roledescription="carousel" aria-label="Photos"{{ end }}>
+  <div class="photos-frame">
+  {{- range $i, $p := . }}
+    {{- $src := $p.src }}
+    {{- $srcset := "" }}
+    {{- with resources.Get (strings.TrimPrefix "/" $p.src) }}
+      {{- $img := . | images.Filter images.AutoOrient }}
+      {{- $large := $img }}
+      {{- if gt $img.Width 1600 }}{{ $large = $img.Resize "1600x webp q75" }}{{ else }}{{ $large = $img.Process "webp q75" }}{{ end }}
+      {{- $src = $large.RelPermalink }}
+      {{- $srcset = printf "%s %dw" $large.RelPermalink $large.Width }}
+      {{- if gt $img.Width 800 }}
+        {{- $small := $img.Resize "800x webp q75" }}
+        {{- $srcset = printf "%s 800w, %s" $small.RelPermalink $srcset }}
+      {{- end }}
+    {{- end }}
+    <img class="photo{{ if eq $i 0 }} is-on{{ end }}" alt="{{ $p.desc | default "F3 Peak City PAX" }}" data-caption="{{ $p.desc }}"
+      {{- if eq $i 0 }} src="{{ $src }}"{{ with $srcset }} srcset="{{ . | safeHTMLAttr }}"{{ end }}{{ else }} data-src="{{ $src }}"{{ with $srcset }} data-srcset="{{ . }}"{{ end }} aria-hidden="true"{{ end }} sizes="(max-width: 900px) 100vw, 852px">
+  {{- end }}
+  </div>
+  {{- if $many }}
+  <div class="photos-bar label">
+    <span class="photos-caption">{{ (index . 0).desc }}</span>
+    <span class="photos-controls" hidden>
+      <button type="button" data-prev aria-label="Previous photo">←</button>
+      <button type="button" data-toggle aria-label="Pause slideshow">Pause</button>
+      <button type="button" data-next aria-label="Next photo">→</button>
+    </span>
+  </div>
+  {{- else }}{{ with (index . 0).desc }}
+  <div class="photos-bar label"><span>{{ . }}</span></div>
+  {{- end }}{{ end }}
+</div>
