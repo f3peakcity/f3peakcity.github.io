@@ -55,7 +55,7 @@ function paxDetailBuildPerAo(allRawRows, paxName) {
 }
 
 // Give/take benchmark: a man should Q once per this many posts, judged over the
-// trailing window. Tune here; documented in static/stats/README.md.
+// trailing window. Tune here; documented in scripts/README-stats.md.
 const PAX_DETAIL_POSTS_PER_Q = 12;
 const PAX_DETAIL_BALANCE_WEEKS = 26;
 
