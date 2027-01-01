@@ -6,6 +6,11 @@ const YR_TOP = 10;
 const YR_BIG_DAYS = 5;
 const YR_REGULAR_POSTS = 10;   // FNG -> Regular, as on the FNG page
 
+// Mornings that need their own words, in place of the biggest AO's name.
+const YR_DAY_NOTES = {
+  '2026-01-08': 'Convergence ruck for our brother Floppy Crust',
+};
+
 // [[name, count], ...], highest first, ties by name.
 function yrRank(counts) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -36,6 +41,10 @@ function yrBigDays(rows) {
     const sites = yrRank(Object.fromEntries(Object.entries(d.sites).map(([s, men]) => [s, men.size])));
     return { date, men: d.men.size, biggest: sites.filter(s => s[1] === sites[0][1]).map(s => s[0]), sites: sites.length };
   }).sort((a, b) => b.men - a.men || a.date.localeCompare(b.date));
+}
+
+function yrDayLabel(b) {
+  return YR_DAY_NOTES[b.date] || (b.sites > 1 ? 'Biggest: ' : '') + b.biggest.join(' + ');
 }
 
 // Pure: every year's rows -> everything the page shows for `year`.
@@ -123,7 +132,7 @@ async function yrInit() {
   html('yr-days', d.bigDays.map(b => `
     <div class="row row--stacked">
       <span class="row-name">${day(b.date)}</span>
-      <span class="label">${b.sites > 1 ? 'Biggest: ' : ''}${f3Esc(b.biggest.join(' + '))}</span>
+      <span class="label">${f3Esc(yrDayLabel(b))}</span>
       <span class="row-val" aria-label="${b.men} men">${b.men}</span>
     </div>`).join(''));
 
@@ -140,5 +149,5 @@ if (typeof document !== 'undefined') yrInit();
 
 // Export for Node.js tests
 if (typeof module !== 'undefined') {
-  module.exports = { yrBuild, yrBigDays, yrTop, yrRank };
+  module.exports = { yrBuild, yrBigDays, yrDayLabel, yrTop, yrRank };
 }
