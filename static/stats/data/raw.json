@@ -18538,6 +18538,7 @@
 {"Date": "2026-12-30", "Name": "Sunny", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-12-30 19:13:18", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-30", "Name": "Traffic Cone", "Site": "Tortoises", "Role": "P", "ImportedAt": "2026-12-30 19:13:18", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-31", "Name": "Banana Seat (F3SW)", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2026-12-31", "Name": "Jim Tingler", "Site": "#downrange", "Role": "P", "ImportedAt": "2027-01-01 15:31:55", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "Pinto", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "Sky Blue", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "WWW", "Site": "#downrange", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
@@ -18561,5 +18562,9 @@
 {"Date": "2026-12-31", "Name": "Klondike", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:54:32", "SourceFile": "Attendance!C"},
 {"Date": "2026-12-31", "Name": "QWERTY", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
 {"Date": "2026-12-31", "Name": "The Chicken Little", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
-{"Date": "2026-12-31", "Name": "Yahoo", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"}
+{"Date": "2026-12-31", "Name": "Yahoo", "Site": "Hot for Teacher", "Role": "P", "ImportedAt": "2026-12-31 15:01:21", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2027-01-01", "Name": "Band Camp-Samer Issa", "Site": "#downrange", "Role": "P", "ImportedAt": "2027-01-01 15:31:55", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2027-01-01", "Name": "Pinto", "Site": "#downrange", "Role": "P", "ImportedAt": "2027-01-01 15:31:55", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2027-01-01", "Name": "Thurston", "Site": "#downrange", "Role": "P", "ImportedAt": "2027-01-01 15:31:55", "SourceFile": "BigQuery:analytics.attendance_info"},
+{"Date": "2027-01-01", "Name": "WWW", "Site": "#downrange", "Role": "P", "ImportedAt": "2027-01-01 15:31:55", "SourceFile": "BigQuery:analytics.attendance_info"}
 ]
